@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT Capital – دليل أكواد الوحدات</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-400.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/latin-700.css" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--pn:#141416;--ln:#26262a;--gold:#d4af37;--txt:#f2efe6;--mut:#9b968d;--ok:#1f7a46}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(4vw,16px);border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.lg{font-weight:700;color:var(--gold);font-size:22px;direction:ltr}.lg small{color:var(--mut);font-weight:400;font-size:13px;margin-inline-start:8px}
+.st{display:flex;gap:10px;flex-wrap:wrap}.st div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:6px 14px;font-size:13px;color:var(--mut)}.st b{color:var(--txt);font-size:16px;margin-inline-start:4px}
+main{max-width:1200px;margin:0 auto;padding:24px max(4vw,16px) 60px}
+.sr{position:relative;max-width:720px;margin:10px auto 6px}
+.sr input{width:100%;font:700 24px Cairo,sans-serif;padding:16px 24px;border-radius:18px;border:2px solid var(--gold);background:#101012;color:var(--txt);text-align:center;letter-spacing:1px}
+.sr input:focus{outline:none;box-shadow:0 0 0 5px #d4af3733}
+.hint{text-align:center;color:var(--mut);font-size:14px;margin:0 0 22px}
+.res{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:18px;margin-bottom:26px}
+.res.empty{display:block;text-align:center;color:var(--mut);padding:30px}
+.pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:14px}
+.pics img{flex:none;width:100%;height:300px;object-fit:cover;border-radius:14px;scroll-snap-align:start}
+.noimg{height:300px;border-radius:14px;background:repeating-linear-gradient(45deg,#18181b,#18181b 12px,#1d1d21 12px,#1d1d21 24px);display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.cd{font:700 30px Cairo,sans-serif;color:var(--gold);direction:ltr;text-align:right}
+.res h2{margin:4px 0 2px;font-size:22px;line-height:1.5}.res .sub{color:var(--mut);margin:0 0 10px}
+.tg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.tg span{font-size:12px;padding:3px 12px;border-radius:20px;background:#2a2412;color:var(--gold)}.tg span.b{background:#13283a;color:#9fd0ff}.tg span.a{background:#222;color:var(--mut)}
+.res ul{margin:0 0 12px;padding:0 18px 0 0}.res li::marker{color:var(--gold)}
+.pr{font-weight:700;color:var(--gold);font-size:20px;margin-bottom:14px}
+.bt{display:flex;gap:8px;flex-wrap:wrap}.bt button,.bt a{font:700 14px Cairo,sans-serif;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;text-decoration:none;color:#111;background:var(--gold)}.bt .g{background:var(--ok);color:#fff}.bt .o{background:transparent;border:1px solid var(--ln);color:var(--txt)}
+.ok{color:#7fe0a5;font-size:13px;margin-top:8px;min-height:20px}
+h3.t{margin:0 0 10px;font-size:18px}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.fl select{font:14px Cairo,sans-serif;background:var(--pn);color:var(--txt);border:1px solid var(--ln);border-radius:10px;padding:8px 12px}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{position:sticky;top:0;background:#18181b;color:var(--mut);font-weight:700;text-align:right;padding:10px;white-space:nowrap}
+td{padding:9px 10px;border-top:1px solid var(--ln);vertical-align:top}tr{cursor:pointer}tbody tr:hover{background:#1a1a1d}td.c{font-weight:700;color:var(--gold);direction:ltr;text-align:right;white-space:nowrap}td.p{white-space:nowrap;color:var(--gold)}
+.ld{text-align:center;color:var(--mut);padding:40px}
+@media(max-width:760px){.res{grid-template-columns:1fr}.pics img,.noimg{height:220px}.sr input{font-size:20px}td.h{min-width:220px}}
+</style></head><body>
+<header><div class="lg">MT Capital<small>دليل أكواد الوحدات – للفريق</small></div><div class="st" id="st"><div>جاري التحميل...</div></div></header>
+<main>
+<div class="sr"><input id="q" type="search" placeholder="اكتب الكود… مثلاً 5070" autocomplete="off" aria-label="كود الوحدة"></div>
+<p class="hint">اكتب الكود (بـ MT أو من غيرها) أو أي كلمة من الوحدة. البيانات بتتحدث تلقائيًا مع الموقع.</p>
+<section id="res" class="res empty">اكتب كود الوحدة اللي العميل بعته في رسالة الواتساب</section>
+<h3 class="t">كل الوحدات</h3>
+<div class="fl"><select id="fd"><option value="">كل الأنواع</option></select><select id="fa"><option value="">كل المناطق</option></select></div>
+<div class="tw"><table><thead><tr><th>الكود</th><th>النوع</th><th>المنطقة</th><th>الوحدة</th><th>المكان</th><th>السعر</th><th>الحالة</th><th>اتعرضت</th></tr></thead><tbody id="tb"><tr><td colspan="8" class="ld">جاري تحميل الوحدات...</td></tr></tbody></table></div>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=t=>String(t).toLowerCase().replace(/[أإآا]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[ً-ْـ]/g,'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+const CODE=d=>d.code||('MT-'+(([...(d.hook+d.sub)].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7)%9000)+1000));
+const clean=t=>String(t).replace(/^[^؀-ۿA-Za-z0-9]+/,'').trim();
+let D=[],cur=null;
+const $=id=>document.getElementById(id);
+function show(d){cur=d;const r=$('res');if(!d){r.className='res empty';r.textContent='مفيش وحدة بالكود ده. اتأكد من الرقم أو جرّب كلمة من اسم الوحدة.';return}
+r.className='res';
+const pics=d.img&&d.img.length?`<div class="pics">${d.img.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>`:'<div class="noimg">مفيش صور للوحدة دي</div>';
+r.innerHTML=`<div>${pics}</div><div><div class="cd">${esc(d._c)}</div><h2>${esc(clean(d.hook))}</h2><p class="sub">${esc(clean(d.sub))}</p><p class="sub">📅 اتعرضت: ${esc(d.date||'—')}</p><div class="tg"><span style="${(d.status||'متاحة')==='متاحة'?'background:#123d26;color:#7fe0a5':'background:#4a1212;color:#ff9b9b'}">${esc(d.status||'متاحة')}</span><span class="b">${esc(d.deal)}</span><span>${esc(d.cat)}</span><span class="a">${esc(d.area)}</span></div><ul>${d.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${d.price.length?`<div class="pr">${esc(d.price.join(' – '))}</div>`:''}<div class="bt"><button id="cp">نسخ التفاصيل للعميل</button><a class="g" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt(d))}">ابعتها واتساب</a><a class="o" target="_blank" href="index.html#">افتح الموقع</a></div><div class="ok" id="ok"></div></div>`;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt(d));$('ok').textContent='اتنسخت ✓'}catch(e){$('ok').textContent='النسخ مش متاح هنا'}}}
+function txt(d){return `🏠 ${clean(d.hook)}\n📍 ${clean(d.sub)}\n${d.feats.map(f=>'✅ '+f).join('\n')}${d.price.length?'\n💰 '+d.price.join(' – '):''}\n🔖 كود: ${d._c}\n\n📞 MT Capital – 01096666295`}
+function find(q){q=N(q.trim());if(!q)return null;const n=q.replace(/[^0-9]/g,'');
+if(n.length===4){const e=D.find(d=>d._c.endsWith(n));if(e)return e}
+return D.find(d=>N(d._c+' '+d.hook+' '+d.sub+' '+d.feats.join(' ')).includes(q))||null}
+function table(){const fd=$('fd').value,fa=$('fa').value,q=N($('q').value.trim());
+const L=D.filter(d=>(!fd||d.deal===fd)&&(!fa||d.area===fa)&&(!q||N(d._c+' '+d.hook+' '+d.sub+' '+d.feats.join(' ')).includes(q.replace(/^mt-?/,''))||!q));
+$('tb').innerHTML=L.map((d,i)=>`<tr data-c="${esc(d._c)}"><td class="c">${esc(d._c)}</td><td>${esc(d.deal)}</td><td>${esc(d.area)}</td><td class="h">${esc(clean(d.hook))}</td><td>${esc(clean(d.sub))}</td><td class="p">${esc(d.price[0]||'—')}</td><td style="color:${(d.status||'متاحة')==='متاحة'?'#7fe0a5':'#ff9b9b'};white-space:nowrap">${esc(d.status||'متاحة')}</td><td style="white-space:nowrap;color:var(--mut)">${esc(d.date||'')}</td></tr>`).join('')||'<tr><td colspan="8" class="ld">مفيش نتايج</td></tr>'}
+$('tb').onclick=e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;show(D.find(d=>d._c===tr.dataset.c));scrollTo({top:0,behavior:'smooth'})};
+$('q').oninput=()=>{const v=$('q').value;if(v.trim())show(find(v));else{const r=$('res');r.className='res empty';r.textContent='اكتب كود الوحدة اللي العميل بعته في رسالة الواتساب'}table()};
+$('fd').onchange=table;$('fa').onchange=table;
+fetch('index.html?t='+Date.now()).then(r=>r.text()).then(h=>{
+const m=h.match(/const D=(\[[\s\S]*?\]);let deal/);D=JSON.parse(m[1]);D.forEach(d=>d._c=CODE(d));
+const deals=[...new Set(D.map(d=>d.deal))],areas=[...new Set(D.map(d=>d.area))];
+deals.forEach(v=>$('fd').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));areas.forEach(v=>$('fa').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
+const c=v=>D.filter(d=>d.deal===v).length;
+$('st').innerHTML=`<div>الإجمالي<b>${D.length}</b></div><div>متاحة<b>${D.filter(d=>(d.status||'متاحة')==='متاحة').length}</b></div><div>من المطور<b>${c('من المطور')}</b></div><div>من المالك<b>${c('من المالك')}</b></div><div>طلبات شراء<b>${c('طلبات شراء')}</b></div>`;
+table();const h0=location.hash.replace('#','');if(h0){$('q').value=h0;show(find(h0))}
+}).catch(()=>{$('tb').innerHTML='<tr><td colspan="8" class="ld">مش قادر يحمّل البيانات – جرّب تعمل ريفريش</td></tr>'});
+}
+</script></body></html>
