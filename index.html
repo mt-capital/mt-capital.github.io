@@ -25,7 +25,7 @@ a{color:inherit}
 @media(max-width:560px){.tb span{display:none}.logo small{display:none}}
 </style>
 <div class="top"><div class="in"><a class="logo" href="#"><i>MT</i><div><b>MT Capital</b><small>Your Home, Our Commitment</small></div></a>
-<div class="tb"><a class="w" href="https://wa.me/201096666295" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>واتساب</span></a><a class="c" href="tel:+201096666295"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>01096666295</span></a></div></div></div>
+<div class="tb"><button class="lang" id="lang" type="button" aria-label="Language">EN</button><a class="w" href="https://wa.me/201096666295" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>واتساب</span></a><a class="c" href="tel:+201096666295"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>01096666295</span></a></div></div></div>
 
 <style>
 .hero{background:linear-gradient(120deg,#1d2340 0%,#2d3a7a 55%,#ef5e4e 140%);color:#fff;padding:44px 16px 70px;position:relative;overflow:hidden}
@@ -176,4 +176,13 @@ document.getElementById('grid').addEventListener('click',e=>{if(e.target.closest
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h)open_(h,false);else{M.classList.remove('on');document.body.style.overflow=''}});
 if(location.hash.length>1)open_(location.hash.slice(1),false);
 }
+</script><style>.lang{font:700 14px Cairo,sans-serif;border:1.5px solid var(--ln);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
+body{top:0!important}.skiptranslate,iframe.skiptranslate,#goog-gt-tt,.goog-te-banner-frame{display:none!important}font{background:none!important;box-shadow:none!important}
+html.en body{direction:ltr}html.en .tags{direction:ltr}</style><div id="google_translate_element" style="display:none"></div>
+<script>
+{const en=/googtrans=\/ar\/en/.test(document.cookie);const b=document.getElementById('lang');
+if(en){document.documentElement.classList.add('en');document.documentElement.dir='ltr';document.documentElement.lang='en';b.textContent='عربي';
+window.googleTranslateElementInit=()=>new google.translate.TranslateElement({pageLanguage:'ar',includedLanguages:'en',autoDisplay:false},'google_translate_element');
+const sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.head.appendChild(sc);}
+b.onclick=()=>{const d=location.hostname;if(en){['','.'+d,d].forEach(x=>document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(x?';domain='+x:''))}else{document.cookie='googtrans=/ar/en;path=/'}location.reload()};}
 </script></body></html>
