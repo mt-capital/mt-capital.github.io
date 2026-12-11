@@ -72,7 +72,7 @@ const m=h.match(/const D=(\[[\s\S]*?\]);let deal/);D=JSON.parse(m[1]);D.forEach(
 const deals=[...new Set(D.map(d=>d.deal))],areas=[...new Set(D.map(d=>d.area))];
 deals.forEach(v=>$('fd').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));areas.forEach(v=>$('fa').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
 const c=v=>D.filter(d=>d.deal===v).length;
-$('st').innerHTML=`<div>الإجمالي<b>${D.length}</b></div><div>متاحة<b>${D.filter(d=>(d.status||'متاحة')==='متاحة').length}</b></div><div>من المطور<b>${c('من المطور')}</b></div><div>من المالك<b>${c('من المالك')}</b></div><div>طلبات شراء<b>${c('طلبات شراء')}</b></div>`;
+$('st').innerHTML=`<div>الإجمالي<b>${D.length}</b></div><div>متاحة<b>${D.filter(d=>(d.status||'متاحة')==='متاحة').length}</b></div><div>من المطور<b>${c('من المطور')}</b></div><div>من المالك<b>${c('من المالك')}</b></div><div>مطلوب<b>${c('مطلوب')}</b></div>`;
 table();const h0=location.hash.replace('#','');if(h0){$('q').value=h0;show(find(h0))}
 }).catch(()=>{$('tb').innerHTML='<tr><td colspan="8" class="ld">مش قادر يحمّل البيانات – جرّب تعمل ريفريش</td></tr>'});
 }
