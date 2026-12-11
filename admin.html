@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MT Capital – لوحة الإدارة</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-400.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-700.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f6f5f2;--pn:#fff;--ln:#e6e3dc;--txt:#1d1b18;--mut:#7a756c;--red:#e8553f;--grn:#1f9d55;--gold:#b8902a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 Cairo,system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px max(4vw,14px);background:#1d1b18;color:#fff}
+header b{font-size:20px}header small{color:#bbb;margin-inline-start:8px}
+button,select,input{font:inherit}
+.btn{border:0;border-radius:10px;padding:7px 14px;cursor:pointer;font-weight:700}
+.b1{background:var(--red);color:#fff}.b2{background:var(--grn);color:#fff}.b3{background:#eee;color:var(--txt)}.b4{background:transparent;color:#fff;border:1px solid #555}
+main{max-width:1200px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.login{max-width:380px;margin:60px auto;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:24px}
+.login input{width:100%;padding:11px 14px;border:1px solid var(--ln);border-radius:12px;margin:4px 0 12px;background:#faf9f7}
+.login .btn{width:100%;padding:11px}
+.err{color:var(--red);font-size:14px;min-height:20px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stats div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:8px 16px;color:var(--mut)}.stats b{color:var(--txt);font-size:20px;margin-inline-start:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.bar input,.bar select{padding:8px 12px;border:1px solid var(--ln);border-radius:10px;background:#fff}
+.bar input{flex:1 1 220px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{background:#fff;border:1px solid var(--ln)}.tabs button.on{background:#1d1b18;color:#fff}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:10px}
+.card h3{margin:0 0 4px;font-size:16px}.meta{color:var(--mut);font-size:13px}
+.tag{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;margin-inline-start:6px}
+.ok{background:#e3f5ea;color:var(--grn)}.no{background:#fdf0d9;color:#9a6a00}.sell{background:#fde7e3;color:var(--red)}.buy{background:#e5eefc;color:#2456b5}
+.act{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:170px}
+.act select{padding:6px 10px;border:1px solid var(--ln);border-radius:10px}
+.act a{text-align:center;text-decoration:none}
+.empty{text-align:center;color:var(--mut);padding:40px}
+@media(max-width:640px){.card{grid-template-columns:1fr}.act{min-width:0}}
+</style></head><body>
+<header><div><b>MT Capital</b><small>لوحة الإدارة</small></div><div id="who"></div></header>
+<main id="app"></main>
+<script>
+const sb=supabase.createClient('https://tblzzsmzrdhrecmitbap.supabase.co','sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe');
+const DOM='@members.mtcapital.app',app=document.getElementById('app'),who=document.getElementById('who');
+const STATUSES=['قيد المراجعة','اتنشرت','اتواصلنا','اتباعت / اتقفلت','مرفوض'];
+let profiles=[],subs=[],tab='subs';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='2'+p;return 'https://wa.me/'+p};
+const dt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
+
+function loginView(msg=''){
+  who.innerHTML='';
+  app.innerHTML=`<form class="login" id="lf"><h2 style="margin-top:0">دخول الإدارة</h2>
+  <label>اسم المستخدم</label><input id="u" autocomplete="username" required>
+  <label>كلمة السر</label><input id="p" type="password" autocomplete="current-password" required>
+  <div class="err" id="e">${esc(msg)}</div><button class="btn b1">دخول</button></form>`;
+  document.getElementById('lf').onsubmit=async e=>{e.preventDefault();
+    const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
+    document.getElementById('e').textContent='...';
+    const {error}=await sb.auth.signInWithPassword({email:u+DOM,password:p});
+    if(error){document.getElementById('e').textContent='اليوزر أو كلمة السر غلط';return}
+    start();
+  };
+}
+
+async function start(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)return loginView();
+  const {data:isA}=await sb.rpc('is_admin');
+  if(!isA){await sb.auth.signOut();return loginView('الحساب ده مش أدمن')}
+  who.innerHTML='<button class="btn b4" id="lo">تسجيل خروج</button>';
+  document.getElementById('lo').onclick=async()=>{await sb.auth.signOut();loginView()};
+  await load();
+}
+
+async function load(){
+  app.innerHTML='<div class="empty">بيحمّل...</div>';
+  const [a,b]=await Promise.all([sb.from('profiles').select('*').order('created_at',{ascending:false}),sb.from('submissions').select('*').order('created_at',{ascending:false})]);
+  if(a.error||b.error){app.innerHTML='<div class="empty">حصلت مشكلة في التحميل: '+esc((a.error||b.error).message)+'</div>';return}
+  profiles=a.data;subs=b.data;render();
+}
+
+function render(){
+  const byId=Object.fromEntries(profiles.map(p=>[p.id,p]));
+  const pend=subs.filter(s=>s.status==='قيد المراجعة').length,unv=profiles.filter(p=>!p.phone_verified).length;
+  app.innerHTML=`<div class="stats"><div>طلبات جديدة<b>${pend}</b></div><div>كل الطلبات<b>${subs.length}</b></div><div>الحسابات<b>${profiles.length}</b></div><div>أرقام مستنية تأكيد<b>${unv}</b></div></div>
+  <div class="tabs"><button class="btn ${tab==='subs'?'on':''}" data-t="subs">الطلبات</button><button class="btn ${tab==='users'?'on':''}" data-t="users">الحسابات</button><button class="btn b3" id="rl">🔄 تحديث</button></div>
+  <div class="bar"><input id="q" placeholder="دوّر باسم، رقم، يوزر، منطقة، كود التأكيد..."><select id="fs"><option value="">كل الحالات</option>${STATUSES.map(s=>`<option>${s}</option>`).join('')}</select><select id="fk"><option value="">عرض وطلب</option><option value="sell">عرض وحدة</option><option value="buy">طلب وحدة</option></select></div>
+  <div id="list"></div>`;
+  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  document.getElementById('rl').onclick=load;
+  ['q','fs','fk'].forEach(id=>document.getElementById(id).oninput=()=>list(byId));
+  if(tab==='users'){document.getElementById('fs').style.display=document.getElementById('fk').style.display='none'}
+  list(byId);
+}
+
+function list(byId){
+  const q=document.getElementById('q').value.trim().toLowerCase(),fs=document.getElementById('fs').value,fk=document.getElementById('fk').value,L=document.getElementById('list');
+  if(tab==='users'){
+    const rows=profiles.filter(p=>!q||[p.username,p.full_name,p.phone,p.verify_code].join(' ').toLowerCase().includes(q));
+    L.innerHTML=rows.length?rows.map(p=>`<div class="card"><div><h3>${esc(p.full_name||'—')} <span class="tag ${p.phone_verified?'ok':'no'}">${p.phone_verified?'الرقم متأكد':'مستني التأكيد'}</span></h3>
+      <div class="meta">${esc(p.username)} • ${esc(p.phone)} • كود: <b>${esc(p.verify_code||'—')}</b> • ${dt(p.created_at)} • طلباته: ${subs.filter(s=>s.user_id===p.id).length}</div></div>
+      <div class="act"><button class="btn ${p.phone_verified?'b3':'b2'}" data-v="${p.id}" data-to="${!p.phone_verified}">${p.phone_verified?'إلغاء التأكيد':'✔ تأكيد الرقم'}</button><a class="btn b3" href="${wa(p.phone)}" target="_blank" rel="noopener">واتساب</a></div></div>`).join(''):'<div class="empty">مفيش حسابات</div>';
+  }else{
+    const rows=subs.filter(s=>{const p=byId[s.user_id]||{};return(!fs||s.status===fs)&&(!fk||s.kind===fk)&&(!q||[s.area,s.cat,s.op,s.price,s.details,s.size,p.full_name,p.phone,p.username].join(' ').toLowerCase().includes(q))});
+    L.innerHTML=rows.length?rows.map(s=>{const p=byId[s.user_id]||{};return`<div class="card"><div>
+      <h3><span class="tag ${s.kind==='sell'?'sell':'buy'}">${s.kind==='sell'?'عرض وحدة':'طلب وحدة'}</span> ${esc([s.op,s.cat].filter(Boolean).join(' '))} – ${esc(s.area||'')}</h3>
+      <div>${s.size?'المساحة: '+esc(s.size)+'م • ':''}${s.price?'السعر: '+esc(s.price):''}</div>
+      ${s.details?`<div class="meta">${esc(s.details)}</div>`:''}
+      <div class="meta">${esc(p.full_name||'')} • ${esc(p.phone||'')} <span class="tag ${p.phone_verified?'ok':'no'}">${p.phone_verified?'الرقم متأكد':'مستني التأكيد'}</span> • ${dt(s.created_at)}</div></div>
+      <div class="act"><select data-s="${s.id}">${STATUSES.map(x=>`<option ${x===s.status?'selected':''}>${x}</option>`).join('')}</select>
+      <a class="btn b2" href="${wa(p.phone)}" target="_blank" rel="noopener">واتساب العميل</a>
+      ${p.id&&!p.phone_verified?`<button class="btn b3" data-v="${p.id}" data-to="true">✔ تأكيد الرقم</button>`:''}
+      <button class="btn b3" data-d="${s.id}" style="color:var(--red)">مسح</button></div></div>`}).join(''):'<div class="empty">مفيش طلبات</div>';
+  }
+  L.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.rpc('admin_set_verified',{uid:b.dataset.v,v:b.dataset.to==='true'});if(error)return alert(error.message);const p=profiles.find(x=>x.id===b.dataset.v);p.phone_verified=b.dataset.to==='true';render()});
+  L.querySelectorAll('[data-s]').forEach(sel=>sel.onchange=async()=>{const {error}=await sb.rpc('admin_set_status',{sid:+sel.dataset.s,s:sel.value});if(error)return alert(error.message);subs.find(x=>x.id==sel.dataset.s).status=sel.value;render()});
+  L.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('متأكد إنك عايز تمسح الطلب ده؟'))return;const {error}=await sb.rpc('admin_delete_submission',{sid:+b.dataset.d});if(error)return alert(error.message);subs=subs.filter(x=>x.id!=b.dataset.d);render()});
+}
+start();
+</script></body></html>
