@@ -676,4 +676,18 @@ var k=document.createElement('div');k.style.cssText='position:fixed;bottom:12px;
 @media(min-width:1180px){#adsS .slot[data-s^="H"]{display:none}}
 @media(min-width:1100px) and (max-width:1179px){.ads.s{display:grid!important;grid-template-columns:1fr 1fr!important}#adsS .slot[data-s^="S"]{display:none}}
 </style>
+<script>
+/* إحصائيات الزوار بدون أسماء: المصدر والجهاز والوحدات اللي اتفتحت */
+(function(){var c=null;try{c=supabase.createClient('https://tblzzsmzrdhrecmitbap.supabase.co','sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe')}catch(e){return}
+function rp(n,a){try{c.rpc(n,a).then(function(){},function(){})}catch(e){}}
+try{if(!sessionStorage.getItem('mtvs')){sessionStorage.setItem('mtvs','1');
+ var ua=navigator.userAgent,r=(document.referrer||'').toLowerCase(),u=(new URLSearchParams(location.search).get('utm_source')||'').toLowerCase(),src='direct';
+ var t=u+' '+r;
+ if(/whatsapp|wa\.me/.test(t))src='whatsapp';else if(/instagram/.test(t)||/Instagram/.test(ua))src='instagram';else if(/facebook|fb\.|fbclid/.test(t+location.search)||/FBAN|FBAV|FB_IAB/.test(ua))src='facebook';
+ else if(/google/.test(t))src='google';else if(/tiktok/.test(t)||/TikTok|musical_ly/.test(ua))src='tiktok';else if(/t\.co|twitter|x\.com/.test(t))src='x';
+ else if(r&&r.indexOf(location.hostname)<0)src='other_site';
+ var dev=/iPad|Tablet/i.test(ua)?'tablet':(/Mobi|Android|iPhone/i.test(ua)?'mobile':'desktop');
+ rp('log_visit',{p_source:src,p_device:dev})}}catch(e){}
+if(typeof open_==='function'){var o=open_;open_=function(code){try{var k='mto_'+code;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');rp('log_open',{p_code:code})}}catch(e){}return o.apply(this,arguments)}}
+})();</script>
 </body></html>
