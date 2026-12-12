@@ -28,10 +28,28 @@ a{color:inherit}
 <div class="tb"><button class="acct" id="acctBtn" type="button">👤 سجّل معانا</button><button class="lang notranslate" id="lang" type="button" aria-label="Language">EN</button><a class="w" href="https://wa.me/201096666295" target="_blank"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span>واتساب</span></a><a class="c" href="tel:+201096666295"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>01096666295</span></a></div></div></div>
 
 <style>
+.nb{background:#141a33;color:#fff;display:flex;align-items:stretch;border-bottom:2px solid var(--gold);position:relative;z-index:15}
+.nb .lb{flex:none;display:flex;align-items:center;gap:6px;background:var(--acc);font:800 14px Cairo,sans-serif;padding:0 14px;white-space:nowrap}
+.nb .lb i{width:8px;height:8px;border-radius:50%;background:#fff;animation:nbp 1.4s infinite}
+@keyframes nbp{50%{opacity:.25}}
+.nb .vw{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.nb .tr{display:flex;width:max-content;animation:nbs var(--d,90s) linear infinite}
+.nb:hover .tr,.nb:focus-within .tr{animation-play-state:paused}
+@keyframes nbs{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.nb a{display:flex;align-items:center;gap:8px;padding:9px 18px;text-decoration:none;color:#fff;font:600 14.5px Cairo,sans-serif;white-space:nowrap;border-inline-start:1px solid #ffffff22}
+.nb a:hover{background:#ffffff14}
+.nb a b{font:800 12px Cairo,sans-serif;padding:2px 9px;border-radius:20px;background:#ffffff1f;color:#ffd27a}
+.nb a b.ln{background:var(--gold);color:#141a33}
+.nb a small{opacity:.6;font-size:12px}
+@media (prefers-reduced-motion:reduce){.nb .vw{overflow-x:auto;scrollbar-width:none}.nb .tr{animation:none}}
+</style>
+<div class="nb" id="nb" aria-label="أخبار عقارية ولونشات"><div class="lb"><i></i>أخبار ولونشات</div><div class="vw"><div class="tr" id="nbt"></div></div></div>
+
+<style>
 .hero{background:linear-gradient(120deg,#1d2340 0%,#2d3a7a 55%,#ef5e4e 140%);color:#fff;padding:44px 16px 70px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;inset:auto -80px -120px auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(#ffffff22,transparent 70%)}
 .hero .in{max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:1}
-.hero h1{font:800 clamp(26px,5vw,44px)/1.25 Cairo;margin:0 0 8px;text-wrap:balance}.hero p{margin:0 auto;max-width:640px;opacity:.9}
+.hero h1{font:800 clamp(21px,3.6vw,32px)/1.3 Cairo;margin:0 0 6px;text-wrap:balance}.hero p{margin:0 auto;max-width:600px;opacity:.9;font-size:15px}
 .tabs{display:inline-flex;background:#ffffff1f;border-radius:14px;padding:4px;margin:22px 0 10px;gap:4px;flex-wrap:wrap;justify-content:center}
 .tabs button{font:700 15px Cairo;border:0;background:transparent;color:#fff;padding:9px 18px;border-radius:10px;cursor:pointer}.tabs button.on{background:#fff;color:var(--ink)}
 .sb{display:flex;background:#fff;border-radius:16px;padding:6px;box-shadow:0 12px 40px #0004;max-width:760px;margin:0 auto}
@@ -39,8 +57,20 @@ a{color:inherit}
 .sb button{border:0;background:var(--acc);color:#fff;font:700 16px Cairo;padding:0 26px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
 .stats{display:flex;justify-content:center;gap:26px;margin-top:22px;flex-wrap:wrap}.stats div{font-size:14px;opacity:.9}.stats b{display:block;font:800 24px Cairo}
 </style>
-<section class="hero"><div class="in"><h1>لاقي بيتك أو استثمارك الجاي في أي مكان في مصر</h1><p>شقق وفيلات وشاليهات ومحلات وأراضي في كل مصر.. من المطورين ومن الملاك مباشرة، وبتتحدث كل يوم.</p>
-<div class="tabs" id="deals"></div>
+<style>
+.dd{position:relative;display:inline-block;margin:18px 0 12px;z-index:5}
+#ddB{display:flex;align-items:center;gap:10px;font:700 15px Cairo,sans-serif;border:0;background:#ffffff26;color:#fff;padding:10px 18px;border-radius:12px;cursor:pointer}
+#ddB:hover,.dd.on #ddB{background:#fff;color:var(--ink)}
+#ddB b{font-weight:800}#ddB .cv{font-size:12px;transition:transform .2s}.dd.on .cv{transform:rotate(180deg)}
+.hb{display:inline-flex;flex-direction:column;gap:3px}.hb i{display:block;width:18px;height:2.5px;border-radius:2px;background:currentColor}
+.dd .tabs{display:none;position:static;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:#fff;border-radius:14px;padding:6px;margin:8px auto 0;min-width:230px;box-shadow:0 16px 40px #0005;gap:2px}
+.dd.on .tabs{display:flex}
+.dd .tabs button{color:var(--ink);text-align:start;padding:10px 14px;font-size:15px}
+.dd .tabs button:hover{background:#f2f3f8}.dd .tabs button.on{background:var(--ink);color:#fff}
+.grid .add.ing{grid-column:1/-1;max-width:none;width:100%;margin:6px 0}
+</style>
+<section class="hero"><div class="in"><h1>هتلاقي بيتك أو استثمارك الجاي في أي مكان في مصر</h1><p>شقق وفيلات وشاليهات ومحلات وأراضي في كل مصر.. من المطورين ومن الملاك مباشرة، وبتتحدث كل يوم.</p>
+<div class="dd" id="dd"><button type="button" id="ddB" aria-haspopup="true" aria-expanded="false"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>الأقسام: <b id="ddV">الكل</b><span class="cv" aria-hidden="true">▾</span></button><div class="tabs" id="deals"></div></div>
 <div class="sb"><input id="q" type="search" placeholder="بحث" aria-label="بحث"><button type="button" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button></div>
 <div class="stats" id="stats"></div></div></section>
 
@@ -53,7 +83,23 @@ a{color:inherit}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cnt{max-width:1240px;margin:18px auto 0;padding:0 16px;color:var(--mut);font-size:15px}.cnt b{color:var(--ink)}
 </style>
-<div class="fl"><div class="fbox"><div class="row" id="cats"><b>النوع</b></div><div class="row" id="areas"><b>المنطقة</b></div></div></div>
+<style>
+.fdd{flex-direction:row!important;flex-wrap:wrap;gap:10px!important}
+.dd2{position:relative;flex:1 1 220px}
+.ddb{width:100%;display:flex;align-items:center;gap:8px;font:700 15px Cairo,sans-serif;border:1.5px solid var(--ln);background:#fff;color:var(--mut);padding:11px 14px;border-radius:12px;cursor:pointer}
+.ddb b{color:var(--ink);font-weight:800}.ddb .cv{margin-inline-start:auto;font-size:12px;transition:transform .2s}
+.dd2.on .ddb{border-color:var(--ink)}.dd2.on .cv{transform:rotate(180deg)}
+.dd2 .row{display:none;position:absolute;top:calc(100% + 6px);right:0;left:0;z-index:12;flex-direction:column;gap:2px;background:#fff;border-radius:14px;padding:6px;box-shadow:0 16px 40px #1d234033;max-height:320px;overflow-y:auto}
+.dd2.on .row{display:flex}.dd2 .row b{display:none}
+.dd2 .row .chip{border:0;border-radius:10px;text-align:start;padding:10px 12px;font-size:15px}
+.dd2 .row .chip:hover{background:#f2f3f8}.dd2 .row .chip.on{background:var(--ink);color:#fff}
+.grid .card[hidden]{display:none!important}
+.pg{max-width:1240px;margin:-50px auto 60px;padding:0 16px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.pg button{min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ln);background:#fff;color:var(--ink);font:800 15px Cairo,sans-serif;cursor:pointer;padding:0 12px}
+.pg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.pg button:disabled{opacity:.4;cursor:default}
+.pg span{color:var(--mut);padding:0 4px}.pg small{flex-basis:100%;text-align:center;color:var(--mut);font-size:13px}
+</style>
+<div class="fl"><div class="fbox fdd"><div class="dd2"><button type="button" class="ddb" aria-expanded="false">النوع: <b>الكل</b><span class="cv" aria-hidden="true">▾</span></button><div class="row" id="cats"><b>النوع</b></div></div><div class="dd2"><button type="button" class="ddb" aria-expanded="false">المنطقة: <b>الكل</b><span class="cv" aria-hidden="true">▾</span></button><div class="row" id="areas"><b>المنطقة</b></div></div></div></div>
 <p class="cnt" id="count"></p>
 
 <style>
@@ -80,7 +126,7 @@ a{color:inherit}
 .empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:16px;padding:40px;border:1px solid var(--ln)}
 .empty a{display:inline-block;margin-top:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:10px}
 </style>
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid"></div><nav class="pg" id="pg" aria-label="الصفحات"></nav>
 <style>
 .card{cursor:pointer}.more{margin-top:12px;width:100%;font:700 15px Cairo,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.more:hover{background:var(--ink);color:#fff}
 .md{position:fixed;inset:0;background:#0d1020cc;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
@@ -218,7 +264,13 @@ window.MTsubmit=async(m,v)=>{if(!user){pending={m,v:(()=>{const o={};['aOp','aCa
 load();
 })();
 </script>
-<footer>للحجز والتفاصيل – واتساب أو اتصال<br><b>01096666295</b><br>MT Capital – Your Home, Our Commitment<small>الأسعار والعروض قابلة للتغيير، اتأكد من آخر سعر قبل الحجز.</small></footer>
+<footer>للحجز والتفاصيل – واتساب أو اتصال<br><b>01096666295</b><br>MT Capital – Your Home, Our Commitment<small>الأسعار والعروض قابلة للتغيير، اتأكد من آخر سعر قبل الحجز.</small><div id="vc" style="margin-top:12px;font-size:14px;color:#cfd3e6"></div>
+<script>
+{const el=document.getElementById('vc');const show=n=>{if(n>0)el.innerHTML='👀 عدد زوار الموقع: <b style="color:#fff;font:800 16px Cairo,sans-serif">'+Number(n).toLocaleString('en-US')+'</b>'};
+try{const c=supabase.createClient('https://tblzzsmzrdhrecmitbap.supabase.co','sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe');let first=true;try{const k='mtv'+new Date().toLocaleDateString('en-CA');first=!localStorage.getItem(k);localStorage.setItem(k,'1')}catch(e){}
+c.rpc('hit_visit',{first}).then(r=>{if(!r.error)show(r.data);else if(window.MT_PREVIEW)show(window.MT_PREVIEW)},()=>{if(window.MT_PREVIEW)show(window.MT_PREVIEW)})}catch(e){if(window.MT_PREVIEW)show(window.MT_PREVIEW)}}
+</script>
+</footer>
 <div class="fab"><a class="c" href="tel:+201096666295" aria-label="اتصال"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a><a class="w" href="https://wa.me/201096666295" target="_blank" aria-label="واتساب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg></a></div>
 
 <script>
@@ -280,6 +332,169 @@ document.addEventListener('keydown',e=>{if(!M.classList.contains('on'))return;if
 document.getElementById('grid').addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card[data-c]');if(c)open_(c.dataset.c)});
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(h)open_(h,false);else{M.classList.remove('on');document.body.style.overflow=''}});
 if(location.hash.length>1)open_(location.hash.slice(1),false);
+
+/* ===== MT news & launches bar ===== */
+const NEWS=[
+{t:'السوق شغال: مبيعات عقارية بـ 1.35 تريليون جنيه لأكتر من 103 ألف وحدة في أول 9 شهور من 2026',s:'جريدة المطور',d:'2026-11-04'},
+{t:'تسليم 26 عمارة من "سكن لكل المصريين" في 6 أكتوبر من 15 ديسمبر لحد 7 فبراير',s:'مصراوي',d:'2026-12-12'},
+{t:'الإيجار القديم: الدولة بتوفّر سكن بديل للمستأجرين، والتقديم مفتوح لحد 12 يناير 2027 على منصة مصر الرقمية',s:'صدى البلد',d:'2026-11-09'},
+{t:'غرب القاهرة (أكتوبر وزايد) سجّل مبيعات بحوالي 114 مليار جنيه في 9 شهور',s:'جريدة المطور',d:'2026-11-04'},
+{t:'التصالح في مخالفات البناء: مد المهلة لحد 4 مايو 2027 عشان أصحاب العقارات يقننوا أوضاعهم',s:'الجريدة العقارية',d:'2026-12-11'},
+{t:'الإسكان: طرح 200 ألف وحدة سكنية مطلع 2027 ضمن برنامج المليون وحدة',s:'مصراوي',d:'2026-12-09'},
+{t:'4 آلاف وحدة جديدة للمصريين في الخارج ضمن مبادرة "بيتك في مصر"',s:'مصراوي',d:'2026-12-11'},
+{t:'الشيخ زايد: مشروع على 205 فدان عدّى 70% تنفيذ، فيه 3 أبراج لحد 40 دور و600 غرفة فندقية',s:'مصراوي',d:'2026-12-08'},
+{t:'عائد إيجار الشقة غرفتين حوالي 6.6% في السنة في التجمع و8.2% في الساحل',s:'جريدة المطور',d:'2026-11-04'},
+{t:'117 فرصة استثمارية على أراضي المدن الجديدة خلال ديسمبر، منها 6 أكتوبر والتجمع والشروق',s:'القاهرة مباشر',d:'2026-12-07'},
+{t:'خبير عقاري: المطورين بيمدّوا التقسيط لـ12 و15 سنة وبيقدّموا خصومات واضحة.. فرصة للمشتري',s:'مصراوي',d:'2026-12-07'},
+{t:'متوسط سعر متر الشقق في القاهرة الجديدة حوالي 31 ألف جنيه حسب منصات الإعلانات',s:'القاهرة مباشر',d:'2026-12-03'}
+];
+{const WAN='201096666295',W=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
+const L=D.filter(d=>d.deal==='من المطور'&&(d.status||'متاحة')==='متاحة').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.hot?1:0)-(a.hot?1:0)).slice(0,10);
+const items=[];const n=Math.max(NEWS.length,L.length);
+for(let i=0;i<n;i++){if(NEWS[i])items.push(`<a target="_blank" rel="noopener" href="${W('أهلاً، شفت الخبر ده على موقع MT Capital وعايز أعرف الفرص المتاحة:\n📰 '+NEWS[i].t)}"><b>خبر</b>${esc(NEWS[i].t)}<small>${esc(NEWS[i].s)}</small></a>`);
+ if(L[i])items.push(`<a target="_blank" rel="noopener" href="${W(WAmsg(L[i]))}"><b class="ln">لونش</b>${esc(clean(L[i].hook))}<small>${esc(tr(L[i].area))}</small></a>`)}
+const t=document.getElementById('nbt');if(t){t.innerHTML=items.join('')+items.join('');t.style.setProperty('--d',Math.max(60,items.length*7)+'s')}}
+
+/* ===== Dropdowns (☰ الأقسام, النوع, المنطقة) + 15 per page + move "اعرض وحدتك" ===== */
+{const dd=document.getElementById('dd'),db=document.getElementById('ddB'),dv=document.getElementById('ddV'),dl=document.getElementById('deals');
+const all=[];
+const mk=(wrap,btn,list,setLab)=>{const lab=()=>{const o=list.querySelector('button.on');setLab(o?o.textContent:'الكل')};lab();all.push(wrap);
+ btn.onclick=e=>{e.stopPropagation();const was=wrap.classList.contains('on');all.forEach(w=>w.classList.remove('on'));wrap.classList.toggle('on',!was);btn.setAttribute('aria-expanded',!was)};
+ list.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>{wrap.classList.remove('on');btn.setAttribute('aria-expanded','false');lab()},0)});
+ new MutationObserver(lab).observe(list,{childList:true})};
+if(dd&&db)mk(dd,db,dl,t=>dv.textContent=t);
+document.querySelectorAll('.dd2').forEach(w=>{const b=w.querySelector('.ddb');mk(w,b,w.querySelector('.row'),t=>b.querySelector('b').textContent=t)});
+document.addEventListener('click',e=>{all.forEach(w=>{if(!w.contains(e.target))w.classList.remove('on')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')all.forEach(w=>w.classList.remove('on'))});
+const add=document.getElementById('add'),g=document.getElementById('grid'),pg=document.getElementById('pg'),PER=15;let page=1,sig='';
+if(add)add.classList.add('ing');
+const ob=new MutationObserver(()=>lay());
+function lay(){ob.disconnect();
+ const cards=[...g.querySelectorAll('.card')];const s=cards.length+'|'+(cards[0]?.dataset.c||'');if(s!==sig){sig=s;page=1}
+ const pages=Math.max(1,Math.ceil(cards.length/PER));if(page>pages)page=pages;
+ cards.forEach((c,k)=>c.hidden=!(k>=(page-1)*PER&&k<page*PER));
+ const vis=cards.filter(c=>!c.hidden);
+ if(add){const at=vis.length>9?vis[8]:null;if(at){if(at.nextSibling!==add)at.after(add)}else if(g.lastElementChild!==add)g.appendChild(add)}
+ if(pg){if(pages<2)pg.innerHTML='';else{const n=[];for(let p=1;p<=pages;p++){if(p===1||p===pages||Math.abs(p-page)<=1)n.push(p);else if(n[n.length-1]!=='…')n.push('…')}
+  pg.innerHTML=`<button type="button" data-p="${page-1}" ${page===1?'disabled':''} aria-label="السابقة">›</button>`+n.map(p=>p==='…'?'<span>…</span>':`<button type="button" data-p="${p}" class="${p===page?'on':''}">${p}</button>`).join('')+`<button type="button" data-p="${page+1}" ${page===pages?'disabled':''} aria-label="التالية">‹</button><small>صفحة ${page} من ${pages} • ${cards.length} إعلان</small>`}}
+ ob.observe(g,{childList:true})}
+if(pg)pg.onclick=e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;lay();document.getElementById('count')?.scrollIntoView({behavior:'smooth',block:'start'})};
+if(g)lay();}
+
+/* ===== MT customer-service chat (rule based, free) ===== */
+{const WAN='201096666295',W=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
+const AG=`<svg viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="agS" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2d3a7a"/><stop offset="1" stop-color="#1d2340"/></linearGradient></defs>
+<path d="M14 130c2-30 20-44 46-44s44 14 46 44z" fill="url(#agS)"/>
+<path d="M46 88l14 20 14-20z" fill="#fff"/><path d="M57 92h6l-1 7 3 18-5 6-5-6 3-18z" fill="#c99a2e"/>
+<rect x="74" y="100" width="18" height="11" rx="3" fill="#c99a2e"/><text x="83" y="108.5" font-size="7" font-weight="800" text-anchor="middle" fill="#1d2340" font-family="Arial">MT</text>
+<rect x="52" y="70" width="16" height="20" rx="7" fill="#e0a882"/>
+<ellipse cx="60" cy="52" rx="24" ry="27" fill="#f1bf98"/>
+<path d="M35 50c-2-20 10-33 26-33 17 0 27 12 25 31-4-8-9-13-17-15-9 6-21 9-34 17z" fill="#2b1d16"/>
+<ellipse cx="51" cy="54" rx="2.6" ry="3.2" fill="#2b1d16"/><ellipse cx="69" cy="54" rx="2.6" ry="3.2" fill="#2b1d16"/>
+<path d="M46 47q5-3 9 0M65 47q5-3 9 0" stroke="#2b1d16" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M51 66q9 8 18 0" stroke="#b04a3a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="45" cy="62" r="3.5" fill="#f3a08a" opacity=".5"/><circle cx="75" cy="62" r="3.5" fill="#f3a08a" opacity=".5"/>
+<path d="M32 52c0-20 12-32 28-32s28 12 28 32" stroke="#1d2340" stroke-width="4.5" fill="none"/>
+<rect x="27" y="47" width="10" height="17" rx="5" fill="#1d2340"/><rect x="83" y="47" width="10" height="17" rx="5" fill="#1d2340"/>
+<path d="M32 62c0 9 6 13 16 13" stroke="#1d2340" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="75" r="3.5" fill="#ef5e4e"/>
+</svg>`;
+const st=document.createElement('style');st.textContent=`
+.cbB{position:fixed;right:10px;bottom:6px;z-index:40;border:0;background:none;padding:0;cursor:pointer;width:96px;height:104px;filter:drop-shadow(0 10px 18px #1d234055);transition:transform .2s}
+.cbB:hover{transform:translateY(-3px)}.cbB svg{width:100%;height:100%;display:block}
+.cbB::before{content:"";position:absolute;inset:auto 8px 2px 8px;height:78%;border-radius:50% 50% 18px 18px;background:radial-gradient(circle at 50% 35%,#fff,#e8ecf8);z-index:-1;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.cbB i{position:absolute;top:18px;left:10px;width:14px;height:14px;border-radius:50%;background:#3ddc84;border:3px solid #fff}
+.cbT{position:fixed;right:112px;bottom:46px;z-index:40;background:#fff;color:var(--ink);border-radius:18px 18px 4px 18px;padding:11px 15px;font:600 14px/1.5 Cairo,sans-serif;box-shadow:0 10px 26px #1d234033;max-width:230px;cursor:pointer;border:1px solid var(--ln)}
+.cbT b{display:block;font:800 14px Cairo;color:var(--acc)}
+.cbT::after{content:"";position:absolute;right:-7px;bottom:10px;border:8px solid transparent;border-left-color:#fff;border-right:0}
+.cbT button{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;border:0;background:#1d2340;color:#fff;font:700 12px Cairo;cursor:pointer}
+.cbP{position:fixed;right:16px;bottom:16px;z-index:45;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100vh - 32px));background:#fff;border-radius:20px;box-shadow:0 24px 60px #0d102055;display:none;flex-direction:column;overflow:hidden}
+.cbP.on{display:flex}
+.cbH{background:linear-gradient(120deg,#1d2340,#2d3a7a);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.cbH .av{width:46px;height:46px;border-radius:50%;background:#e8ecf8;position:relative;flex:none;overflow:visible;border:2px solid var(--gold)}.cbH .av svg{width:100%;height:100%;border-radius:50%}
+.cbH b{display:block;font:800 16px Cairo}.cbH small{opacity:.85;font-size:12px}
+.cbH button{margin-inline-start:auto;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font:700 18px Cairo;cursor:pointer;flex:none}
+.cbM{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:#eef0f6}
+.cbM .m{max-width:86%;padding:9px 13px;border-radius:16px 16px 16px 4px;font-size:14.5px;line-height:1.6;background:#fff;box-shadow:0 1px 4px #1d234012;align-self:flex-start}
+.cbM .m.u{align-self:flex-end;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px}
+.cbM .ty{display:flex;gap:4px;padding:12px 14px}.cbM .ty i{width:7px;height:7px;border-radius:50%;background:#9aa0b8;animation:cbd 1s infinite}.cbM .ty i:nth-child(2){animation-delay:.15s}.cbM .ty i:nth-child(3){animation-delay:.3s}
+@keyframes cbd{50%{transform:translateY(-4px);opacity:.4}}
+.cbO{display:flex;flex-wrap:wrap;gap:6px}
+.cbO button{font:700 13.5px Cairo,sans-serif;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:20px;padding:6px 13px;cursor:pointer}
+.cbO button:hover{background:var(--ink);color:#fff}.cbO button.wa{border-color:var(--wa);background:var(--wa);color:#fff}
+.cbU{background:#fff;border-radius:14px;border:1px solid var(--ln);padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.cbU .p{font:800 15px Cairo;color:var(--ink)}.cbU h4{margin:0;font:700 14px/1.45 Cairo}.cbU .s{font-size:12.5px;color:var(--mut)}
+.cbU .r{display:flex;gap:6px;margin-top:6px}.cbU .r button,.cbU .r a{flex:1;text-align:center;text-decoration:none;font:700 13px Cairo,sans-serif;border-radius:10px;padding:8px;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink)}
+.cbU .r a{background:var(--wa);border-color:var(--wa);color:#fff}
+.cbF{display:flex;gap:6px;padding:10px;border-top:1px solid var(--ln);background:#fff}
+.cbF input{flex:1;font:500 16px Cairo,sans-serif;border:1.5px solid var(--ln);border-radius:22px;padding:9px 14px;outline:none}.cbF input:focus{border-color:var(--ink)}
+.cbF button{width:44px;height:44px;border-radius:50%;border:0;background:var(--acc);color:#fff;font:800 18px Cairo;cursor:pointer;flex:none}
+@media(max-width:560px){.cbB{width:78px;height:86px}.cbT{right:90px;bottom:36px;max-width:190px;font-size:13px}}
+`;document.head.appendChild(st);
+const btn=document.createElement('button');btn.className='cbB';btn.type='button';btn.innerHTML=AG+'<i></i>';btn.setAttribute('aria-label','كلّم خدمة العملاء');
+const tip=document.createElement('div');tip.className='cbT';tip.innerHTML='<button type="button" aria-label="إخفاء">×</button><b>هنا لمساعدتك فورًا 👋</b>بيع أو شراء أو إيجار.. قولّي بتدوّر على إيه';tip.hidden=true;
+const P=document.createElement('div');P.className='cbP';P.setAttribute('role','dialog');P.setAttribute('aria-label','خدمة عملاء MT Capital');
+P.innerHTML='<div class="cbH"><div class="av">'+AG+'</div><div><b>هنا لمساعدتك فورًا</b><small>بيع • شراء • إيجار</small></div><button type="button" aria-label="إغلاق">×</button></div><div class="cbM"></div><form class="cbF"><input placeholder="اكتب سؤالك… مثلاً: شقة في زايد بـ 5 مليون" aria-label="رسالتك"><button type="submit" aria-label="إرسال">➤</button></form>';
+document.body.append(tip,btn,P);const M=P.querySelector('.cbM'),F=P.querySelector('.cbF'),I=F.querySelector('input');
+let tipT=setTimeout(()=>{if(!P.classList.contains('on'))tip.hidden=false},2500);
+tip.onclick=e=>{tip.hidden=true;if(e.target.tagName!=='BUTTON')show()};
+const show=()=>{clearTimeout(tipT);tip.hidden=true;P.classList.add('on');btn.style.display='none';if(!M.children.length)start()};
+const hide=()=>{P.classList.remove('on');btn.style.display=''};tip.querySelector('button').onclick=e=>{e.stopPropagation();tip.hidden=true;clearTimeout(tipT)};btn.onclick=show;P.querySelector('.cbH button').onclick=hide;
+const end=()=>M.scrollTop=M.scrollHeight;
+let q=Promise.resolve();
+const say=(h)=>{q=q.then(()=>new Promise(r=>{const t=document.createElement('div');t.className='m ty';t.innerHTML='<i></i><i></i><i></i>';M.appendChild(t);end();setTimeout(()=>{t.remove();const e=document.createElement('div');e.className='m';e.innerHTML=h;M.appendChild(e);end();r()},Math.min(1400,450+h.length*6))}));return q};
+const me=t=>{const e=document.createElement('div');e.className='m u';e.textContent=t;M.appendChild(e);end()};
+const opts=list=>{q=q.then(()=>{const e=document.createElement('div');e.className='cbO';list.forEach(([lab,fn,cls])=>{const b=document.createElement('button');b.type='button';b.textContent=lab;if(cls)b.className=cls;b.onclick=()=>{e.remove();me(lab);fn()};e.appendChild(b)});M.appendChild(e);end()});return q};
+const clr=()=>M.querySelectorAll('.cbO').forEach(e=>e.remove());
+let S={};
+const BUY=['من المطور','من المالك','ريسيل','أراضي للبيع'],RENT=['إيجار مفروش','إيجار قانون جديد'];
+const pv=d=>{const t=N((d.price||[])[0]||'');let m=t.match(/([\d.,]+)\s*مليون/);if(m)return parseFloat(m[1].replace(/,/g,''))*1e6;m=t.match(/([\d.,]+)\s*الف/);if(m)return parseFloat(m[1].replace(/,/g,''))*1e3;m=t.match(/\d[\d,]{4,}/);if(m)return parseFloat(m[0].replace(/,/g,''));return null};
+const pool=()=>D.filter(d=>(d.status||'متاحة')==='متاحة'&&(S.mode==='rent'?RENT:BUY).includes(d.deal));
+const menu=()=>opts([['🏠 عايز أشتري',()=>{S={mode:'buy'};next()}],['🔑 عايز أأجّر',()=>{S={mode:'rent'};next()}],['📢 عايز أعرض وحدتي',sell],['❓ عندي سؤال',faq]]);
+function start(){S={};say('أهلاً بيك في MT Capital 👋 معاك خدمة العملاء.');say('قولي بتدوّر على إيه، أو اكتبلي طلبك على طول زي «شقة في التجمع بـ 6 مليون»، وأنا أطلعلك المتاح.');menu()}
+function sell(){say('تمام! املا بيانات وحدتك في فورم «اعرض وحدتك» وفريقنا هيراجعها ويكلمك. العرض مجاني.');opts([['افتح الفورم',()=>{hide();document.getElementById('add')?.scrollIntoView({behavior:'smooth',block:'start'})}],['رجوع',menu]])}
+const FAQ={pay:'أغلب وحدات المطورين عندنا بمقدمات بتبدأ من 0% لـ 10% وتقسيط لحد 10 و12 سنة، ونظام كل وحدة مكتوب في إعلانها. قولي ميزانيتك وأطلعلك المناسب.',
+ view:'بتختار الوحدة اللي عاجباك، ونرتبلك معاد معاينة مع فريق المبيعات. التواصل كله بيكون على رقمنا 01096666295.',
+ where:'إحنا شغالين في كل مصر، وأكتر شغلنا في 6 أكتوبر والشيخ زايد وحدائق أكتوبر ونيو جيزة والتجمع. كلمنا واتساب أو اتصال على 01096666295.',
+ code:'كل وحدة على الموقع ليها كود زي MT-1234. ابعتلي الكود هنا وأنا أطلعلك تفاصيلها.'};
+function faq(){say('اتفضل، سؤالك عن إيه؟');opts([['💳 المقدم والتقسيط',()=>{say(FAQ.pay);after()}],['👀 المعاينة والحجز',()=>{say(FAQ.view);after()}],['📍 إنتوا فين؟',()=>{say(FAQ.where);after()}],['🔖 عندي كود وحدة',()=>{say(FAQ.code)}]])}
+const after=()=>opts([['🔎 دوّرلي على وحدة',menu],['💬 كلّم فريق المبيعات',()=>talk('عندي استفسار')]]);
+function talk(why){say('تمام، دوس الزرار ده وهتكلم فريق المبيعات على واتساب على طول.');opts([['💬 افتح واتساب',()=>{window.open(W('أهلاً، '+why+'\n(من خدمة عملاء موقع MT Capital)'),'_blank');say('اتفتحلك واتساب ✅ لو محتاج أي حاجة تانية أنا هنا.');after()},'wa'],['رجوع',menu]])}
+function next(){if(!S.cat)return askCat();if(!S.area)return askArea();if(S.b===undefined)return askBud();results()}
+function askCat(){const c=[...new Set(pool().map(d=>d.cat))];say(S.mode==='rent'?'حلو، الإيجار لنوع وحدة إيه؟':'تمام، نوع الوحدة اللي بتدوّر عليها إيه؟');opts([...c.map(x=>[tr(x),()=>{S.cat=x;next()}]),['أي نوع',()=>{S.cat='*';next()}]])}
+function askArea(){const a=[...new Set(pool().filter(d=>S.cat==='*'||d.cat===S.cat).map(d=>d.area))];say('في أنهي منطقة؟');opts([...a.map(x=>[tr(x),()=>{S.area=x;next()}]),['أي منطقة',()=>{S.area='*';next()}]])}
+const BUD=()=>S.mode==='rent'?[['أقل من 20 ألف في الشهر',0,2e4],['من 20 لـ 50 ألف',2e4,5e4],['أكتر من 50 ألف',5e4,1e12]]:[['أقل من 3 مليون',0,3e6],['من 3 لـ 6 مليون',3e6,6e6],['من 6 لـ 10 مليون',6e6,1e7],['أكتر من 10 مليون',1e7,1e12]];
+function askBud(){say('وميزانيتك في حدود كام تقريبًا؟');opts([...BUD().map(([l,a,b])=>[l,()=>{S.b=[a,b,l];next()}]),['مش فارقة',()=>{S.b=null;next()}]])}
+const sumT=()=>(S.mode==='rent'?'إيجار':'شراء')+(S.cat&&S.cat!=='*'?' – '+S.cat:'')+(S.area&&S.area!=='*'?' – '+S.area:'')+(S.b?' – '+S.b[2]:'');
+function results(){let L=pool().filter(d=>(S.cat==='*'||d.cat===S.cat)&&(S.area==='*'||d.area===S.area));
+ if(S.b){L=L.filter(d=>{const v=pv(d);if(v==null)return true;if(S.mode!=='rent'&&v<2e5)return true;return v>=S.b[0]&&v<S.b[1]});L.sort((a,b)=>(pv(a)==null)-(pv(b)==null))}
+ if(!L.length){say('للأسف مفيش حاجة مطابقة منشورة على الموقع دلوقتي، بس عندنا وحدات كتير مش منشورة. ابعتلنا طلبك وفريق المبيعات هيدوّرلك.');opts([['💬 ابعت طلبي واتساب',()=>{window.open(W('أهلاً، بدوّر على: '+sumT()+'\n(من خدمة عملاء موقع MT Capital)'),'_blank');after()},'wa'],['غيّر الاختيارات',menu]]);return}
+ say(`لقيتلك <b>${L.length}</b> وحدة مناسبة. دي أقرب ${Math.min(5,L.length)} ليك 👇`).then(()=>{const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:8px';
+ box.innerHTML=L.slice(0,5).map(d=>`<div class="cbU"><div class="p">${esc(d.price[0]||'اسأل على السعر')}</div><h4>${esc(clean(d.hook))}</h4><div class="s">${esc(clean(d.sub))} • كود ${CODE(d)}</div><div class="r"><button type="button" data-c="${CODE(d)}">التفاصيل</button><a target="_blank" rel="noopener" href="${W(WAmsg(d))}">احجز معاينة</a></div></div>`).join('');
+ box.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hide();open_(b.dataset.c)});M.appendChild(box);end()});
+ say('لو وحدة عجبتك دوس «احجز معاينة» وهيوصلنا كودها على واتساب. عايز أساعدك في حاجة تانية؟');
+ opts([['شوف كل النتايج على الموقع',()=>{hide();deal='الكل';cat=S.cat==='*'?'الكل':S.cat;area=S.area==='*'?'الكل':S.area;render();document.getElementById('grid').scrollIntoView({behavior:'smooth'})}],['غيّر الاختيارات',menu],['💬 كلّم فريق المبيعات',()=>talk('بدوّر على: '+sumT())]])}
+/* free text understanding */
+const CATK=[[/شقه|شقق|دوبلكس|بنتهاوس|روف|ستوديو/,'شقق سكنية'],[/فيلا|فيلل|تاون|توين|بيت مستقل/,'فيلات وتاون هاوس'],[/محل|عياده|مكتب|صيدليه|تجاري|اداري|طبي|شوروم/,'تجاري وإداري وطبي'],[/فندقي|غرفه فندقيه/,'فندقي'],[/ارض|اراضي/,'أراضي']];
+const AREK=[[/حدائق اكتوبر|حدايق اكتوبر/,'حدائق أكتوبر'],[/حدائق الاهرام|حدايق الاهرام/,'حدائق الأهرام'],[/اكتوبر الجديده/,'أكتوبر الجديدة'],[/زايد/,'الشيخ زايد'],[/التجمع|القاهره الجديده|مستقبل|مدينتي/,'القاهرة الجديدة'],[/العاصمه/,'العاصمة الإدارية'],[/الساحل|العلمين|راس الحكمه/,'الساحل الشمالي'],[/السخنه/,'العين السخنة'],[/الشروق|العبور/,'الشروق والعبور'],[/الفيوم/,'طريق الفيوم'],[/اكتوبر/,'6 أكتوبر'],[/الجيزه|نيو جيزه/,'الجيزة']];
+function understand(raw){const t=N(raw);clr();
+ const code=t.match(/mt-?\s?(\d{4})/i);if(code){const d=D.find(x=>CODE(x)==='MT-'+code[1]);if(d){say(`دي الوحدة <b>MT-${code[1]}</b>: ${esc(clean(d.hook))} – ${esc(d.price[0]||'اسأل على السعر')}`);opts([['شوف التفاصيل',()=>{hide();open_('MT-'+code[1])}],['💬 احجز معاينة',()=>{window.open(W(WAmsg(d)),'_blank');after()},'wa']]);return}say('الكود ده مش لاقيه على الموقع، ممكن الوحدة اتباعت. ابعتهولنا واتساب ونتأكدلك.');opts([['💬 ابعته واتساب',()=>{window.open(W('أهلاً، بسأل على وحدة كود MT-'+code[1]),'_blank');after()},'wa'],['رجوع',menu]]);return}
+ if(/اعرض|عايز ابيع|ابيع شقتي|ابيع وحدتي|اجر شقتي|اجر وحدتي/.test(t))return sell();
+ if(/تقسيط|مقدم|اقساط|قسط/.test(t)&&!/مليون|الف/.test(t)){say(FAQ.pay);after();return}
+ if(/معاينه|احجز|حجز/.test(t)){say(FAQ.view);after();return}
+ if(/فين|عنوان|مكان|موقعكم|مكتب/.test(t)&&!/عايز|بدور/.test(t)){say(FAQ.where);after();return}
+ if(/كلم|موظف|حد يكلمني|رقم|تليفون|واتس/.test(t))return talk('عايز أكلم حد من فريق المبيعات');
+ let hit=false;const s={};
+ if(/ايجار|اجار|مفروش|اأجر|اجر/.test(t)){s.mode='rent';hit=true}else if(/شراء|اشتري|تمليك|كاش|للبيع/.test(t)){s.mode='buy';hit=true}
+ for(const [r,c] of CATK)if(r.test(t)){s.cat=c;hit=true;break}
+ for(const [r,a] of AREK)if(r.test(t)){s.area=a;hit=true;break}
+ const m=t.match(/([\d.]+)\s*(مليون|م(?![؀-ۿ])|الف|k)/);if(m){let v=parseFloat(m[1])*(/^م/.test(m[2])?1e6:1e3);s.b=[v*0.75,v*1.2,'حوالي '+m[1]+' '+(/^م/.test(m[2])?'مليون':'ألف')];hit=true}
+ if(/^(اهلا|السلام|سلام|ازيك|هاي|hi|hello|مساء|صباح)/.test(t)&&!hit){say('أهلاً بيك 🌷 أقدر أساعدك في إيه؟');menu();return}
+ if(!hit){say('معلش مش فاهمك قوي 🙏 اختار من دول أو اكتبلي نوع الوحدة والمنطقة والميزانية.');menu();return}
+ if(!s.mode)s.mode=(s.b&&s.b[1]<2e5)?'rent':'buy';
+ S=s;say('تمام، فهمتك 👌 '+esc(sumT().replace(/^شراء/,'شراء').replace(/^إيجار/,'إيجار')));next()}
+F.onsubmit=e=>{e.preventDefault();const v=I.value.trim();if(!v)return;I.value='';me(v);understand(v)};
+}
+
 }
 </script><style>.lang{font:700 14px Cairo,sans-serif;border:1.5px solid var(--ln);background:#fff;color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer}
 body{top:0!important}.skiptranslate,iframe.skiptranslate,#goog-gt-tt,.goog-te-banner-frame{display:none!important}font{background:none!important;box-shadow:none!important}
