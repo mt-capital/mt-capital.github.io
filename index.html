@@ -70,7 +70,7 @@ a{color:inherit}
 .dd .tabs button:hover{background:#f2f3f8}.dd .tabs button.on{background:var(--ink);color:#fff}
 .grid .add.ing{grid-column:1/-1;max-width:none;width:100%;margin:6px 0}
 </style>
-<section class="hero"><div class="in"><h1>هتلاقي بيتك أو استثمارك الجاي في أي مكان في مصر</h1><p>شقق وفيلات وشاليهات ومحلات وأراضي في كل مصر.. من المطورين ومن الملاك مباشرة، وبتتحدث كل يوم.</p>
+<section class="hero"><div class="in"><h1>هتلاقي بيتك أو استثمارك الجاي في أي مكان في مصر</h1><p>شقق وفيلات وشاليهات ومحلات وأراضي في كل مصر.. من المطورين ومن الملاك مباشرة.</p>
 <div class="dd" id="dd"><button type="button" id="ddB" aria-haspopup="true" aria-expanded="false"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>الأقسام: <b id="ddV">الكل</b><span class="cv" aria-hidden="true">▾</span></button><div class="tabs" id="deals"></div></div>
 <div class="sb"><input id="q" type="search" placeholder="بحث" aria-label="بحث"><button type="button" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button></div>
 <div class="stats" id="stats"></div></div></section>
@@ -294,7 +294,7 @@ function render(){chips('deals',DEALS,()=>deal,v=>deal=v);chips('cats',cats,()=>
 const L=D.filter(d=>(deal==='الكل'||d.deal===deal)&&(cat==='الكل'||d.cat===cat)&&(area==='الكل'||d.area===area)&&(!q||N(q).split(/\s+/).every(w=>N(JSON.stringify(d)+CODE(d)).includes(w)))).map((d,i)=>[d,i]).sort((a,b)=>SC(b[0])-SC(a[0])||a[1]-b[1]).map(x=>x[0]);
 document.getElementById('count').innerHTML=`<b>${L.length}</b> نتيجة`+(deal!=='الكل'?` في «${esc(deal)}»`:'');
 const g=document.getElementById('grid');
-if(!L.length){g.innerHTML=`<div class="empty"><h3>مفيش وحدات هنا دلوقتي</h3><p>بنحدّث القايمة كل يوم. ابعتلنا اللي بتدور عليه وهنلاقيهولك.</p><a target="_blank" href="https://wa.me/201096666295?text=${encodeURIComponent('أهلاً، بدوّر على: '+(deal==='الكل'?'':deal))}">كلمنا واتساب</a></div>`;return}
+if(!L.length){g.innerHTML=`<div class="empty"><h3>مفيش وحدات هنا دلوقتي</h3><p>ابعتلنا اللي بتدور عليه وهنلاقيهولك.</p><a target="_blank" href="https://wa.me/201096666295?text=${encodeURIComponent('أهلاً، بدوّر على: '+(deal==='الكل'?'':deal))}">كلمنا واتساب</a></div>`;return}
 g.innerHTML=L.map(d=>{const req=d.deal==='مطلوب',code=CODE(d),st=d.status||'متاحة';
 const info='🔖 كود الوحدة: '+code+'\n🏠 '+clean(d.hook)+'\n📍 '+clean(d.sub)+(d.price.length?'\n💰 '+d.price.join(' – '):'')+'\n🏷️ '+d.deal+' – '+d.area;
 const msg=(req?'أهلاً، عندي وحدة مناسبة للطلب ده:\n':'أهلاً، عايز أعرف تفاصيل الوحدة دي:\n')+info+'\n\n(من موقع MT Capital)';
