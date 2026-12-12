@@ -336,6 +336,11 @@ if(location.hash.length>1)open_(location.hash.slice(1),false);
 /* ===== MT news & launches bar ===== */
 const NEWS=[
 {t:'السوق شغال: مبيعات عقارية بـ 1.35 تريليون جنيه لأكتر من 103 ألف وحدة في أول 9 شهور من 2026',s:'جريدة المطور',d:'2026-11-04'},
+{t:'نجيب ساويرس: مفيش فقاعة عقارية في مصر، ونصيحتي للمشتري يراجع تاريخ المطور قبل ما يتعاقد',s:'أموال الغد',d:'2026-12-01'},
+{t:'هشام طلعت مصطفى: اتفاق مع الدولة على 4 مشروعات باستثمارات مستهدفة 11 تريليون جنيه في شرق القاهرة وإسكندرية والساحل',s:'الجريدة العقارية',d:'2026-12-01'},
+{t:'الجونة: شركة جديدة لإدارة وتأجير شقق الملاك للسياح بنظام حجز أونلاين وتنظيف وصيانة',s:'البنكر',d:'2026-12-03'},
+{t:'الشقق الفندقية وAirbnb: وزارة السياحة بتنظّم ترخيص الإيجار قصير المدة وتحوّل الشقق لطاقة فندقية معتمدة',s:'Tourism Daily News',d:'2026-11-13'},
+{t:'نجيب ساويرس بيحذّر من التقسيط على 12 و15 سنة: مخاطرة على المطور والمشتري',s:'جريدة المطور',d:'2026-12-01'},
 {t:'تسليم 26 عمارة من "سكن لكل المصريين" في 6 أكتوبر من 15 ديسمبر لحد 7 فبراير',s:'مصراوي',d:'2026-12-12'},
 {t:'الإيجار القديم: الدولة بتوفّر سكن بديل للمستأجرين، والتقديم مفتوح لحد 12 يناير 2027 على منصة مصر الرقمية',s:'صدى البلد',d:'2026-11-09'},
 {t:'غرب القاهرة (أكتوبر وزايد) سجّل مبيعات بحوالي 114 مليار جنيه في 9 شهور',s:'جريدة المطور',d:'2026-11-04'},
@@ -355,7 +360,7 @@ for(let i=0;i<n;i++){if(NEWS[i])items.push(`<a target="_blank" rel="noopener" hr
  if(L[i])items.push(`<a target="_blank" rel="noopener" href="${W(WAmsg(L[i]))}"><b class="ln">لونش</b>${esc(clean(L[i].hook))}<small>${esc(tr(L[i].area))}</small></a>`)}
 const t=document.getElementById('nbt');if(t){t.innerHTML=items.join('')+items.join('');t.style.setProperty('--d',Math.max(60,items.length*7)+'s')}}
 
-/* ===== Dropdowns (☰ الأقسام, النوع, المنطقة) + 15 per page + move "اعرض وحدتك" ===== */
+/* ===== Dropdowns (☰ الأقسام, النوع, المنطقة) + 10 per page + move "اعرض وحدتك" ===== */
 {const dd=document.getElementById('dd'),db=document.getElementById('ddB'),dv=document.getElementById('ddV'),dl=document.getElementById('deals');
 const all=[];
 const mk=(wrap,btn,list,setLab)=>{const lab=()=>{const o=list.querySelector('button.on');setLab(o?o.textContent:'الكل')};lab();all.push(wrap);
@@ -366,7 +371,7 @@ if(dd&&db)mk(dd,db,dl,t=>dv.textContent=t);
 document.querySelectorAll('.dd2').forEach(w=>{const b=w.querySelector('.ddb');mk(w,b,w.querySelector('.row'),t=>b.querySelector('b').textContent=t)});
 document.addEventListener('click',e=>{all.forEach(w=>{if(!w.contains(e.target))w.classList.remove('on')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')all.forEach(w=>w.classList.remove('on'))});
-const add=document.getElementById('add'),g=document.getElementById('grid'),pg=document.getElementById('pg'),PER=15;let page=1,sig='';
+const add=document.getElementById('add'),g=document.getElementById('grid'),pg=document.getElementById('pg'),PER=10;let page=1,sig='';
 if(add)add.classList.add('ing');
 const ob=new MutationObserver(()=>lay());
 function lay(){ob.disconnect();
@@ -374,7 +379,7 @@ function lay(){ob.disconnect();
  const pages=Math.max(1,Math.ceil(cards.length/PER));if(page>pages)page=pages;
  cards.forEach((c,k)=>c.hidden=!(k>=(page-1)*PER&&k<page*PER));
  const vis=cards.filter(c=>!c.hidden);
- if(add){const at=vis.length>9?vis[8]:null;if(at){if(at.nextSibling!==add)at.after(add)}else if(g.lastElementChild!==add)g.appendChild(add)}
+ if(add){const at=vis.length>6?vis[5]:null;if(at){if(at.nextSibling!==add)at.after(add)}else if(g.lastElementChild!==add)g.appendChild(add)}
  if(pg){if(pages<2)pg.innerHTML='';else{const n=[];for(let p=1;p<=pages;p++){if(p===1||p===pages||Math.abs(p-page)<=1)n.push(p);else if(n[n.length-1]!=='…')n.push('…')}
   pg.innerHTML=`<button type="button" data-p="${page-1}" ${page===1?'disabled':''} aria-label="السابقة">›</button>`+n.map(p=>p==='…'?'<span>…</span>':`<button type="button" data-p="${p}" class="${p===page?'on':''}">${p}</button>`).join('')+`<button type="button" data-p="${page+1}" ${page===pages?'disabled':''} aria-label="التالية">‹</button><small>صفحة ${page} من ${pages} • ${cards.length} إعلان</small>`}}
  ob.observe(g,{childList:true})}
