@@ -227,7 +227,7 @@ async function load(){if(!sb)return;const {data}=await sb.auth.getSession();user
 function authView(tab,msg){const reg=tab!=='login';
  open(`<h3>${reg?'سجّل معانا':'تسجيل الدخول'}</h3><p class="sub">${msg||'عشان تعرض وحدتك أو تطلب وحدة لازم يكون ليك حساب'}</p>
  <div class="tg"><button type="button" class="${reg?'on':''}" data-t="reg">حساب جديد</button><button type="button" class="${reg?'':'on'}" data-t="login">عندي حساب</button></div>
- <form id="auf">${reg?'<label>الاسم<input id="uN" required autocomplete="name"></label><label>رقم الموبايل (واتساب)<input id="uP" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label>':''}
+ <form id="auf">${reg?'<label>الاسم<input id="uN" required autocomplete="name"></label><label>رقم الموبايل (واتساب)<input id="uP" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label><label>الإيميل<input id="uM" type="email" required autocomplete="email" placeholder="name@example.com"></label>':''}
  <label>اسم المستخدم (يوزر نيم)<input id="uU" required autocomplete="username" placeholder="بالإنجليزي، مثلاً ahmed90" pattern="[A-Za-z0-9_.]{3,20}"></label>
  <label>كلمة السر<input id="uW" type="password" required minlength="6" autocomplete="${reg?'new-password':'current-password'}"></label>
  <button class="go2" type="submit">${reg?'إنشاء الحساب':'دخول'}</button><div class="err" id="uE"></div></form>`);
@@ -235,11 +235,11 @@ function authView(tab,msg){const reg=tab!=='login';
  document.getElementById('auf').onsubmit=async e=>{e.preventDefault();const er=document.getElementById('uE'),g=i=>document.getElementById(i).value.trim();
   const u=g('uU').toLowerCase(),w=document.getElementById('uW').value;er.textContent='لحظة...';
   if(!sb){er.textContent='في مشكلة في الاتصال، جرّب تاني';return}
-  if(reg){const p=ph(g('uP'));if(!/^01[0125]\d{8}$/.test(p)){er.textContent='اكتب رقم موبايل مصري صحيح';return}
+  if(reg){const p=ph(g('uP')),em=g('uM').toLowerCase();if(!/^01[0125]\d{8}$/.test(p)){er.textContent='اكتب رقم موبايل مصري صحيح';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='اكتب إيميل صحيح';return}
    const f=await sb.rpc('username_free',{u});if(f.data===false){er.textContent='اسم المستخدم ده محجوز، اختار غيره';return}
    const r=await sb.auth.signUp({email:u+DOM,password:w});if(r.error){er.textContent=r.error.message.includes('registered')?'اسم المستخدم ده محجوز':'حصلت مشكلة: '+r.error.message;return}
    const code=String(Math.floor(1000+Math.random()*9000));
-   const q=await sb.from('profiles').insert({id:r.data.user.id,username:u,full_name:g('uN'),phone:p,verify_code:code});if(q.error){er.textContent='حصلت مشكلة في حفظ البيانات';return}
+   const q=await sb.from('profiles').insert({id:r.data.user.id,username:u,full_name:g('uN'),phone:p,email:em,verify_code:code});if(q.error){er.textContent='حصلت مشكلة في حفظ البيانات';return}
    await load();verifyView(true)}
   else{const r=await sb.auth.signInWithPassword({email:u+DOM,password:w});if(r.error){er.textContent='اسم المستخدم أو كلمة السر غلط';return}
    await load();if(pending){const p=pending;pending=null;close();window.MTsubmit(p.m,p.v)}else acctView()}}}
