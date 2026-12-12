@@ -14,7 +14,47 @@
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 a{color:inherit}
-</style></head><body>
+</style><style>
+/* أحجام أصغر */
+.grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important;gap:14px!important;margin-bottom:20px!important}
+.card .ph{height:165px}.card .bd{padding:10px 12px 12px}.card .pr{font-size:17px}.card .bd h3{font-size:14.5px;line-height:1.45}
+.card .ft span{font-size:11.5px;padding:2px 8px}.card .more{font-size:13.5px;padding:8px;margin-top:8px}.card .act a{font-size:13.5px;padding:8px}
+.ads.a .slot{min-height:92px}.slot img{width:34%}.slot .tx{padding:8px 10px}.slot .tx b{font-size:13.5px}.slot .tx .pz{font-size:13.5px}.slot .tx small{font-size:11px}
+.slot,.ads.b .slot,.ads.c .slot{min-height:80px}.slot.e b{font-size:14px}
+/* حركة */
+.slot img{transition:opacity .6s}.slot img.fd{opacity:0}
+.slot.e{background-image:linear-gradient(110deg,transparent 30%,#c99a2e2e 50%,transparent 70%)!important;background-size:250% 100%!important;animation:shine 3.2s linear infinite}
+.ads.b .slot.e,.ads.c .slot.e{background-color:#fff8ea!important}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+.slot:not(.e){animation:pop 6s ease-in-out infinite}.slot:nth-child(2){animation-delay:3s}
+@keyframes pop{0%,88%,100%{transform:none}93%{transform:translateY(-3px)}}
+/* أخبار تحت */
+.nws{max-width:1240px;margin:6px auto 22px;padding:0 16px}.nws h2{font:800 18px Cairo;margin:0 0 10px}
+.nws .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.nws a{display:block;background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);font:700 14px/1.5 Cairo}
+.nws a small{display:block;margin-top:6px;color:var(--mut);font:600 11.5px Cairo}
+@media(max-width:760px){.card .ph{height:150px}}
+/* وضع الترقيم ?edit=1 */
+.mtn{outline:3px dashed #ef5e4e!important;outline-offset:-3px;position:relative}
+.mtb{position:absolute;top:4px;right:4px;z-index:99;background:#ef5e4e;color:#fff;font:900 22px/1 Cairo;min-width:38px;height:38px;border-radius:19px;display:flex;align-items:center;justify-content:center;padding:0 8px;box-shadow:0 2px 8px #0006;pointer-events:none}
+</style>
+<style>
+/* مساحات طولية يمين وشمال (S1 يمين أغلى من S2 شمال) */
+.sky{display:none}
+.ads.s{display:none;grid-template-columns:1fr 1fr;margin:0 auto 14px}
+.ads.s .slot.e{background-color:#fff8ea!important;color:var(--ink)}
+@media(min-width:1100px){
+ .sky{display:block;position:fixed;top:140px;width:150px;height:min(520px,calc(100vh - 300px));z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
+ #skyR{right:10px}#skyL{left:10px}
+ body.skyon .sky{opacity:1;pointer-events:auto}
+ .sky .slot{height:100%;background-color:#fff8ea!important;color:var(--ink);border-radius:14px}
+ .sky .slot.e b{font-size:17px;writing-mode:horizontal-tb}
+ .fl,#adsB,#count,#grid,#pg,#adsC,#nws{max-width:min(1240px,calc(100vw - 340px))!important}
+}
+@media(max-width:1099px){.ads.s{display:grid}}
+@media(max-width:760px){.ads.s{display:flex}}
+</style>
+</head><body>
 <style>
 .top{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
 .top .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -149,7 +189,7 @@ a{color:inherit}
 .empty{grid-column:1/-1;text-align:center;background:#fff;border-radius:16px;padding:40px;border:1px solid var(--ln)}
 .empty a{display:inline-block;margin-top:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:10px 22px;border-radius:10px}
 </style>
-<div class="grid" id="grid"></div><nav class="pg" id="pg" aria-label="الصفحات"></nav><div class="ads c" id="adsC"></div>
+<div class="grid" id="grid"></div><nav class="pg" id="pg" aria-label="الصفحات"></nav><div class="ads c" id="adsC"></div><section class="nws" id="nws"><h2>أخبار السوق</h2><div class="g" id="nwsG"></div></section>
 <style>
 .card{cursor:pointer}.more{margin-top:12px;width:100%;font:700 15px Cairo,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.more:hover{background:var(--ink);color:#fff}
 .md{position:fixed;inset:0;background:#0d1020cc;z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
@@ -381,7 +421,7 @@ const NEWS=[
 {t:'117 فرصة استثمارية على أراضي المدن الجديدة خلال ديسمبر، منها 6 أكتوبر والتجمع والشروق',s:'القاهرة مباشر',d:'2026-12-07'},
 {t:'خبير عقاري: المطورين بيمدّوا التقسيط لـ12 و15 سنة وبيقدّموا خصومات واضحة.. فرصة للمشتري',s:'مصراوي',d:'2026-12-07'},
 {t:'متوسط سعر متر الشقق في القاهرة الجديدة حوالي 31 ألف جنيه حسب منصات الإعلانات',s:'القاهرة مباشر',d:'2026-12-03'}
-];
+];window.MT_NEWS=NEWS;
 {const WAN='201096666295',W=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
 const L=D.filter(d=>d.deal==='من المطور'&&(d.status||'متاحة')==='متاحة').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.hot?1:0)-(a.hot?1:0)).slice(0,10);
 const items=[];const n=Math.max(NEWS.length,L.length);
@@ -564,6 +604,23 @@ function fill(box,ids){var el=document.getElementById(box);if(!el)return;el.inne
  el.addEventListener('click',function(e){var x=e.target.closest('.slot');if(!x)return;hit(x.dataset.s,'click');
   if(x.dataset.c&&typeof open_==='function'){e.preventDefault();open_(x.dataset.c)}})}
 fill('adsA',['A1','A2','A3']);fill('adsB',['B1','B2','B3']);fill('adsC',['C1','C2','C3']);
-try{if(!sessionStorage.getItem('mtav')){sessionStorage.setItem('mtav','1');['A1','A2','A3','B1','B2','B3'].forEach(function(s){hit(s,'view')})}}catch(e){}
+(function(){var b=document.getElementById('adsB');if(b){var r=document.createElement('div');r.className='ads s';r.id='adsS';b.after(r)}
+['skyR','skyL'].forEach(function(id){var a=document.createElement('aside');a.id=id;a.className='sky';document.body.appendChild(a)})})();
+fill('skyR',['S1']);fill('skyL',['S2']);fill('adsS',['S1','S2']);
+(function(){var h=document.querySelector('.hero');function t(){var y=h?h.getBoundingClientRect().bottom:0;document.body.classList.toggle('skyon',y<80)}addEventListener('scroll',t,{passive:true});t()})();
+try{if(!sessionStorage.getItem('mtav')){sessionStorage.setItem('mtav','1');['A1','A2','A3','B1','B2','B3','S1','S2'].forEach(function(s){hit(s,'view')})}}catch(e){}
+})();</script>
+<script>
+(function(){
+/* أخبار تحت */
+try{var g=document.getElementById('nwsG');var NW=window.MT_NEWS;if(g&&NW){g.innerHTML=NW.slice(0,8).map(function(n){var m='أهلاً، شفت الخبر ده على موقع MT Capital وعايز أعرف أكتر: '+n.t;return '<a target="_blank" rel="noopener" href="https://wa.me/201096666295?text='+encodeURIComponent(m)+'">'+String(n.t).replace(/[&<>]/g,'')+'<small>'+String(n.s).replace(/[&<>]/g,'')+'</small></a>'}).join('')}}catch(e){}
+/* صور الإعلانات المميزة بتتغير لوحدها */
+function rot(){document.querySelectorAll('#adsA .slot[data-c]').forEach(function(el){var d=(window.MT_D||[]).find(function(x){return window.MT_CODE(x)===el.dataset.c});var im=el.querySelector('img');if(!d||!im||!d.img||d.img.length<2||el.matches(':hover'))return;var k=((+el.dataset.k||0)+1)%d.img.length;el.dataset.k=k;im.classList.add('fd');setTimeout(function(){im.src=d.img[k];im.onload=function(){im.classList.remove('fd')}},600)})}
+setInterval(rot,3500);
+/* وضع الترقيم: ?edit=1 */
+if(/[?&]edit=1/.test(location.search)){var L=[['.top','الشريط اللي فوق'],['#nb','بار الأخبار'],['.hero h1','العنوان'],['.hero .dd','الأقسام'],['.hero .sb','البحث'],['#stats','الأرقام'],['#adsA','صف A'],['.fl','الفلاتر'],['#adsB','صف B'],['#grid .card','كارت إعلان'],['#pg','الصفحات'],['#adsC','صف C'],['#nws','أخبار السوق'],['footer','الفوتر'],['.fab','زراير الاتصال'],['.cbB','الشات']];var n=0;
+setTimeout(function(){L.forEach(function(x){var e=document.querySelector(x[0]);if(!e)return;n++;e.classList.add('mtn');if(getComputedStyle(e).position==='static')e.style.position='relative';var b=document.createElement('span');b.className='mtb';b.textContent=n;b.title=x[1];e.appendChild(b)});
+document.querySelectorAll('.slot').forEach(function(e){var b=document.createElement('span');b.className='mtb';b.style.cssText='top:auto;bottom:4px;font-size:15px;height:28px;background:#1d2340';b.textContent=e.dataset.s;e.appendChild(b)});
+var k=document.createElement('div');k.style.cssText='position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:999;background:#1d2340;color:#fff;font:700 14px Cairo;padding:10px 16px;border-radius:12px;box-shadow:0 4px 14px #0007;max-width:92vw;text-align:center';k.textContent='وضع الترقيم: قولّي رقم الجزء اللي عايزه يصغر أو يكبر أو يتغير (المساحات الإعلانية مكتوب عليها A1، B2…)';document.body.appendChild(k)},800)}
 })();</script>
 </body></html>
