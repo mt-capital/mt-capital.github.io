@@ -78,7 +78,8 @@ a{color:inherit}
 <div class="stats" id="stats"></div><div class="ads a" id="adsA"></div></div></section>
 <style>
 .ads{display:grid;gap:12px;max-width:1240px;margin:0 auto;padding:0 16px}
-.ads.a{grid-template-columns:2fr 1.4fr 1fr;margin-top:22px;padding:0;text-align:right}
+.ads.a{grid-template-columns:2fr 1.4fr 1fr;margin-top:16px;padding:0;text-align:right;width:min(1160px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%)}
+.hero{padding-top:26px!important}.hero .stats{margin-top:14px}
 .ads.b,.ads.c{grid-template-columns:repeat(3,1fr);margin:14px auto}
 .slot{position:relative;display:flex;align-items:stretch;border-radius:14px;overflow:hidden;text-decoration:none;cursor:pointer;min-height:96px;background:#fff;color:var(--ink);border:1px solid var(--ln);box-shadow:0 6px 18px #0d10201a}
 .ads.a .slot{min-height:120px}
