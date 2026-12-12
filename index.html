@@ -266,7 +266,7 @@ load();
 </script>
 <footer>للحجز والتفاصيل – واتساب أو اتصال<br><b>01096666295</b><br>MT Capital – Your Home, Our Commitment<small>الأسعار والعروض قابلة للتغيير، اتأكد من آخر سعر قبل الحجز.</small><div id="vc" style="margin-top:12px;font-size:14px;color:#cfd3e6"></div>
 <script>
-{const el=document.getElementById('vc');const show=n=>{if(n>0)el.innerHTML='👀 عدد زوار الموقع: <b style="color:#fff;font:800 16px Cairo,sans-serif">'+Number(n).toLocaleString('en-US')+'</b>'};
+{const el=document.getElementById('vc');const show=n=>{if(n>0){const f=Number(n).toLocaleString('en-US');el.innerHTML='👀 عدد زوار الموقع: <b style="color:#fff;font:800 16px Cairo,sans-serif">'+f+'</b>';const t=document.getElementById('vcTop'),tw=document.getElementById('vcTopW');if(t&&tw){t.textContent=f;tw.hidden=false;tw.style.display='inline-flex';tw.style.alignItems='center';tw.style.gap='6px'}}};
 try{const c=supabase.createClient('https://tblzzsmzrdhrecmitbap.supabase.co','sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe');let first=true;try{const k='mtv'+new Date().toLocaleDateString('en-CA');first=!localStorage.getItem(k);localStorage.setItem(k,'1')}catch(e){}
 c.rpc('hit_visit',{first}).then(r=>{if(!r.error)show(r.data);else if(window.MT_PREVIEW)show(window.MT_PREVIEW)},()=>{if(window.MT_PREVIEW)show(window.MT_PREVIEW)})}catch(e){if(window.MT_PREVIEW)show(window.MT_PREVIEW)}}
 </script>
@@ -380,6 +380,12 @@ function lay(){ob.disconnect();
  ob.observe(g,{childList:true})}
 if(pg)pg.onclick=e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;lay();document.getElementById('count')?.scrollIntoView({behavior:'smooth',block:'start'})};
 if(g)lay();}
+
+
+/* ===== Live counts in the top bar, next to our number ===== */
+{const tb=document.querySelector('.top .tb'),w=tb&&tb.querySelector('a.w');if(tb&&w){const n=D.filter(d=>(d.status||'متاحة')==='متاحة'&&d.deal!=='مطلوب').length;
+const s=document.createElement('style');s.textContent='.lc{display:flex;align-items:center;gap:6px;font:700 13px Cairo,sans-serif;color:var(--ink);background:#f2f3f8;border-radius:10px;padding:6px 10px;white-space:nowrap}.lc b{font:800 15px Cairo,sans-serif;color:var(--acc)}.lc .sep{width:1px;height:16px;background:var(--ln)}@media(max-width:560px){.lc{font-size:11.5px;padding:5px 8px;gap:4px}.lc b{font-size:13px}.lc .vt{display:none}}';document.head.appendChild(s);
+const e=document.createElement('div');e.className='lc notranslate';e.innerHTML=`🏠 <b>${n}</b> وحدة متاحة<span class="vt" id="vcTopW" hidden><span class="sep"></span> 👀 <b id="vcTop"></b> زيارة</span>`;tb.insertBefore(e,w)}}
 
 /* ===== MT customer-service chat (rule based, free) ===== */
 {const WAN='201096666295',W=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
