@@ -772,7 +772,7 @@ html{overflow-x:hidden}
 /* شريط الأخبار: من غير مسافة فاضية تحت وخط أصغر */
 .nb{align-items:stretch!important;min-height:0!important}
 .nb .vw{display:flex!important;align-items:center}
-.nb .tr{align-items:center}
+.nb .tr{align-items:center;flex:none!important}
 @media(max-width:600px){
  .nb .lb{max-width:118px!important;padding:0 7px!important;gap:5px!important;font-size:10px!important;line-height:1.15!important}
  .nb .lbt{padding:4px 0!important}
@@ -808,7 +808,7 @@ html{overflow-x:hidden}
 @media(max-width:600px){.logo .kem{width:32px!important;height:32px!important}.logo b,.logo small.en{font-size:13.5px!important}}
 /* مفتاح الحياة خفيف ورا العنوان */
 .hero .in{position:relative;isolation:isolate}
-.hero .in::before{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:min(240px,62vw);height:min(240px,62vw);background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23d4a537%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M32%2030%20C22%2022%2023%206%2032%206%20C41%206%2042%2022%2032%2030%20Z%22%20stroke-width=%224.5%22/%3E%3Cpath%20d=%22M14%2037%20H50%20M32%2031%20V60%22%20stroke-width=%225%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.13;z-index:-1;pointer-events:none}
-@media(max-width:600px){.hero .in::before{top:-10px;opacity:.12}}
+.hero .in::before{content:"";position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:min(230px,58vw);height:min(230px,58vw);background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Cg%20fill=%22none%22%20stroke=%22%23d4a537%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M32%2030%20C22%2022%2023%206%2032%206%20C41%206%2042%2022%2032%2030%20Z%22%20stroke-width=%224.5%22/%3E%3Cpath%20d=%22M14%2037%20H50%20M32%2031%20V60%22%20stroke-width=%225%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.15;z-index:-1;pointer-events:none}
+@media(max-width:600px){.hero .in::before{top:-26px;opacity:.16}}
 </style>
 </body></html>
