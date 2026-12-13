@@ -15,7 +15,8 @@
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 a{color:inherit}
-</style></head><body>
+</style><script>try{var _t=localStorage.getItem("mtTheme");if(_t==="dark"||(!_t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk")}catch(e){}</script>
+</head><body>
 <style>
 .top{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:20}
 .top .in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -698,4 +699,25 @@ if(typeof open_==='function'){var o=open_;open_=function(code){try{var k='mto_'+
 .logo b{direction:rtl!important;font:800 16px Cairo,sans-serif!important;color:var(--ink)}
 .logo small.en{display:block!important;direction:ltr;font:700 10.5px/1.1 Cairo,sans-serif;letter-spacing:.6px;color:var(--gold);text-transform:uppercase}
 </style>
+<style>
+/* الوضع الليلي (dk) */
+html.dk{--bg:#0b0e1c;--card:#151a30;--ink:#eef0f8;--mut:#a3a8c0;--ln:#283052;--sky:#1e2948;color-scheme:dark}
+html.dk .top,html.dk .sb,html.dk .dd .tabs,html.dk .slot:not(.e),html.dk .fbox,html.dk .chip,html.dk .ddb,html.dk .dd2 .row,html.dk .pg button,html.dk .empty,html.dk .more,html.dk .mb,html.dk .x,html.dk .side .s,html.dk .add .bx,html.dk .ab,html.dk .cbT,html.dk .cbP,html.dk .cbM .m,html.dk .cbO button,html.dk .cbU,html.dk .cbF,html.dk .lang,html.dk .nws a,html.dk #ddB,html.dk .card{background:var(--card)!important;color:var(--ink)!important;border-color:var(--ln)!important}
+html.dk .tabs button.on,html.dk .tg button.on{background:var(--gold)!important;color:#141a33!important}
+html.dk .ft span{background:#1e2948;color:#cfe0ff}
+html.dk .sb input,html.dk input,html.dk textarea,html.dk select{color:var(--ink);background:transparent}
+html.dk .add input,html.dk .add select,html.dk .add textarea{background:#0f1428!important;border-color:var(--ln)!important}
+html.dk .more:hover{background:var(--gold)!important;color:#141a33!important}
+html.dk .ads.b .slot.e,html.dk .ads.c .slot.e,html.dk .ads.s .slot.e,html.dk .sky .slot{background-color:#1d1a12!important;color:#f3d27a!important}
+html.dk .logo b{color:#fff}
+html.dk .t:not(.av):not(.new):not(.prm):not(.ptn):not(.res):not(.sold){background:#232a48!important;color:#eef0f8!important}
+html.dk .ph{background:#1a2038}
+/* زرار الشمس والقمر */
+.thm{border:1px solid var(--ln);background:var(--card);color:var(--ink);width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+</style>
+<script>
+(function(){var k='mtTheme',h=document.documentElement;function ap(t){h.classList.toggle('dk',t==='dark');var b=document.getElementById('thmB');if(b){b.textContent=t==='dark'?'☀️':'🌙';b.title=t==='dark'?'الوضع النهاري':'الوضع الليلي'}}
+var t;try{t=localStorage.getItem(k)}catch(e){}if(!t)t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+var tb=document.querySelector('.top .tb');if(tb){var b=document.createElement('button');b.id='thmB';b.className='thm';b.type='button';b.setAttribute('aria-label','تغيير الوضع الليلي والنهاري');b.onclick=function(){t=h.classList.contains('dk')?'light':'dark';try{localStorage.setItem(k,t)}catch(e){}ap(t)};tb.insertBefore(b,tb.firstChild)}
+ap(t)})();</script>
 </body></html>
