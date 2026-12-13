@@ -452,7 +452,7 @@ if(g)lay();}
 /* ===== Live counts in the top bar, next to our number ===== */
 {const tb=document.querySelector('.top .tb'),w=tb&&tb.querySelector('a.w');if(tb&&w){const n=D.filter(d=>(d.status||'متاحة')==='متاحة'&&d.deal!=='مطلوب').length;
 const s=document.createElement('style');s.textContent='.lc{display:flex;align-items:center;gap:6px;font:700 13px Cairo,sans-serif;color:var(--ink);background:#f2f3f8;border-radius:10px;padding:6px 10px;white-space:nowrap}.lc b{font:800 15px Cairo,sans-serif;color:var(--acc)}.lc .sep{width:1px;height:16px;background:var(--ln)}@media(max-width:560px){.lc{font-size:11.5px;padding:5px 8px;gap:4px}.lc b{font-size:13px}.lc .vt{display:none}}';document.head.appendChild(s);
-const e=document.createElement('div');e.className='lc notranslate';e.innerHTML=`🏠 <b>${n}</b> وحدة متاحة<span class="vt" id="vcTopW" hidden><span class="sep"></span> 👀 <b id="vcTop"></b> زيارة</span>`;tb.insertBefore(e,w)}}
+const e=document.createElement('div');e.className='lc notranslate';e.innerHTML=`🏠 <b>${n}</b> وحدة متاحة<span class="vt" id="vcTopW" hidden><span class="sep"></span> 👀 <b id="vcTop"></b> زيارة</span>`;tb.insertBefore(e,w);const vb=document.querySelector('#vc b');if(vb){document.getElementById('vcTop').textContent=vb.textContent;const tw=document.getElementById('vcTopW');tw.hidden=false;tw.style.display='inline-flex';tw.style.alignItems='center';tw.style.gap='6px'}}}
 
 /* ===== MT customer-service chat (rule based, free) ===== */
 {const WAN='201096666295',W=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
