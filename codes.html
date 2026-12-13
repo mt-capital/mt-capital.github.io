@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عقارات كيميت – دليل أكواد الوحدات</title>
+<title>MT Capital – دليل أكواد الوحدات</title>
 <meta name="robots" content="noindex,nofollow">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-400.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/latin-700.css" rel="stylesheet">
 <style>
@@ -35,7 +35,7 @@ td{padding:9px 10px;border-top:1px solid var(--ln);vertical-align:top}tr{cursor:
 .ld{text-align:center;color:var(--mut);padding:40px}
 @media(max-width:760px){.res{grid-template-columns:1fr}.pics img,.noimg{height:220px}.sr input{font-size:20px}td.h{min-width:220px}}
 </style></head><body>
-<header><div class="lg">عقارات كيميت<small>دليل أكواد الوحدات – للفريق</small></div><div class="st" id="st"><div>جاري التحميل...</div></div></header>
+<header><div class="lg">MT Capital<small>دليل أكواد الوحدات – للفريق</small></div><div class="st" id="st"><div>جاري التحميل...</div></div></header>
 <main>
 <div class="sr"><input id="q" type="search" placeholder="اكتب الكود… مثلاً 5070" autocomplete="off" aria-label="كود الوحدة"></div>
 <p class="hint">اكتب الكود (بـ MT أو من غيرها) أو أي كلمة من الوحدة. البيانات بتتحدث تلقائيًا مع الموقع.</p>
@@ -57,7 +57,7 @@ r.className='res';
 const pics=d.img&&d.img.length?`<div class="pics">${d.img.map(u=>`<img src="${esc(u)}" alt="">`).join('')}</div>`:'<div class="noimg">مفيش صور للوحدة دي</div>';
 r.innerHTML=`<div>${pics}</div><div><div class="cd">${esc(d._c)}</div><h2>${esc(clean(d.hook))}</h2><p class="sub">${esc(clean(d.sub))}</p><p class="sub">📅 اتعرضت: ${esc(d.date||'—')}</p><div class="tg"><span style="${(d.status||'متاحة')==='متاحة'?'background:#123d26;color:#7fe0a5':'background:#4a1212;color:#ff9b9b'}">${esc(d.status||'متاحة')}</span><span class="b">${esc(d.deal)}</span><span>${esc(d.cat)}</span><span class="a">${esc(d.area)}</span></div><ul>${d.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${d.price.length?`<div class="pr">${esc(d.price.join(' – '))}</div>`:''}<div class="bt"><button id="cp">نسخ التفاصيل للعميل</button><a class="g" target="_blank" href="https://wa.me/?text=${encodeURIComponent(txt(d))}">ابعتها واتساب</a><a class="o" target="_blank" href="index.html#">افتح الموقع</a></div><div class="ok" id="ok"></div></div>`;
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt(d));$('ok').textContent='اتنسخت ✓'}catch(e){$('ok').textContent='النسخ مش متاح هنا'}}}
-function txt(d){return `🏠 ${clean(d.hook)}\n📍 ${clean(d.sub)}\n${d.feats.map(f=>'✅ '+f).join('\n')}${d.price.length?'\n💰 '+d.price.join(' – '):''}\n🔖 كود: ${d._c}\n\n📞 عقارات كيميت – 01096666295`}
+function txt(d){return `🏠 ${clean(d.hook)}\n📍 ${clean(d.sub)}\n${d.feats.map(f=>'✅ '+f).join('\n')}${d.price.length?'\n💰 '+d.price.join(' – '):''}\n🔖 كود: ${d._c}\n\n📞 MT Capital – 01096666295`}
 function find(q){q=N(q.trim());if(!q)return null;const n=q.replace(/[^0-9]/g,'');
 if(n.length===4){const e=D.find(d=>d._c.endsWith(n));if(e)return e}
 return D.find(d=>N(d._c+' '+d.hook+' '+d.sub+' '+d.feats.join(' ')).includes(q))||null}
@@ -67,8 +67,8 @@ $('tb').innerHTML=L.map((d,i)=>`<tr data-c="${esc(d._c)}"><td class="c">${esc(d.
 $('tb').onclick=e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;show(D.find(d=>d._c===tr.dataset.c));scrollTo({top:0,behavior:'smooth'})};
 $('q').oninput=()=>{const v=$('q').value;if(v.trim())show(find(v));else{const r=$('res');r.className='res empty';r.textContent='اكتب كود الوحدة اللي العميل بعته في رسالة الواتساب'}table()};
 $('fd').onchange=table;$('fa').onchange=table;
-fetch('units.json?t='+Date.now()).then(r=>r.json()).then(j=>{
-D=j;D.forEach(d=>d._c=CODE(d));
+fetch('index.html?t='+Date.now()).then(r=>r.text()).then(h=>{
+const m=h.match(/const D=(\[[\s\S]*?\]);let deal/);D=JSON.parse(m[1]);D.forEach(d=>d._c=CODE(d));
 const deals=[...new Set(D.map(d=>d.deal))],areas=[...new Set(D.map(d=>d.area))];
 deals.forEach(v=>$('fd').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));areas.forEach(v=>$('fa').insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`));
 const c=v=>D.filter(d=>d.deal===v).length;
