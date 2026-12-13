@@ -821,4 +821,20 @@ var hr=h.getBoundingClientRect(),r=R.getBoundingClientRect(),l=L.getBoundingClie
 [[a[0],r.left,s.right,r],[a[1],s.left,l.right,l]].forEach(function(t){var gap=t[1]-t[2];if(gap<70){t[0].style.display='none';return}var w=Math.min(110,gap-24),hh=t[3].height;t[0].style.display='block';t[0].style.width=w+'px';t[0].style.height=hh+'px';t[0].style.top=(t[3].top-hr.top)+'px';t[0].style.left=(t[2]+(gap-w)/2-hr.left)+'px'})}
 place();addEventListener('resize',place);setTimeout(place,600);setTimeout(place,2000)})();
 </script>
-</body></html>
+<style id="blueLift">
+/* ألوان أفتح (زي بروبرتي فايندر) – 13 ديسمبر */
+:root{--bg:#f4f7fc;--ink:#1b2b52;--mut:#5f6b85;--ln:#e3e8f2;--sky:#e8f1ff}
+.hero{background:linear-gradient(120deg,#1e4fa8 0%,#2d6ad3 55%,#4a8bef 100%)!important}
+.nb{background:#173f8c!important}
+footer{background:#173f8c!important;color:#e2ebfb!important}
+.cbH{background:linear-gradient(120deg,#1e4fa8,#2d6ad3)!important}
+.cbT button{background:#1e4fa8!important}
+.ft span{color:#1e4fa8}
+html.dk{--bg:#14203d;--card:#1c2a4d;--ink:#eef2fb;--mut:#b2bdd6;--ln:#2e3f6b;--sky:#243866;background:#14203d}
+html.dk body{background:#14203d!important}
+html.dk .hero{background:linear-gradient(120deg,#1a3f88 0%,#2557b3 55%,#3a76d6 100%)!important}
+html.dk .nb{background:#122f6b!important}
+html.dk footer{background:#122f6b!important}
+html.dk .t:not(.av):not(.new):not(.prm):not(.ptn):not(.res):not(.sold),html.dk .tb .acct{background:#2a3c68!important}
+html.dk .ft span{background:#243866;color:#d6e4ff}
+</style></body></html>
