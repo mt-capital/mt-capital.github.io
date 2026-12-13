@@ -768,4 +768,35 @@ html{overflow-x:hidden}
 @media(max-width:600px){.cbB{width:52px!important;height:58px!important;right:6px!important;bottom:4px!important}.cbT{right:60px!important;bottom:18px!important;max-width:150px!important;font-size:11.5px!important;padding:7px 10px!important}.cbT b{font-size:12px!important}}
 </style>
 <style>#nws{display:none!important}.fcta{display:inline-block;margin:8px 0;background:var(--wa,#25d366);color:#fff!important;text-decoration:none;font-weight:800;padding:8px 22px;border-radius:22px}</style>
+<style>
+/* شريط الأخبار: من غير مسافة فاضية تحت وخط أصغر */
+.nb{align-items:stretch!important;min-height:0!important}
+.nb .vw{display:flex!important;align-items:center}
+.nb .tr{align-items:center}
+@media(max-width:600px){
+ .nb .lb{max-width:118px!important;padding:0 7px!important;gap:5px!important;font-size:10px!important;line-height:1.15!important}
+ .nb .lbt{padding:4px 0!important}
+ .nb .lbc{font-size:8.5px!important;line-height:1.2}
+ .nb .lb i{width:7px!important;height:7px!important}
+ .nb a{font-size:11.5px!important;padding:5px 10px!important}
+ .nb a b{font-size:10px!important;padding:1px 6px!important}
+ .nb a small{font-size:10px!important}
+}
+</style>
+<style>
+/* أرقام الصفحات تحت الكروت مش فوقها، والزراير العايمة أصغر */
+.pg{margin:18px auto 34px!important;position:relative;z-index:1}
+.pg button{min-width:38px;height:38px;border-radius:10px;font-size:14px;padding:0 10px}
+.fab .c{display:none!important}
+.fab a{width:46px!important;height:46px!important}
+@media(max-width:600px){
+ .pg{gap:5px!important;margin:14px auto 26px!important}
+ .pg button{min-width:34px!important;height:34px!important;font-size:13px!important;border-radius:9px!important;padding:0 8px!important}
+ .pg small{font-size:12px!important}
+ .fab{left:10px!important;bottom:10px!important}
+ .fab a{width:42px!important;height:42px!important}
+ .fab a svg{width:18px;height:18px}
+ .cbT{display:none!important}
+}
+</style>
 </body></html>
