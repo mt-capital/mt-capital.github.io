@@ -111,7 +111,7 @@ footer b{color:var(--gold)}
 <div><span>صافي للبائع بعد الضريبة</span><b id="r3">-</b></div>
 <div><span>آخر ميعاد للسداد</span><b id="r4">-</b></div>
 </div>
-<div class="note" id="nt">الضريبة على البائع، وبتتدفع خلال 60 يوم من تاريخ البيع.</div>
+<div class="note" id="nt">الضريبة على البائع، وبتتدفع خلال 30 يوم من تاريخ البيع، وبعدها بيتحسب مقابل تأخير.</div>
 <div class="est">⚠️ الرقم ده <b>تقديري</b>. الضريبة النهائية بتحددها مصلحة الضرايب بعد الفحص، وبتتراجع في الشهر العقاري قبل التسجيل. ولو سعر العقد مش متوافق مع القيمة الاسترشادية عند الضرايب، الرقم النهائي ممكن يختلف.</div>
 <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">💬 اسأل MT Capital واتساب</a>
 <button class="btn sh" id="sh">📤 ابعت الحاسبة لحد صاحبك</button>
@@ -129,8 +129,8 @@ footer b{color:var(--gold)}
 <details><summary>مين اللي بيدفعها، البايع ولا المشتري؟</summary><p>قانونًا البايع. ممكن الطرفين يتفقوا في العقد إن المشتري يتحملها، بس المسؤول قدام مصلحة الضرائب هو البايع.</p></details>
 <details><summary>لو بعت أكتر من وحدة، النسبة بتزيد؟</summary><p>لأ. وزارة المالية أكدت في 2026 إن النسبة ثابتة 2.5% للشخص العادي حتى لو باع أكتر من مرة، طالما ده مش شغله الأساسي.</p></details>
 <details><summary>فيه إعفاءات؟</summary><p>البيع بين الأقارب من الدرجة الأولى بقى معفي بحسب تصريحات مصلحة الضرائب في 2026. والشركات والمطورين بيدفعوا ضريبة على الأرباح بدل ضريبة التصرفات. الميراث نفسه مش بيع، فمفيهوش ضريبة تصرفات.</p></details>
-<details><summary>المهلة كام يوم؟</summary><p>اتمدت لـ 60 يوم من تاريخ التصرف بدل شهر، بحسب مصلحة الضرائب (يوليو 2026). التأخير بيجيب غرامة.</p></details>
-<p style="font-size:13px;margin-top:12px">المصدر: نسبة 2.5% من إجمالي مبلغ البيع حسب <a href="https://eta.gov.eg/ar/content/Real-estate-App-Guide" target="_blank" rel="noopener">دليل منظومة التصرفات العقارية من مصلحة الضرائب المصرية</a> (أكتوبر 2026)، طبقًا لقانون الضريبة على الدخل 91 لسنة 2005. الإعفاءات ومهلة الـ 60 يوم من تصريحات مصلحة الضرائب ووزارة المالية في 2026. الحاسبة تقديرية، والرقم النهائي عند مصلحة الضرايب والشهر العقاري.</p>
+<details><summary>المهلة كام يوم؟</summary><p>30 يوم من تاريخ البيع. بعدها مصلحة الضرايب بتحسب مقابل تأخير شهري على الضريبة اللي متدفعتش (المادة 110 من القانون 91 لسنة 2005)، وشهادة المخالصة مش بتطلع غير بعد سداد الضريبة ومقابل التأخير كله.</p></details>
+<p style="font-size:13px;margin-top:12px">المصدر: نسبة 2.5% من إجمالي مبلغ البيع حسب <a href="https://eta.gov.eg/ar/content/Real-estate-App-Guide" target="_blank" rel="noopener">دليل منظومة التصرفات العقارية من مصلحة الضرائب المصرية</a> (أكتوبر 2026)، طبقًا لقانون الضريبة على الدخل 91 لسنة 2005. ومهلة الـ 30 يوم ومقابل التأخير من دليل الممول لتطبيق ضريبة التصرفات العقارية (مصلحة الضرائب، أغسطس 2026). الإعفاءات من تصريحات مصلحة الضرائب ووزارة المالية في 2026. الحاسبة تقديرية، والرقم النهائي عند مصلحة الضرايب والشهر العقاري.</p>
 </div>
 </div>
 
@@ -143,9 +143,9 @@ var OUR="201096666295",RATE=0.025,$=function(i){return document.getElementById(i
 var fmt=function(n){return Math.round(n).toLocaleString("en-US")};
 function words(n){if(!n)return"";if(n>=1e6){var m=n/1e6;return (Math.round(m*100)/100).toLocaleString("ar-EG")+" مليون جنيه"}if(n>=1e3)return (Math.round(n/100)/10).toLocaleString("ar-EG")+" ألف جنيه";return n.toLocaleString("ar-EG")+" جنيه"}
 function val(){var s=$("v").value.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)}).replace(/[^\d]/g,"");return s?parseInt(s,10):0}
-function due(){var d=new Date();d.setDate(d.getDate()+60);return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}
+function due(){var d=new Date();d.setDate(d.getDate()+30);return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"})}
 function calc(){
- var v=val(),rel=$("rel").checked,co=$("co").checked,t=v*RATE,lb="ضريبة التصرفات المستحقة",nt="الضريبة على البائع، وبتتدفع خلال 60 يوم من تاريخ البيع.";
+ var v=val(),rel=$("rel").checked,co=$("co").checked,t=v*RATE,lb="ضريبة التصرفات المستحقة",nt="الضريبة على البائع، وبتتدفع خلال 30 يوم من تاريخ البيع، وبعدها بيتحسب مقابل تأخير.";
  if(co){t=0;lb="مفيش ضريبة تصرفات";nt="الشركات والمطورين مش بيدفعوا ضريبة التصرفات 2.5%، بيدفعوا ضريبة على أرباحهم في إقرارهم السنوي."}
  else if(rel){t=0;lb="معفي من ضريبة التصرفات";nt="البيع بين الأقارب من الدرجة الأولى معفي. اتأكد من الإعفاء في مصلحة الضرائب قبل التسجيل."}
  $("w").textContent=words(v);
