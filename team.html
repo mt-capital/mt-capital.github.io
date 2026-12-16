@@ -2,7 +2,7 @@
 <style>body{font-family:system-ui,Tahoma,sans-serif;background:#0f1c33;color:#f3efe4;margin:0;padding:18px}.w{max-width:640px;margin:auto}h1{color:#f3d27a;font-size:22px}input,button{font-size:17px;padding:10px;border-radius:8px;border:1px solid #f3d27a55;background:#16264a;color:#fff;width:100%;box-sizing:border-box;margin:6px 0}button{background:#f3d27a;color:#0f1c33;font-weight:700;cursor:pointer}.c{background:#16264a;border-radius:10px;padding:14px;margin-top:12px;line-height:1.8}.k{color:#f3d27a}.e{color:#ff9a8a}a{color:#9fd3ff}</style></head><body><div class="w">
 <h1>عقارات كيميت – بيانات الإعلانات للفريق</h1>
 <div id="lg"><input id="p" type="password" placeholder="الكود السري بتاع الفريق"><button id="sv">دخول</button></div>
-<input id="q" placeholder="اكتب كود الإعلان (مثال MT-5957 أو 5957)"><button id="go">اعرض</button><div id="r"></div></div>
+<input id="q" placeholder="اكتب كود الإعلان (مثال MT-5957 أو 5957)"><button id="go">اعرض</button><div id="r"></div><div class="c" style="margin-top:24px"><button id="us">المسجلين على الموقع وإعلاناتهم</button><div id="ul"></div></div></div>
 <script>
 const U='https://tblzzsmzrdhrecmitbap.supabase.co',K='sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe';
 const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -15,4 +15,13 @@ if(x.error){$('r').innerHTML='<p class="e">'+(x.error==='notfound'?'مفيش إ�
 const u=x.unit||{},ph=(x.phone||'').replace(/\D/g,'');
 $('r').innerHTML='<div class="c"><b class="k">'+e(x.code)+'</b> '+(x.live?'(على الموقع)':'(مش على الموقع)')+'<h3>'+e(u.hook)+'</h3><div>'+e(u.sub)+'</div><div>'+e(u.deal)+' – '+e(u.cat)+' – '+e(u.area)+'</div><ul>'+(u.feats||[]).map(f=>'<li>'+e(f)+'</li>').join('')+'</ul><div class="k">'+(u.price||[]).map(e).join(' | ')+'</div></div><div class="c"><div><span class="k">الجروب:</span> '+e(x.grp||'—')+'</div><div><span class="k">اللي نزله:</span> '+e(x.poster||'—')+'</div><div><span class="k">الرقم:</span> '+(ph?'<a href="tel:'+ph+'">'+e(x.phone)+'</a> · <a target="_blank" href="https://wa.me/2'+ph+'">واتساب</a>':'—')+'</div>'+(x.note?'<div><span class="k">ملاحظة:</span> '+e(x.note)+'</div>':'')+'</div>'}
 $('go').onclick=go;$('q').onkeydown=ev=>{if(ev.key==='Enter')go()};
+
+$('us').onclick=async()=>{$('ul').innerHTML='...';
+const x=await fetch(U+'/rest/v1/rpc/team_users',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_pass:P})}).then(r=>r.json()).catch(()=>({error:'net'}));
+if(x.error==='pass'){sessionStorage.removeItem('kp');P='';$('lg').style.display='';$('ul').innerHTML='<p class="e">الكود السري غلط</p>';return}
+if(x.error){$('ul').innerHTML='<p class="e">حصلت مشكلة، جرّب تاني</p>';return}
+const d=t=>t?new Date(t).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'}):'';
+const tel=p=>{const n=(p||'').replace(/\D/g,'');return n?'<a href="tel:'+n+'">'+e(p)+'</a> · <a target="_blank" href="https://wa.me/'+(n.startsWith('20')?n:'2'+n)+'">واتساب</a>':'—'};
+$('ul').innerHTML='<h3 class="k">المسجلين ('+x.users.length+')</h3>'+x.users.map(u=>'<div style="border-top:1px solid #f3d27a33;padding:6px 0"><b>'+e(u.name||u.user||'—')+'</b> '+(u.verified?'✅':'')+'<br>'+tel(u.phone)+(u.email?' · '+e(u.email):'')+'<br><small>اتسجل '+d(u.at)+' · إعلانات: '+u.subs+'</small></div>').join('')
++'<h3 class="k">اللي نزلوه على الموقع ('+x.subs.length+')</h3>'+x.subs.map(s=>'<div style="border-top:1px solid #f3d27a33;padding:6px 0"><b>'+e([s.kind,s.op,s.cat,s.area].filter(Boolean).join(' – '))+'</b><br>'+e([s.size,s.price].filter(Boolean).join(' · '))+'<br>'+e(s.details)+'<br><small>'+e(s.by||'')+' · '+tel(s.phone)+' · '+d(s.at)+' · '+e(s.status||'')+'</small></div>').join('');};
 </script></body></html>
