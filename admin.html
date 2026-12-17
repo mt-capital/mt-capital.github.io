@@ -47,14 +47,32 @@ const dt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'sho
 function loginView(msg=''){
   who.innerHTML='';
   app.innerHTML=`<form class="login" id="lf"><h2 style="margin-top:0">دخول الإدارة</h2>
-  <label>اسم المستخدم</label><input id="u" autocomplete="username" required>
+  <label>اسم المستخدم أو الإيميل</label><input id="u" autocomplete="username" required>
   <label>كلمة السر</label><input id="p" type="password" autocomplete="current-password" required>
   <div class="err" id="e">${esc(msg)}</div><button class="btn b1">دخول</button></form>`;
   document.getElementById('lf').onsubmit=async e=>{e.preventDefault();
     const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
     document.getElementById('e').textContent='...';
-    const {error}=await sb.auth.signInWithPassword({email:u+DOM,password:p});
+    const {error}=await sb.auth.signInWithPassword({email:u.includes('@')?u:u+DOM,password:p});
     if(error){document.getElementById('e').textContent='اليوزر أو كلمة السر غلط';return}
+    start();
+  };
+}
+
+function pwView(msg=''){
+  who.innerHTML='';
+  app.innerHTML=`<form class="login" id="pf"><h2 style="margin-top:0">كلمة سر جديدة</h2>
+  <label>كلمة السر الجديدة (8 حروف على الأقل)</label><input id="n1" type="password" autocomplete="new-password" minlength="8" required>
+  <label>اكتبها تاني</label><input id="n2" type="password" autocomplete="new-password" minlength="8" required>
+  <div class="err" id="e">${esc(msg)}</div><button class="btn b1">حفظ</button></form>`;
+  document.getElementById('pf').onsubmit=async e=>{e.preventDefault();
+    const a=document.getElementById('n1').value,b=document.getElementById('n2').value;
+    if(a!==b){document.getElementById('e').textContent='الكلمتين مش زي بعض';return}
+    document.getElementById('e').textContent='...';
+    const {error}=await sb.auth.updateUser({password:a});
+    if(error){document.getElementById('e').textContent='ماتحفظتش: '+error.message;return}
+    history.replaceState(null,'',location.pathname);
+    alert('كلمة السر اتغيرت');
     start();
   };
 }
@@ -64,8 +82,9 @@ async function start(){
   if(!session)return loginView();
   const {data:isA}=await sb.rpc('is_admin');
   if(!isA){await sb.auth.signOut();return loginView('الحساب ده مش أدمن')}
-  who.innerHTML='<button class="btn b4" id="lo">تسجيل خروج</button>';
+  who.innerHTML='<button class="btn b4" id="pw">تغيير كلمة السر</button> <button class="btn b4" id="lo">تسجيل خروج</button>';
   document.getElementById('lo').onclick=async()=>{await sb.auth.signOut();loginView()};
+  document.getElementById('pw').onclick=()=>pwView();
   await load();
 }
 
@@ -113,5 +132,8 @@ function list(byId){
   L.querySelectorAll('[data-s]').forEach(sel=>sel.onchange=async()=>{const {error}=await sb.rpc('admin_set_status',{sid:+sel.dataset.s,s:sel.value});if(error)return alert(error.message);subs.find(x=>x.id==sel.dataset.s).status=sel.value;render()});
   L.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{if(!confirm('متأكد إنك عايز تمسح الطلب ده؟'))return;const {error}=await sb.rpc('admin_delete_submission',{sid:+b.dataset.d});if(error)return alert(error.message);subs=subs.filter(x=>x.id!=b.dataset.d);render()});
 }
-start();
+let recovering=/type=recovery/.test(location.hash);
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;pwView()}});
+if(recovering)setTimeout(async()=>{const {data:{session}}=await sb.auth.getSession();if(session)pwView();else loginView('اللينك انتهى، اطلب لينك جديد')},1200);
+else start();
 </script></body></html>
