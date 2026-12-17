@@ -187,7 +187,7 @@ $('bOut').addEventListener('click',async()=>{try{await rpc('crm_logout',{p_token
 $('bRefresh').addEventListener('click',()=>load());
 $('bHelp').addEventListener('click',()=>{show('vHelp');scrollTo(0,0)});
 $('bBack').addEventListener('click',()=>{if(tok&&data){show('vApp');render()}else{show('vLogin');loadNames()}});
-const NM={talal:'طلال',hossam:'حسام',miraal:'ميرال',reham:'ريهام',ahmed:'أحمد مرزوق',zoxxx:'زوكس'};
+const NM={talal:'طلال',hossam:'حسام',miraal:'ميرال',reham:'ريهام',ahmed:'أحمد مرزوق',zoxxx:'زوكس',hadeel:'هديل'};
 const agName=k=>((data?.agents||[]).find(a=>a.key===k)||{}).name||NM[k]||k;
 const sees=(l,k)=>l.agent_key===k||((l.shared_with||[]).includes(k)&&!closed(l));
 function dueTxt(l){
@@ -214,6 +214,7 @@ function leadHTML(l){
 <div class="box"><h4>سجّل اللي حصل</h4><textarea data-note="${l.n}" maxlength="1000" placeholder="ملاحظة (اختياري) قبل ما تدوس"></textarea>
 <div class="acts">${ST.slice(1).map((s,i)=>`<button class="ab a${i+1}${s===l.status?' on':''}" data-st="${s}" data-n="${l.n}">${s}</button>`).join('')}<button class="ab" data-st="" data-n="${l.n}">ملاحظة بس</button></div>
 <div class="fu"><label class="mt" for="fu${l.n}">ميعاد متابعة</label><input id="fu${l.n}" type="datetime-local" data-fu="${l.n}"><button class="cb" data-fusave="${l.n}">حفظ</button></div></div>
+${me.admin?`<div class="box"><h4>حوّل الطلب لحد تاني</h4><div class="fu"><select data-asg="${l.n}" style="flex:1;background:#000;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:44px">${data.agents.map(g=>`<option value="${esc(g.key)}"${g.key===l.agent_key?' selected':''}>${esc(g.name)}</option>`).join('')}</select><button class="cb" data-assign="${l.n}">حوّل</button></div></div>`:''}
 <div class="box"><h4>السجل</h4><ul class="log">${lg}</ul></div></div>`;
  }
  return h+'</article>';
@@ -321,6 +322,9 @@ document.addEventListener('click',async e=>{
   try{const r=await rpc('crm_update',{p_token:tok,p_n:n,p_status:st,p_note:note||null,p_follow:null});
    if(r.ok){toast(st?'اتسجل: '+st:'الملاحظة اتسجلت');await load()}else if(r.error==='auth'){load()}else toast('ماتسجلش، جرّب تاني')}
   catch(err){toast('مفيش نت، ماتسجلش')}
+  t.disabled=false;return}
+ if(t.dataset.assign){const n=+t.dataset.assign,sel=document.querySelector(`[data-asg="${n}"]`);if(!sel)return;t.disabled=true;
+  try{const r=await rpc('crm_assign',{p_token:tok,p_n:n,p_agent:sel.value});if(r.ok){toast('الطلب اتحوّل لـ '+agName(sel.value));await load()}else toast('ماتحوّلش، جرّب تاني')}catch(err){toast('مفيش نت')}
   t.disabled=false;return}
  if(t.dataset.fusave){const n=+t.dataset.fusave,inp=document.querySelector(`[data-fu="${n}"]`);if(!inp||!inp.value){toast('اختار الميعاد الأول');return}
   const iso=inp.value+':00+02:00';
