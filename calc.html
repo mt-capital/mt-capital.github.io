@@ -1,16 +1,16 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem("mtTheme");if(t!=="dark"&&t!=="light")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";if(t==="dark")document.documentElement.classList.add("dk")}catch(e){}})();</script>
-<title>حاسبة الميزانية والتقسيط: تقدر تشتري وحدة بكام؟ | عقارات كيميت</title>
+<title>حاسبة الأقساط العقارية: احسب قسط شقتك في ثانية | عقارات كيميت</title>
 <meta name="description" content="اكتب المقدم والقسط الشهري، واعرف تقدر تشتري شقة أو فيلا بكام: ريسيل استلام فوري أو من مطور بالتقسيط. حاسبة مجانية من عقارات كيميت.">
 <link rel="canonical" href="https://aqaratkemet.com/calc.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="عقارات كيميت | Aqarat Kemet"><meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://aqaratkemet.com/calc.html">
-<meta property="og:title" content="معاك كام؟ اعرف تقدر تشتري وحدة بكام في ثانية">
-<meta property="og:description" content="حاسبة مجانية للمقدم والتقسيط: ريسيل استلام فوري أو أوف بلان من مطور. من عقارات كيميت – مفتاح بيتك الجاي معانا 🔑">
+<meta property="og:title" content="حاسبة الأقساط العقارية: احسب قسطك في ثانية">
+<meta property="og:description" content="حاسبة أقساط مجانية: اكتب المقدم والقسط واعرف توصل لوحدة بكام، ريسيل استلام فوري أو أوف بلان من مطور. من عقارات كيميت – مفتاح بيتك الجاي معانا 🔑">
 <meta property="og:image" content="https://aqaratkemet.com/og-kemet.jpg?v=1"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ankh.png">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-400.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-700.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/arabic-800.css" rel="stylesheet"><link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/latin-700.css" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة الميزانية والتقسيط العقاري","url":"https://aqaratkemet.com/calc.html","applicationCategory":"FinanceApplication","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isPartOf":{"@type":"WebSite","name":"عقارات كيميت","url":"https://aqaratkemet.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة الأقساط العقارية","url":"https://aqaratkemet.com/calc.html","applicationCategory":"FinanceApplication","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"EGP"},"isPartOf":{"@type":"WebSite","name":"عقارات كيميت","url":"https://aqaratkemet.com/"}}</script>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1d2340;--mut:#6b7087;--ln:#e7e9f1;--acc:#ef5e4e;--acc2:#ff7a59;--gold:#c99a2e;--wa:#25a861;--sky:#eaf3ff}
 html.dk{--bg:#0b0e1c;--card:#151a30;--ink:#eef0f8;--mut:#a3a8c0;--ln:#283052;--sky:#1e2948;color-scheme:dark}
@@ -100,7 +100,7 @@ footer b{color:var(--gold)}
 <div class="wrap">
 <div class="hero">
 <span class="tag">حاسبة مجانية</span>
-<h1>معاك كام؟ اعرف تقدر تشتري وحدة بكام في ثانية</h1>
+<h1>حاسبة الأقساط العقارية</h1>
 <p>اكتب المقدم والقسط اللي يريحك، ونقولك تقدر توصل لوحدة بكام، ريسيل استلام فوري ولا من مطور بالتقسيط.</p>
 <svg class="ank" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 37 C25.6 31.6 26 22.2 32 22.2 C38 22.2 38.4 31.6 32 37 Z" fill="none" stroke="#f3d27a" stroke-width="3.4"/><path d="M23 40 H41 M32 36.5 V60" stroke="#f3d27a" stroke-width="3.6" stroke-linecap="round"/></svg>
 </div>
@@ -210,13 +210,13 @@ $("lf").addEventListener("submit",function(e){e.preventDefault();
  var ph=normPhone($("ph").value);$("er").textContent="";
  if(!/^01[0125]\d{8}$/.test(ph)&&!/^\+?\d{10,15}$/.test(ph)){$("er").textContent="اكتب رقم واتساب صحيح، زي 01012345678";$("ph").focus();return}
  var b=$("go");b.disabled=true;b.textContent="جاري الإرسال...";
- var row={kind:"buy_request",down:S.down_payment,monthly:S.monthly,area:S.area,cat:S.unit_type,name:$("nm").value.trim()||null,phone:ph,note:"عايز: "+S.source+" | ميزانية لحد "+fmt(S.budget)+" ج | تقسيط "+S.years+" سنين (مطور لحد "+fmt(S.max_price)+" ج) | الاستلام: "+S.delivery+" | من حاسبة الميزانية"};
+ var row={kind:"buy_request",down:S.down_payment,monthly:S.monthly,area:S.area,cat:S.unit_type,name:$("nm").value.trim()||null,phone:ph,note:"عايز: "+S.source+" | ميزانية لحد "+fmt(S.budget)+" ج | تقسيط "+S.years+" سنين (مطور لحد "+fmt(S.max_price)+" ج) | الاستلام: "+S.delivery+" | من حاسبة الأقساط"};
  var fin=function(){$("lf").hidden=true;$("dn").hidden=false};
  if(!SB){fin();return}
  SB.from("calc_leads").insert(row).then(function(r){if(r.error){b.disabled=false;b.textContent="📩 ابعتولي العروض على الواتساب";$("er").textContent="حصلت مشكلة، جرّب تاني أو كلمنا واتساب.";return}fin()},function(){b.disabled=false;$("er").textContent="حصلت مشكلة في الاتصال، جرّب تاني."});
 });
-$("sh").onclick=function(){var u="https://aqaratkemet.com/calc.html",tx="معاك كام؟ اعرف تقدر تشتري وحدة بكام في ثانية:";
- if(navigator.share){navigator.share({title:"حاسبة الميزانية والتقسيط",text:tx,url:u}).catch(function(){})}
+$("sh").onclick=function(){var u="https://aqaratkemet.com/calc.html",tx="حاسبة الأقساط العقارية: احسب قسطك وتقدر تشتري بكام في ثانية:";
+ if(navigator.share){navigator.share({title:"حاسبة الأقساط العقارية",text:tx,url:u}).catch(function(){})}
  else{window.open("https://wa.me/?text="+encodeURIComponent(tx+" "+u),"_blank")}};
 var th=$("thm");function sy(){th.textContent=document.documentElement.classList.contains("dk")?"☀️":"🌙"}sy();
 th.onclick=function(){var d=document.documentElement.classList.toggle("dk");try{localStorage.setItem("mtTheme",d?"dark":"light")}catch(e){}sy()};
