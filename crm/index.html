@@ -4,116 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#03183b">
 <title>MT Capital CRM</title>
+<script>try{const t=localStorage.getItem("mtcrm_theme"),l=localStorage.getItem("mtcrm_lang");if(t==="light")document.documentElement.dataset.theme="light";if(l==="en"){document.documentElement.lang="en";document.documentElement.dir="ltr"}}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070707;--card:#121212;--card2:#1a1a1a;--ink:#f5f1e6;--mut:#9d978a;--line:#262219;--gold:#d4af37;--gold2:#f0d27a;--goldd:#a8841f;--red:#ff6b5b;--green:#3fd18a;--blue:#6aa8ff;--org:#e8913a;--gg:linear-gradient(135deg,#f3d77e 0%,#d4af37 45%,#a8841f 100%)}
+:root{--bg:#021330;--card:#0a2149;--card2:#0e2a58;--ink:#f7f3ea;--mut:#a6b0c4;--line:#1d3868;--gold:#d9aa62;--gold2:#f3d38a;--goldd:#b07d3e;--red:#ff6b5b;--green:#3fd18a;--blue:#6aa8ff;--org:#e8913a;--gg:linear-gradient(135deg,#f3d38a 0%,#d9aa62 45%,#b07d3e 100%)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Cairo",Tahoma,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(120% 60% at 50% -10%,#1d1708 0%,rgba(7,7,7,0) 60%),var(--bg);min-height:100vh}
+body{background:radial-gradient(120% 60% at 50% -10%,#0b2a5e 0%,rgba(2,19,48,0) 60%),var(--bg);min-height:100vh}
 a{color:var(--gold2)}
 button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
 button{cursor:pointer;transition:transform .08s,filter .15s}
 button:active{transform:scale(.97)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hide{display:none!important}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#000 0%,#0b0b0b 100%);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
-.logo{width:42px;height:42px;flex:none}
-.brand{font-weight:800;line-height:1.05;letter-spacing:.3px}.brand .wm{font-family:"Cairo",Arial,sans-serif;font-weight:800;font-size:17px;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}.brand b{color:var(--ink);font-weight:700;font-size:13px;margin-inline-start:4px;border:1px solid var(--goldd);border-radius:6px;padding:0 5px;vertical-align:2px}.brand small{display:block;color:var(--mut);font-weight:600;font-size:12px;margin-top:3px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#021230 0%,#03183b 100%);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--gold),transparent) 1;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.logo{height:40px;width:auto;flex:none}
+.brand{font-weight:800;line-height:1.05;letter-spacing:.3px}.brand .wm{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:17px;color:#fff;letter-spacing:.5px}.brand .wm i{font-style:normal;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}.brand b{color:var(--ink);font-weight:700;font-size:13px;margin-inline-start:4px;border:1px solid var(--goldd);border-radius:6px;padding:0 5px;vertical-align:2px}.brand small{display:block;color:var(--mut);font-weight:600;font-size:12px;margin-top:3px}
 .sp{flex:1}
 .brand .bt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.brand b{margin:0!important}
 .brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
 .ib{white-space:nowrap}.ib.ic{font-size:20px;width:42px;padding:0}
-.ib{background:#111;border:1px solid var(--line);border-radius:12px;min-height:42px;padding:4px 12px;color:var(--ink);font-weight:600;font-size:14px}
+.ib{background:#0b1a33;border:1px solid var(--line);border-radius:12px;min-height:42px;padding:4px 12px;color:var(--ink);font-weight:600;font-size:14px}
 .ib:hover{border-color:var(--goldd)}
 main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
-.login{max-width:420px;margin:24px auto;text-align:center;background:linear-gradient(180deg,#121212,#0c0c0c);border:1px solid var(--line);border-radius:22px;padding:24px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(212,175,55,.15)}
+.login{max-width:420px;margin:24px auto;text-align:center;background:linear-gradient(180deg,#0a2149,#04193d);border:1px solid var(--line);border-radius:22px;padding:24px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(212,175,55,.15)}
 .login h1{font-size:28px;margin:10px 0 4px;font-weight:800}.login h1 b{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
 .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0}
 .nm{background:var(--card2);border:2px solid var(--line);border-radius:14px;min-height:56px;font-weight:700;color:var(--ink)}
-.nm.on{border-color:var(--gold);color:var(--gold2);background:#1b160a}
-.pin{width:100%;text-align:center;font-size:28px;letter-spacing:10px;background:#000;border:2px solid var(--line);border-radius:14px;padding:10px}
+.nm.on{border-color:var(--gold);color:var(--gold2);background:#13305f}
+.pin{width:100%;text-align:center;font-size:28px;letter-spacing:10px;background:#021230;border:2px solid var(--line);border-radius:14px;padding:10px}
 .pin:focus{border-color:var(--gold)}
-.big{display:block;width:100%;margin-top:12px;background:var(--gg);color:#111;border:0;border-radius:16px;min-height:56px;font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(212,175,55,.25)}
+.big{display:block;width:100%;margin-top:12px;background:var(--gg);color:#0b1a33;border:0;border-radius:16px;min-height:56px;font-weight:800;font-size:18px;box-shadow:0 6px 16px rgba(212,175,55,.25)}
 .big:hover{filter:brightness(1.06)}
 .err{color:var(--red);min-height:24px;margin-top:8px;font-weight:600}
 .link{background:none;border:0;color:var(--gold2);text-decoration:underline;min-height:44px}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:2px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;color:var(--ink);font-weight:600}
-.tab.on{background:var(--gg);color:#111;border-color:transparent;font-weight:800}
+.tab.on{background:var(--gg);color:#0b1a33;border-color:transparent;font-weight:800}
 .tab small{opacity:.75;font-weight:700;margin-inline-start:2px}
-#adminTabs{background:#0d0d0d;border:1px solid var(--line);border-radius:16px;padding:6px}
+#adminTabs{background:#04193d;border:1px solid var(--line);border-radius:16px;padding:6px}
 #adminTabs .tab{border-color:transparent;background:none}#adminTabs .tab.on{background:var(--gg)}
 .search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .search:focus{border-color:var(--goldd);outline:0}
-.lead{--sc:#6b6760;background:linear-gradient(180deg,#141414,#101010);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;border-inline-start:5px solid var(--sc);overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.lead.st1{--sc:var(--blue)}.lead.st2{--sc:var(--gold2)}.lead.st3{--sc:var(--org)}.lead.st4{--sc:var(--gold)}.lead.st5{--sc:#3a3833}
-.lead.late{--sc:var(--red);background:linear-gradient(180deg,#1a1110,#110c0c)}.lead.dead{opacity:.6}
+.lead{--sc:#6f7d98;background:linear-gradient(180deg,#0a2149,#071f47);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;border-inline-start:5px solid var(--sc);overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lead.st1{--sc:var(--blue)}.lead.st2{--sc:var(--gold2)}.lead.st3{--sc:var(--org)}.lead.st4{--sc:var(--gold)}.lead.st5{--sc:#2a4170}
+.lead.late{--sc:var(--red);background:linear-gradient(180deg,#3a1420,#2a0f1a)}.lead.dead{opacity:.6}
 .lh{display:flex;gap:12px;padding:14px 12px;width:100%;background:none;border:0;text-align:start;color:var(--ink)}
-.num{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:#000;border:1px solid var(--goldd);font-size:22px;font-weight:800;color:var(--gold2);line-height:1}
+.num{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:#021230;border:1px solid var(--goldd);font-size:22px;font-weight:800;color:var(--gold2);line-height:1}
 .tt{font-weight:700;line-height:1.45;margin-top:4px}
 .mt{color:var(--mut);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.pill{border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;background:#262626;color:#cfcac0}
-.s1{background:rgba(106,168,255,.14);color:var(--blue)}.s2{background:rgba(240,210,122,.14);color:var(--gold2)}.s3{background:rgba(232,145,58,.15);color:var(--org)}.s4{background:var(--gg);color:#111}.s5{background:#1c1c1c;color:var(--mut)}
+.pill{border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;background:#13305f;color:#d6dbe6}
+.s1{background:rgba(106,168,255,.14);color:var(--blue)}.s2{background:rgba(240,210,122,.14);color:var(--gold2)}.s3{background:rgba(232,145,58,.15);color:var(--org)}.s4{background:var(--gg);color:#0b1a33}.s5{background:#0e2a58;color:var(--mut)}
 .due{font-size:13px;font-weight:800;color:var(--green)}.due.bad{color:var(--red)}
 .body{padding:0 12px 14px}
-.box{background:#0c0c0c;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.box{background:#04193d;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
 .box h4{margin:0 0 8px;font-size:14px;color:var(--gold2);font-weight:800}
 .m{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.m:first-of-type{border:0}
-.cb{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:4px 14px;border-radius:12px;background:#161616;border:1px solid #3a3222;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.cb{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:42px;padding:4px 14px;border-radius:12px;background:#0b234d;border:1px solid #5b4a26;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
 .cb:hover{border-color:var(--gold)}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-.ab{min-height:56px;border-radius:14px;border:2px solid var(--line);background:#141414;color:var(--ink);font-weight:800;font-size:16px}
+.ab{min-height:56px;border-radius:14px;border:2px solid var(--line);background:#0a2149;color:var(--ink);font-weight:800;font-size:16px}
 .ab.a1{border-color:rgba(106,168,255,.45)}.ab.a2{border-color:rgba(240,210,122,.45)}.ab.a3{border-color:rgba(232,145,58,.5)}
-.ab.on{border-color:var(--gold);color:var(--gold2);background:#1b160a}
-.ab.a4{background:var(--gg);color:#111;border-color:transparent}
+.ab.on{border-color:var(--gold);color:var(--gold2);background:#13305f}
+.ab.a4{background:var(--gg);color:#0b1a33;border-color:transparent}
 .ab.a5{color:var(--mut)}
-textarea{width:100%;min-height:56px;background:#000;border:1px solid var(--line);border-radius:12px;padding:10px}
+textarea{width:100%;min-height:56px;background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px}
 textarea:focus,select:focus,.fu input:focus{border-color:var(--goldd);outline:0}
-.fu{display:flex;gap:6px;align-items:center;margin-top:10px}.fu input{flex:1;background:#000;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px;color-scheme:dark}
-.log{margin:0;padding:0 16px 0 0;font-size:13px;color:var(--mut)}.log li{padding:2px 0}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gg);color:#111;font-weight:800;border-radius:14px;padding:12px 18px;z-index:9;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.fu{display:flex;gap:6px;align-items:center;margin-top:10px}.fu input{flex:1;background:#021230;border:1px solid var(--line);border-radius:12px;padding:8px;min-height:44px;color-scheme:dark}
+.log{margin:0;padding:0;padding-inline-start:16px;font-size:13px;color:var(--mut)}.log li{padding:2px 0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gg);color:#0b1a33;font-weight:800;border-radius:14px;padding:12px 18px;z-index:9;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.kp{background:linear-gradient(180deg,#151515,#0f0f0f);border:1px solid var(--line);border-radius:16px;padding:10px 12px;position:relative;overflow:hidden}.kp:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--gg);opacity:.6}
+.kp{background:linear-gradient(180deg,#0b234d,#071f47);border:1px solid var(--line);border-radius:16px;padding:10px 12px;position:relative;overflow:hidden}.kp:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--gg);opacity:.6}
 .kp b{display:block;font-size:28px;font-weight:800;line-height:1.15}.kp span{font-size:12px;color:var(--mut);font-weight:600}
 .pipe{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--line);margin:8px 0}
 .pipe i{display:block;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px}
-.ag{background:linear-gradient(180deg,#141414,#101010);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.ag{background:linear-gradient(180deg,#0a2149,#071f47);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
 .ag h3{margin:0;font-size:18px;font-weight:800}
 .vd{font-weight:800;margin:6px 0}.vd.bad{color:var(--red)}.vd.good{color:var(--green)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
-.grid4 div{background:#000;border:1px solid #1c1a15;border-radius:12px;padding:8px 6px;text-align:center}.grid4 b{display:block;font-size:20px;font-weight:800}.grid4 span{font-size:11px;color:var(--mut)}
-.msg{white-space:pre-wrap;background:#000;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;margin-top:8px}
+.grid4 div{background:#021230;border:1px solid #1d3868;border-radius:12px;padding:8px 6px;text-align:center}.grid4 b{display:block;font-size:20px;font-weight:800}.grid4 span{font-size:11px;color:var(--mut)}
+.msg{white-space:pre-wrap;background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;margin-top:8px}
 .help h2{font-size:22px;margin:6px 0 12px;font-weight:800;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#141414,#101010);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.step{display:flex;gap:12px;align-items:center;background:linear-gradient(180deg,#0a2149,#071f47);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
 .step svg{flex:none;width:84px;height:84px}
 .step b{color:var(--gold2)}
-.tam{background:linear-gradient(135deg,#241c09 0%,#141414 70%);border:1px solid #5a4815;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.4)}.tam h3{margin:0 0 2px;font-size:16px;font-weight:800;color:var(--gold2)}.tam .mt{margin-bottom:6px}.tam ul{margin:0;padding:0;list-style:none}.tam li{padding:8px 0;border-top:1px solid #2c2a25;font-size:14px}.tam li:first-child{border:0}.tam .r{color:var(--red);font-weight:800}.tam button.go{background:none;border:0;color:var(--ink);text-align:start;padding:0;width:100%;min-height:32px}
+.tam{background:linear-gradient(135deg,#2b2a1f 0%,#0a2149 70%);border:1px solid #7a6030;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.4)}.tam h3{margin:0 0 2px;font-size:16px;font-weight:800;color:var(--gold2)}.tam .mt{margin-bottom:6px}.tam ul{margin:0;padding:0;list-style:none}.tam li{padding:8px 0;border-top:1px solid #1d3868;font-size:14px}.tam li:first-child{border:0}.tam .r{color:var(--red);font-weight:800}.tam button.go{background:none;border:0;color:var(--ink);text-align:start;padding:0;width:100%;min-height:32px}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
-@media(max-width:420px){header{gap:6px;padding:8px}.logo{width:36px;height:36px}.brand .wm{font-size:14px}.brand b{font-size:11px}.ib{font-size:13px;padding:4px 8px;min-height:40px}}
+@media(max-width:420px){header{gap:6px;padding:8px}.logo{height:34px}.brand .wm{font-size:14px}.brand b{font-size:11px}.ib{font-size:13px;padding:4px 8px;min-height:40px}}
 @media(max-width:380px){.brand small{display:none}.ib{padding:4px 8px;font-size:13px}.num{width:44px;height:44px;font-size:19px}}
+html[data-theme=light]{--bg:#f4f1e9;--card:#fff;--card2:#f3efe5;--ink:#0b1a33;--mut:#5b6478;--line:#e3dccb;--gold2:#a8762f;--blue:#2563c9;--green:#16834c;--red:#cf3324;--org:#bf6410}
+html[data-theme=light] body{background:radial-gradient(120% 60% at 50% -10%,#fff9ec 0%,rgba(244,241,233,0) 60%),var(--bg)}
+html[data-theme=light] .lead,html[data-theme=light] .ag,html[data-theme=light] .step,html[data-theme=light] .kp,html[data-theme=light] .login{background:#fff;box-shadow:0 2px 10px rgba(11,26,51,.07)}
+html[data-theme=light] .lead.late{background:#fff6f4}
+html[data-theme=light] .box,html[data-theme=light] .pin,html[data-theme=light] textarea,html[data-theme=light] .fu input,html[data-theme=light] .grid4 div,html[data-theme=light] .msg,html[data-theme=light] select{background:#faf8f2!important;color:var(--ink)!important;border-color:var(--line)!important;color-scheme:light}
+html[data-theme=light] .tab,html[data-theme=light] #adminTabs,html[data-theme=light] .search,html[data-theme=light] .nm,html[data-theme=light] .ab,html[data-theme=light] .cb{background:#fff;color:var(--ink)}
+html[data-theme=light] .cb{border-color:#e5cf9e}
+html[data-theme=light] .nm.on,html[data-theme=light] .ab.on{background:#fff4dc;color:#8a5f22}
+html[data-theme=light] .ab.a4,html[data-theme=light] .tab.on{background:var(--gg);color:#0b1a33}
+html[data-theme=light] .tam{background:linear-gradient(135deg,#fff5df 0%,#fff 70%);border-color:#e6cf9a}html[data-theme=light] .tam li{border-color:#efe6d2}
+html[data-theme=light] .pill{background:#eeebe3;color:#4a5263}html[data-theme=light] .s5{background:#eeebe3;color:var(--mut)}html[data-theme=light] .s4{background:var(--gg);color:#0b1a33}
+html[data-theme=light] .num{background:#03183b;color:#f3d38a}
+html[data-theme=light] .grid4 div{border-color:#ece4d2!important}
+html[data-theme=light] .help h2{background:none;color:#8a5f22}
+@media(max-width:400px){.brand .wm,.brand b{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77e"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#a8841f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#000" stroke="url(#lg)" stroke-width="2"/><path d="M9 34V14l7.5 11L24 14v20M28 14h12M34 14v20" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="brand"><span class="bt" dir="ltr"><span class="wm">MT CAPITAL</span><b>CRM</b></span><small id="who">متابعة طلبات الفريق</small></div>
+<img class="logo" src="logo-mark.webp" alt="" width="66" height="40">
+<div class="brand"><span class="bt" dir="ltr"><span class="wm"><i>MT</i> CAPITAL</span><b>CRM</b></span><small id="who">متابعة طلبات الفريق</small></div>
 <span class="sp"></span>
 <button class="ib ic hide" id="bRefresh" aria-label="تحديث" title="تحديث">↻</button>
+<button class="ib ic" id="bLang" aria-label="English" title="English / عربي">EN</button>
+<button class="ib ic" id="bTheme" aria-label="وضع النهار" title="نهار / ليل">☀</button>
 <button class="ib" id="bHelp">إزاي أستخدمه</button>
 <button class="ib hide" id="bOut">خروج</button>
 </header>
 <main>
 <section id="vLogin" class="login hide">
-<svg width="84" height="84" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77e"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#a8841f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#000" stroke="url(#lg2)" stroke-width="2"/><path d="M9 34V14l7.5 11L24 14v20M28 14h12M34 14v20" fill="none" stroke="url(#lg2)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h1>MT Capital <b>CRM</b></h1>
+<img src="logo-lockup.webp" alt="MT Capital, Complete Real Estate Solutions" width="300" height="170" style="max-width:80%;height:auto">
+<h1><b>CRM</b></h1>
 <div class="mt" style="font-weight:600">متابعة طلبات الفريق</div>
 <div class="mt">افتح اللينك الخاص بيك اللي جالك على واتساب، وهتدخل على طول.</div>
 <div class="mt" style="margin-top:6px">أو اختار اسمك واكتب الرقم السري</div>
@@ -137,12 +155,12 @@ textarea:focus,select:focus,.fu input:focus{border-color:var(--goldd);outline:0}
 </section>
 <section id="vHelp" class="help hide">
 <h2>إزاي أستخدم MT Capital CRM</h2>
-<div class="step"><svg viewBox="0 0 84 84"><rect x="22" y="6" width="40" height="72" rx="7" fill="#1f1f1f" stroke="#c9a227" stroke-width="2"/><rect x="27" y="14" width="30" height="7" rx="3" fill="#c9a227"/><text x="42" y="46" text-anchor="middle" fill="#f3f1ea" font-size="10" font-family="Arial">link</text></svg><div><b>1. افتح اللينك</b><br>دوس على اللينك الخاص بيك اللي جالك على واتساب. هتدخل على طول من غير رقم سري، والموبايل هيفتكرك.</div></div>
-<div class="step"><svg viewBox="0 0 84 84"><rect x="22" y="6" width="40" height="72" rx="7" fill="#1f1f1f" stroke="#c9a227" stroke-width="2"/><circle cx="56" cy="16" r="2" fill="#f3f1ea"/><circle cx="56" cy="22" r="2" fill="#f3f1ea"/><circle cx="56" cy="28" r="2" fill="#f3f1ea"/><rect x="28" y="40" width="28" height="22" rx="5" fill="#0a0a0a" stroke="#c9a227"/><text x="42" y="55" text-anchor="middle" fill="#c9a227" font-size="9" font-weight="800" font-family="Arial">MT</text></svg><div><b>2. حطه على الشاشة</b><br>من النقط التلاتة في كروم اختار «إضافة إلى الشاشة الرئيسية». هتلاقي أيقونة MT CRM زي أي أبلكيشن.</div></div>
-<div class="step"><svg viewBox="0 0 84 84"><rect x="12" y="28" width="60" height="26" rx="8" fill="#1f1f1f" stroke="#c9a227" stroke-width="2"/><text x="42" y="46" text-anchor="middle" fill="#f3f1ea" font-size="13" letter-spacing="3" font-family="Arial">••••••</text></svg><div><b>3. لو خرجت</b><br>افتح نفس اللينك تاني وهترجع على طول. اللينك ده بتاعك انت بس، متبعتهوش لحد.</div></div>
-<div class="step"><svg viewBox="0 0 84 84"><rect x="8" y="18" width="68" height="48" rx="8" fill="#1f1f1f" stroke="#c9a227" stroke-width="2"/><text x="20" y="40" fill="#c9a227" font-size="16" font-weight="800" font-family="Arial">12</text><rect x="38" y="30" width="30" height="5" rx="2" fill="#f3f1ea"/><rect x="38" y="40" width="22" height="5" rx="2" fill="#a39f94"/></svg><div><b>4. افتح الطلب</b><br>كل طلب في كارت عليه رقمه. دوس عليه تلاقي رقم العميل والوحدات المناسبة وأرقام أصحابها، وزرار اتصال وواتساب.</div></div>
-<div class="step"><svg viewBox="0 0 84 84"><rect x="6" y="20" width="34" height="20" rx="6" fill="#000" stroke="#c9a227" stroke-width="2"/><text x="23" y="34" text-anchor="middle" fill="#c9a227" font-size="8" font-family="Arial">اتصلت</text><rect x="44" y="20" width="34" height="20" rx="6" fill="#000" stroke="#2c2a25" stroke-width="2"/><text x="61" y="34" text-anchor="middle" fill="#f3f1ea" font-size="8" font-family="Arial">معاينة</text><rect x="6" y="46" width="34" height="20" rx="6" fill="#c9a227"/><text x="23" y="60" text-anchor="middle" fill="#111" font-size="8" font-family="Arial">اتقفلت</text><rect x="44" y="46" width="34" height="20" rx="6" fill="#000" stroke="#2c2a25" stroke-width="2"/><text x="61" y="60" text-anchor="middle" fill="#a39f94" font-size="7" font-family="Arial">مش مناسب</text></svg><div><b>5. دوسة واحدة</b><br>بعد ما تكلم العميل دوس على الحالة: اتصلت، معاينة، تفاوض، اتقفلت، أو مش مناسب. بيتسجل على طول بالوقت.</div></div>
-<div class="step"><svg viewBox="0 0 84 84"><rect x="8" y="22" width="68" height="40" rx="8" fill="#000" stroke="#2c2a25" stroke-width="2"/><rect x="16" y="32" width="44" height="4" rx="2" fill="#a39f94"/><rect x="16" y="42" width="30" height="4" rx="2" fill="#a39f94"/><path d="M62 50l6-14 4 2-6 14z" fill="#c9a227"/></svg><div><b>6. ملاحظة لو حابب</b><br>اكتب قبلها كلمة زي «العميل عايز يعاين السبت»، وتقدر تحدد ميعاد متابعة.</div></div>
+<div class="step"><svg viewBox="0 0 84 84"><rect x="22" y="6" width="40" height="72" rx="7" fill="#0e2a58" stroke="#d9aa62" stroke-width="2"/><rect x="27" y="14" width="30" height="7" rx="3" fill="#d9aa62"/><text x="42" y="46" text-anchor="middle" fill="#f7f3ea" font-size="10" font-family="Arial">link</text></svg><div><b>1. افتح اللينك</b><br>دوس على اللينك الخاص بيك اللي جالك على واتساب. هتدخل على طول من غير رقم سري، والموبايل هيفتكرك.</div></div>
+<div class="step"><svg viewBox="0 0 84 84"><rect x="22" y="6" width="40" height="72" rx="7" fill="#0e2a58" stroke="#d9aa62" stroke-width="2"/><circle cx="56" cy="16" r="2" fill="#f7f3ea"/><circle cx="56" cy="22" r="2" fill="#f7f3ea"/><circle cx="56" cy="28" r="2" fill="#f7f3ea"/><rect x="28" y="40" width="28" height="22" rx="5" fill="#021230" stroke="#d9aa62"/><text x="42" y="55" text-anchor="middle" fill="#d9aa62" font-size="9" font-weight="800" font-family="Arial">MT</text></svg><div><b>2. حطه على الشاشة</b><br>من النقط التلاتة في كروم اختار «إضافة إلى الشاشة الرئيسية». هتلاقي أيقونة MT CRM زي أي أبلكيشن.</div></div>
+<div class="step"><svg viewBox="0 0 84 84"><rect x="12" y="28" width="60" height="26" rx="8" fill="#0e2a58" stroke="#d9aa62" stroke-width="2"/><text x="42" y="46" text-anchor="middle" fill="#f7f3ea" font-size="13" letter-spacing="3" font-family="Arial">••••••</text></svg><div><b>3. لو خرجت</b><br>افتح نفس اللينك تاني وهترجع على طول. اللينك ده بتاعك انت بس، متبعتهوش لحد.</div></div>
+<div class="step"><svg viewBox="0 0 84 84"><rect x="8" y="18" width="68" height="48" rx="8" fill="#0e2a58" stroke="#d9aa62" stroke-width="2"/><text x="20" y="40" fill="#d9aa62" font-size="16" font-weight="800" font-family="Arial">12</text><rect x="38" y="30" width="30" height="5" rx="2" fill="#f7f3ea"/><rect x="38" y="40" width="22" height="5" rx="2" fill="#a6b0c4"/></svg><div><b>4. افتح الطلب</b><br>كل طلب في كارت عليه رقمه. دوس عليه تلاقي رقم العميل والوحدات المناسبة وأرقام أصحابها، وزرار اتصال وواتساب.</div></div>
+<div class="step"><svg viewBox="0 0 84 84"><rect x="6" y="20" width="34" height="20" rx="6" fill="#021230" stroke="#d9aa62" stroke-width="2"/><text x="23" y="34" text-anchor="middle" fill="#d9aa62" font-size="8" font-family="Arial">اتصلت</text><rect x="44" y="20" width="34" height="20" rx="6" fill="#021230" stroke="#1d3868" stroke-width="2"/><text x="61" y="34" text-anchor="middle" fill="#f7f3ea" font-size="8" font-family="Arial">معاينة</text><rect x="6" y="46" width="34" height="20" rx="6" fill="#d9aa62"/><text x="23" y="60" text-anchor="middle" fill="#0b1a33" font-size="8" font-family="Arial">اتقفلت</text><rect x="44" y="46" width="34" height="20" rx="6" fill="#021230" stroke="#1d3868" stroke-width="2"/><text x="61" y="60" text-anchor="middle" fill="#a6b0c4" font-size="7" font-family="Arial">مش مناسب</text></svg><div><b>5. دوسة واحدة</b><br>بعد ما تكلم العميل دوس على الحالة: اتصلت، معاينة، تفاوض، اتقفلت، أو مش مناسب. بيتسجل على طول بالوقت.</div></div>
+<div class="step"><svg viewBox="0 0 84 84"><rect x="8" y="22" width="68" height="40" rx="8" fill="#021230" stroke="#1d3868" stroke-width="2"/><rect x="16" y="32" width="44" height="4" rx="2" fill="#a6b0c4"/><rect x="16" y="42" width="30" height="4" rx="2" fill="#a6b0c4"/><path d="M62 50l6-14 4 2-6 14z" fill="#d9aa62"/></svg><div><b>6. ملاحظة لو حابب</b><br>اكتب قبلها كلمة زي «العميل عايز يعاين السبت»، وتقدر تحدد ميعاد متابعة.</div></div>
 <div class="box"><h4>مين تمارا؟</h4>تمارا مساعدة ذكية (ذكاء اصطناعي) مسؤولة متابعة الـCRM في MT Capital. أول ما تفتح بتوريك شغل النهارده بالترتيب: المتأخر بالأحمر الأول، وبعده الاتصالات والمعاينات.</div>
 <div class="box"><h4>المواعيد</h4>كلّم صاحب الطلب خلال 24 ساعة من وصوله، وحدد الرد النهائي (معاينة أو تفاوض أو اتقفلت أو مش مناسب) خلال 48 ساعة. اللي يعدّي ميعاده بيظهر بالأحمر.</div>
 <div class="box"><h4>من غير نت كويس؟</h4>تقدر ترد على محمود على الواتساب برقم الطلب بكلمة، زي «تم 12» أو «12 معاينة بكره» أو «12 مش مناسب»، وبيتسجل هنا.</div>
@@ -155,13 +173,70 @@ textarea:focus,select:focus,.fu input:focus{border-color:var(--goldd);outline:0}
 const API='https://tblzzsmzrdhrecmitbap.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe';
 const ST=['جديد','اتصلت','معاينة','تفاوض','اتقفلت','مش مناسب'];
-const COL=['#6b6760','#6aa8ff','#e2bd47','#d9822b','#c9a227','#3a3833'];
+const COL=['#6f7d98','#6aa8ff','#e9c27a','#d9822b','#d9aa62','#2a4170'];
 const FINAL=['معاينة','تفاوض','اتقفلت','مش مناسب'];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 let tok=null,me=null,data=null,open=new Set(),view='list',filt='need',agentF='',per='day',selName='';
 try{tok=localStorage.getItem('mtcrm_t')}catch(e){}
+let LANG='ar';try{LANG=localStorage.getItem('mtcrm_lang')==='en'?'en':'ar'}catch(e){}
+const en=()=>LANG==='en';
+const SLE={'جديد':'New','اتصلت':'Called','معاينة':'Viewing','تفاوض':'Negotiating','اتقفلت':'Closed','مش مناسب':'Not suitable'};
+const SL=x=>en()?(SLE[x]||x):x;
+const NE={'طلال':'Talal','حسام':'Hossam','ميرال':'Miraal','هديل':'Hadeel','أحمد مرزوق':'Ahmed Marzouk','زوكس':'Zoxxx','ريهام':'Reham','محمود':'Mahmoud','محمود (أدمن)':'Mahmoud (admin)'};
+const NMx=x=>en()?(NE[x]||x):x;
+const EN={'متابعة طلبات الفريق':'Team lead follow-up','تحديث':'Refresh','إزاي أستخدمه':'How to use','خروج':'Log out',
+'افتح اللينك الخاص بيك اللي جالك على واتساب، وهتدخل على طول.':"Open your personal link from WhatsApp and you're in.",
+'أو اختار اسمك واكتب الرقم السري':'Or pick your name and enter your PIN','بيحمّل…':'Loading…','الرقم السري':'PIN','دخول':'Log in',
+'دوّر برقم الطلب أو تليفون أو منطقة':'Search by lead number, phone or area','بحث':'Search',
+'إزاي أستخدم MT Capital CRM':'How to use MT Capital CRM','1. افتح اللينك':'1. Open the link',
+'دوس على اللينك الخاص بيك اللي جالك على واتساب. هتدخل على طول من غير رقم سري، والموبايل هيفتكرك.':"Tap your personal link from WhatsApp. You'll be logged in without a PIN, and your phone will remember you.",
+'2. حطه على الشاشة':'2. Add it to your home screen',
+'من النقط التلاتة في كروم اختار «إضافة إلى الشاشة الرئيسية». هتلاقي أيقونة MT CRM زي أي أبلكيشن.':'In Chrome, tap the three dots and choose "Add to Home screen". You\'ll get an MT CRM icon like any app.',
+'3. لو خرجت':'3. If you get logged out','افتح نفس اللينك تاني وهترجع على طول. اللينك ده بتاعك انت بس، متبعتهوش لحد.':"Open the same link again and you're back in. The link is yours only, so don't share it.",
+'4. افتح الطلب':'4. Open a lead','كل طلب في كارت عليه رقمه. دوس عليه تلاقي رقم العميل والوحدات المناسبة وأرقام أصحابها، وزرار اتصال وواتساب.':"Each lead is a numbered card. Tap it to see the client's number, the matching units and their owners' numbers, with call and WhatsApp buttons.",
+'5. دوسة واحدة':'5. One tap','بعد ما تكلم العميل دوس على الحالة: اتصلت، معاينة، تفاوض، اتقفلت، أو مش مناسب. بيتسجل على طول بالوقت.':"After you talk to the client, tap the status: Called, Viewing, Negotiating, Closed or Not suitable. It's saved right away with the time.",
+'6. ملاحظة لو حابب':'6. Add a note if you like','اكتب قبلها كلمة زي «العميل عايز يعاين السبت»، وتقدر تحدد ميعاد متابعة.':'Write a short note first, like "client wants a viewing Saturday", and you can set a follow-up time.',
+'مين تمارا؟':'Who is Tamara?','تمارا مساعدة ذكية (ذكاء اصطناعي) مسؤولة متابعة الـCRM في MT Capital. أول ما تفتح بتوريك شغل النهارده بالترتيب: المتأخر بالأحمر الأول، وبعده الاتصالات والمعاينات.':"Tamara is an AI assistant in charge of CRM follow-up at MT Capital. When you open the app she shows today's work in order: overdue items in red first, then calls and viewings.",
+'المواعيد':'Deadlines','كلّم صاحب الطلب خلال 24 ساعة من وصوله، وحدد الرد النهائي (معاينة أو تفاوض أو اتقفلت أو مش مناسب) خلال 48 ساعة. اللي يعدّي ميعاده بيظهر بالأحمر.':'Call the client within 24 hours of getting the lead, and reach a final answer (Viewing, Negotiating, Closed or Not suitable) within 48 hours. Anything past its deadline shows in red.',
+'من غير نت كويس؟':'Weak internet?','تقدر ترد على محمود على الواتساب برقم الطلب بكلمة، زي «تم 12» أو «12 معاينة بكره» أو «12 مش مناسب»، وبيتسجل هنا.':'You can reply to Mahmoud on WhatsApp with the lead number and a word, like "تم 12", "12 معاينة بكره" or "12 مش مناسب", and it gets recorded here.',
+'رجوع':'Back','ملاحظة بس':'Note only','ملاحظة':'Note',
+'مفيش نت. جرّب تاني.':'No connection. Try again.','اختار اسمك الأول':'Pick your name first','الرقم السري 6 أرقام':'The PIN is 6 digits',
+'اتقفل الدخول ربع ساعة بسبب محاولات غلط كتير. كلّم محمود.':'Login locked for 15 minutes after too many wrong tries. Contact Mahmoud.','الرقم السري غلط':'Wrong PIN',
+'مفيش نت، المعروض آخر نسخة':'No connection, showing the last saved copy','واتساب':'WhatsApp','صفحة الوحدة':'Unit page','البوست':'Post',
+'مفيش وحدات مع الطلب ده.':'No units with this lead.','صاحب العرض':'Listing owner','صاحب الطلب':'Client','من غير رقم':'No number',
+'سجّل اللي حصل':'Record what happened','ملاحظة (اختياري) قبل ما تدوس':'Note (optional) before you tap','ميعاد متابعة':'Follow-up time','حفظ':'Save',
+'حوّل الطلب لحد تاني':'Reassign this lead','حوّل':'Reassign','السجل':'History','محتاج اتصال':'Needs a call','عدّى ميعاده':'Overdue','اتقفل':'Closed',
+'متأخر':'Overdue','شغال':'In progress','مقفول':'Done','الكل':'All','كل الفريق':'Whole team','مفيش طلبات هنا.':'No leads here.','مفتوح':'Open','طلباته':'Leads',
+'وصله':'Received','اتصل':'Called','تحويل':'Conversion','مفيش طلبات عليه لسه.':'No leads yet.','النهارده':'Today','الأسبوع ده':'This week','الشهر ده':'This month',
+'معاينات':'Viewings','وقت الرد':'Response time','متأخر دلوقتي':'Overdue now','انسخ التذكير':'Copy reminder','نسخ':'Copy','ابعت واتساب':'Send on WhatsApp',
+'اكتب رقم الواتساب فوق عشان يظهر زرار «ابعت واتساب».':'Type the WhatsApp number above to show "Send on WhatsApp".','رقم الواتساب':'WhatsApp number',
+'احفظ الرقم':'Save number','متأكد؟ اللينك القديم هيقف':'Sure? The old link will stop working','لينك جديد':'New link','مش متاح':'Not available','مفيش نت':'No connection',
+'لينكات الدخول':'Login links','لكل واحد لينك خاص بيه، يدوس عليه ويدخل من غير رقم سري. «لينك جديد» بيوقّف القديم ويطلّع الرسالة جاهزة. محدش يفتح لينك حد تاني من موبايله، عشان الموبايل ده هيدخل باسم صاحب اللينك.':"Each person has a personal link that logs them in without a PIN. \"New link\" stops the old one and shows the message ready to send (the message stays in Arabic for the team). Don't open someone else's link on your phone, or it will log in as them.",
+'الفريق':'Team','المتأخر':'Overdue','التقارير':'Reports','كل الطلبات':'All leads','اللينك الجديد جاهز':'New link ready','ماتعملش، جرّب تاني':"Didn't work, try again",
+'اتنسخ':'Copied','انسخها من فوق':'Copy it from above','انسخه من فوق':'Copy it from above','الرقم اتحفظ':'Number saved','الرقم مش مظبوط':'Invalid number',
+'اكتب الملاحظة الأول':'Write the note first','الملاحظة اتسجلت':'Note saved','ماتسجلش، جرّب تاني':'Not saved, try again','مفيش نت، ماتسجلش':'No connection, not saved',
+'ماتحوّلش، جرّب تاني':'Not reassigned, try again','اختار الميعاد الأول':'Pick the time first','ميعاد المتابعة اتسجل':'Follow-up saved','ماتسجلش':'Not saved',
+'اللينك ده اتغيّر. اطلب من محمود اللينك الجديد.':'This link has changed. Ask Mahmoud for the new one.','وضع النهار':'Day mode','وضع الليل':'Night mode'};
+const ENP=[[/^اتسجل: (.+)$/,m=>'Saved: '+SL(m[1])],[/^الطلب اتحوّل لـ (.+)$/,m=>'Lead reassigned to '+NMx(m[1])],
+[/^(الوحدات|الطلبات) المناسبة \((\d+)\)$/,m=>(m[1]==='الوحدات'?'Matching units':'Matching requests')+' ('+m[2]+')'],
+[/^مراحل الشغل \((\d+)\)$/,m=>'Pipeline ('+m[1]+')'],[/^(جديد|اتصلت|معاينة|تفاوض|اتقفلت|مش مناسب) (\d+)$/,m=>SL(m[1])+' '+m[2]],
+[/^رسالة (.+) جاهزة$/,m=>'Message for '+NMx(m[1])+' is ready (in Arabic)'],
+[/^[^\s:]+(?: [^\s:+]+)?(?: \+ [^+]+)+$/,m=>m[0].split(' + ').map(NMx).join(' + ')],[/^مشترك مع (.+)$/,m=>'Shared with '+m[1].split(/ \+ | و/).map(NMx).join(' + ')]];
+function trText(x){const t=x.trim();if(!t)return x;let r=EN[t];if(r===undefined)r=SLE[t];if(r===undefined)r=NE[t];if(r===undefined)for(const [re,f] of ENP){const m=t.match(re);if(m){r=f(m);break}}return r===undefined?x:x.replace(t,r)}
+const SKIP='.tt,.m,.log,.msg,textarea,script,style,[data-nt]';
+function trNode(root){if(!en()||!root)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const ch=[];
+ while(n=w.nextNode()){const pe=n.parentElement;if(!pe||pe.closest(SKIP))continue;const v=trText(n.nodeValue);if(v!==n.nodeValue)ch.push([n,v])}
+ ch.forEach(([n,v])=>n.nodeValue=v);
+ (root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label],[title]'):[]).forEach(e=>{for(const a of['placeholder','aria-label','title']){const v=e.getAttribute(a);if(v){const t=trText(v);if(t!==v)e.setAttribute(a,t)}}});}
+let trQ=false;new MutationObserver(()=>{if(trQ||!en())return;trQ=true;queueMicrotask(()=>{trNode(document.body);trQ=false})}).observe(document.documentElement,{childList:true,subtree:true});
+function applyPrefs(){const h=document.documentElement;h.lang=en()?'en':'ar';h.dir=en()?'ltr':'rtl';
+ const lt=h.dataset.theme==='light';const bl=document.getElementById('bLang'),bt=document.getElementById('bTheme');
+ if(bl){bl.textContent=en()?'ع':'EN';bl.setAttribute('aria-label',en()?'عربي':'English')}
+ if(bt){bt.textContent=lt?'☾':'☀';bt.setAttribute('aria-label',lt?(en()?'Night mode':'وضع الليل'):(en()?'Day mode':'وضع النهار'))}
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=lt?'#03183b':'#03183b';}
 async function rpc(fn,body){
  const r=await fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
  if(!r.ok)throw new Error('net '+r.status);
@@ -170,8 +245,8 @@ async function rpc(fn,body){
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),2500)}
 const T=x=>x?new Date(x).getTime():NaN;
 const now=()=>Date.now();
-const fmt=x=>x?new Date(x).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
-const dur=ms=>{const h=Math.abs(ms)/36e5;return h<1?Math.max(1,Math.round(h*60))+' دقيقة':h<48?Math.round(h)+' ساعة':Math.round(h/24)+' يوم'};
+const fmt=x=>x?new Date(x).toLocaleString(en()?'en-GB':'ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'';
+const dur=ms=>{const h=Math.abs(ms)/36e5;return h<1?Math.max(1,Math.round(h*60))+(en()?' min':' دقيقة'):h<48?Math.round(h)+(en()?' h':' ساعة'):Math.round(h/24)+(en()?' days':' يوم')};
 const late=l=>(l.status==='جديد'&&now()>T(l.call_due))||(l.status==='اتصلت'&&now()>T(l.final_due));
 const closed=l=>l.status==='اتقفلت'||l.status==='مش مناسب';
 const phones=s=>String(s||'').match(/01\d{9}/g)||[];
@@ -200,7 +275,7 @@ async function load(first){
  if(!tok){show('vLogin');loadNames();return}
  try{const r=await rpc('crm_data',{p_token:tok});
   if(r.error){tok=null;try{localStorage.removeItem('mtcrm_t')}catch(e){};show('vLogin');loadNames();return}
-  data=r;me=r.me;$('who').textContent=me.admin?'أهلاً محمود · كل الفريق':'أهلاً '+me.name;
+  data=r;me=r.me;$('who').textContent=me.admin?(en()?'Hi Mahmoud · whole team':'أهلاً محمود · كل الفريق'):(en()?'Hi '+NMx(me.name):'أهلاً '+me.name);
   if(first){view=me.admin?'team':'list';filt=me.admin?'all':'need'}
   show('vApp');render();
  }catch(e){if(data){toast('مفيش نت، المعروض آخر نسخة')}else{show('vLogin');$('lErr').textContent='مفيش نت. جرّب تاني.';loadNames()}}
@@ -210,13 +285,14 @@ $('bRefresh').addEventListener('click',()=>load());
 $('bHelp').addEventListener('click',()=>{show('vHelp');scrollTo(0,0)});
 $('bBack').addEventListener('click',()=>{if(tok&&data){show('vApp');render()}else{show('vLogin');loadNames()}});
 const NM={talal:'طلال',hossam:'حسام',miraal:'ميرال',reham:'ريهام',ahmed:'أحمد مرزوق',zoxxx:'أحمد مرزوق',hadeel:'هديل'};
-const agName=k=>((data?.agents||[]).find(a=>a.key===k)||{}).name||NM[k]||k;
+const agName=k=>NMx(((data?.agents||[]).find(a=>a.key===k)||{}).name||NM[k]||k);
 const sees=(l,k)=>l.agent_key===k||((l.shared_with||[]).includes(k)&&!closed(l));
 function dueTxt(l){
- if(l.status==='جديد'){const r=T(l.call_due)-now();return r<0?['bad','الاتصال متأخر '+dur(r)]:['','اتصل خلال '+dur(r)]}
- if(l.status==='اتصلت'){const r=T(l.final_due)-now();return r<0?['bad','الرد النهائي متأخر '+dur(r)]:['','الرد النهائي خلال '+dur(r)]}
- if(l.next_follow_at&&!closed(l)){const r=T(l.next_follow_at)-now();return r<0?['bad','متابعة فاتت '+fmt(l.next_follow_at)]:['','متابعة '+fmt(l.next_follow_at)]}
- return['',l.status==='اتقفلت'?'اتقفلت':l.status==='مش مناسب'?'مقفول':'شغال: '+l.status];
+ const E=en();
+ if(l.status==='جديد'){const r=T(l.call_due)-now();return r<0?['bad',(E?'Call overdue by ':'الاتصال متأخر ')+dur(r)]:['',(E?'Call within ':'اتصل خلال ')+dur(r)]}
+ if(l.status==='اتصلت'){const r=T(l.final_due)-now();return r<0?['bad',(E?'Final answer overdue by ':'الرد النهائي متأخر ')+dur(r)]:['',(E?'Final answer within ':'الرد النهائي خلال ')+dur(r)]}
+ if(l.next_follow_at&&!closed(l)){const r=T(l.next_follow_at)-now();return r<0?['bad',(E?'Follow-up missed ':'متابعة فاتت ')+fmt(l.next_follow_at)]:['',(E?'Follow-up ':'متابعة ')+fmt(l.next_follow_at)]}
+ return['',l.status==='اتقفلت'?SL('اتقفلت'):l.status==='مش مناسب'?(E?'Done':'مقفول'):(E?'In progress: ':'شغال: ')+SL(l.status)];
 }
 function callBtns(p){return `<a class="cb" href="tel:${p}">📞 ${p}</a> <a class="cb" href="${wa(p)}">واتساب</a>`}
 function leadHTML(l){
@@ -228,15 +304,15 @@ function leadHTML(l){
 <div class="mt">${[l.code,l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${me.admin?' · <b style="color:var(--gold2)">'+esc(agName(l.agent_key))+((l.shared_with||[]).length?' + '+(l.shared_with||[]).map(agName).map(esc).join(' + '):'')+'</b>':(l.agent_key!==me.key?' · <b style="color:var(--gold2)">مشترك مع '+esc(agName(l.agent_key))+'</b>':((l.shared_with||[]).length?' · <b style="color:var(--gold2)">مشترك مع '+(l.shared_with||[]).map(agName).map(esc).join(' و')+'</b>':''))}</div></div></button>`;
  if(isOpen){
   const ph=phones(l.owner);
-  const ms=(l.matches||[]).map(m=>{const p=phones(m.phone);return `<div class="m">${m.code?'<b>'+esc(m.code)+'</b> ':''}${esc(m.title)}${m.price?' – '+esc(m.price):''}<div class="row" style="margin-top:4px">${p.map(callBtns).join(' ')}${safeUrl(m.link)?` <a class="cb" href="${esc(safeUrl(m.link))}">${/aqaratkemet/.test(m.link)?'صفحة الوحدة':'البوست'}</a>`:''}</div></div>`}).join('')||'<div class="m">مفيش وحدات مع الطلب ده.</div>';
-  const lg=(l.log||[]).slice().reverse().map(a=>`<li>${esc(fmt(a.at))}: ${esc(a.status||'ملاحظة')}${a.by?' ('+esc(a.by)+')':''}${a.note?' – '+esc(a.note):''}</li>`).join('');
+  const ms=(l.matches||[]).map(m=>{const p=phones(m.phone);return `<div class="m">${m.code?'<b>'+esc(m.code)+'</b> ':''}${esc(m.title)}${m.price?' – '+esc(m.price):''}<div class="row" style="margin-top:4px">${p.map(callBtns).join(' ')}${safeUrl(m.link)?` <a class="cb" href="${esc(safeUrl(m.link))}">${/aqaratkemet/.test(m.link)?'صفحة الوحدة':'البوست'}</a>`:''}</div></div>`}).join('')||'<div class="m">'+(en()?'No units with this lead.':'مفيش وحدات مع الطلب ده.')+'</div>';
+  const lg=(l.log||[]).slice().reverse().map(a=>`<li>${esc(fmt(a.at))}: ${esc(a.status?SL(a.status):(en()?'Note':'ملاحظة'))}${a.by?' ('+esc(a.by)+')':''}${a.note?' – '+esc(a.note):''}</li>`).join('');
   h+=`<div class="body">
 <div class="box"><h4>${l.kind==='عرض'?'صاحب العرض':'صاحب الطلب'}</h4><div>${esc(l.owner||'من غير رقم')}</div><div class="row" style="margin-top:6px">${ph.map(callBtns).join(' ')}${safeUrl(l.post)?` <a class="cb" href="${esc(safeUrl(l.post))}">البوست</a>`:''}</div>${l.notes?'<div class="mt" style="margin-top:6px">'+esc(l.notes)+'</div>':''}</div>
 <div class="box"><h4>${l.kind==='عرض'?'الطلبات المناسبة':'الوحدات المناسبة'} (${(l.matches||[]).length})</h4>${ms}</div>
 <div class="box"><h4>سجّل اللي حصل</h4><textarea data-note="${l.n}" maxlength="1000" placeholder="ملاحظة (اختياري) قبل ما تدوس"></textarea>
 <div class="acts">${ST.slice(1).map((s,i)=>`<button class="ab a${i+1}${s===l.status?' on':''}" data-st="${s}" data-n="${l.n}">${s}</button>`).join('')}<button class="ab" data-st="" data-n="${l.n}">ملاحظة بس</button></div>
 <div class="fu"><label class="mt" for="fu${l.n}">ميعاد متابعة</label><input id="fu${l.n}" type="datetime-local" data-fu="${l.n}"><button class="cb" data-fusave="${l.n}">حفظ</button></div></div>
-${me.admin?`<div class="box"><h4>حوّل الطلب لحد تاني</h4><div class="fu"><select data-asg="${l.n}" style="flex:1;background:#000;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:44px">${data.agents.map(g=>`<option value="${esc(g.key)}"${g.key===l.agent_key?' selected':''}>${esc(g.name)}</option>`).join('')}</select><button class="cb" data-assign="${l.n}">حوّل</button></div></div>`:''}
+${me.admin?`<div class="box"><h4>حوّل الطلب لحد تاني</h4><div class="fu"><select data-asg="${l.n}" style="flex:1;background:#021230;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:44px">${data.agents.map(g=>`<option value="${esc(g.key)}"${g.key===l.agent_key?' selected':''}>${esc(NMx(g.name))}</option>`).join('')}</select><button class="cb" data-assign="${l.n}">حوّل</button></div></div>`:''}
 <div class="box"><h4>السجل</h4><ul class="log">${lg}</ul></div></div>`;
  }
  return h+'</article>';
@@ -248,7 +324,7 @@ function renderList(){
  $('tam').innerHTML=me.admin?'':tamaraAgent();
  $('kpis').innerHTML=`<div class="kp"><b>${c.need}</b><span>محتاج اتصال</span></div><div class="kp"><b style="color:var(--red)">${c.late}</b><span>عدّى ميعاده</span></div><div class="kp"><b style="color:var(--gold)">${a.filter(l=>l.status==='اتقفلت').length}</b><span>اتقفل</span></div>`;
  const F=[['need','محتاج اتصال'],['late','متأخر'],['work','شغال'],['done','مقفول'],['all','الكل']];
- let ag='';if(me.admin)ag=`<button class="tab${agentF===''?' on':''}" data-ag="">كل الفريق</button>`+data.agents.map(x=>`<button class="tab${agentF===x.key?' on':''}" data-ag="${esc(x.key)}">${esc(x.name)}</button>`).join('');
+ let ag='';if(me.admin)ag=`<button class="tab${agentF===''?' on':''}" data-ag="">كل الفريق</button>`+data.agents.map(x=>`<button class="tab${agentF===x.key?' on':''}" data-ag="${esc(x.key)}">${esc(NMx(x.name))}</button>`).join('');
  $('filters').innerHTML=(ag?ag+'<span style="flex:none;width:8px"></span>':'')+F.map(([k,t])=>`<button class="tab${filt===k?' on':''}" data-f="${k}">${t} <small>${c[k]}</small></button>`).join('');
  const q=$('q').value.trim();
  let v=a.filter(l=>filt==='all'||(filt==='need'&&l.status==='جديد')||(filt==='late'&&late(l))||(filt==='work'&&!closed(l)&&l.status!=='جديد')||(filt==='done'&&closed(l)));
@@ -273,14 +349,15 @@ function startOf(p){
  return d.getTime()-7200e3;
 }
 function verdict(s){
- if(!s.as&&!s.acts&&!s.open)return['','مفيش شغل عليه في الفترة دي.'];
- const bits=[];if(s.won)bits.push('قفل '+s.won);if(s.views)bits.push(s.views+' معاينة');if(s.acts)bits.push(s.acts+' تحديث');
- const t=bits.length?' ('+bits.join('، ')+')':'';
- if(s.late&&!s.acts)return['bad',`لسه ما ابتداش: ${s.late} طلب عدّى ميعاده.`];
- if(s.late)return['bad',`شغال بس متأخر في ${s.late} طلب${t}.`];
- if(s.won)return['good','ممتاز'+t+'.'];
- if(s.acts)return['good','ماشي كويس ومفيش متأخر'+t+'.'];
- return['',`لسه ما سجّلش حاجة، بس لسه في وقت (${s.open} مفتوح).`];
+ const E=en();
+ if(!s.as&&!s.acts&&!s.open)return['',E?'No activity in this period.':'مفيش شغل عليه في الفترة دي.'];
+ const bits=[];if(s.won)bits.push((E?'closed ':'قفل ')+s.won);if(s.views)bits.push(s.views+(E?' viewings':' معاينة'));if(s.acts)bits.push(s.acts+(E?' updates':' تحديث'));
+ const t=bits.length?' ('+bits.join(E?', ':'، ')+')':'';
+ if(s.late&&!s.acts)return['bad',E?`Not started: ${s.late} leads overdue.`:`لسه ما ابتداش: ${s.late} طلب عدّى ميعاده.`];
+ if(s.late)return['bad',E?`Working but ${s.late} leads overdue${t}.`:`شغال بس متأخر في ${s.late} طلب${t}.`];
+ if(s.won)return['good',(E?'Excellent':'ممتاز')+t+'.'];
+ if(s.acts)return['good',(E?'On track, nothing overdue':'ماشي كويس ومفيش متأخر')+t+'.'];
+ return['',E?`Nothing recorded yet, still on time (${s.open} open).`:`لسه ما سجّلش حاجة، بس لسه في وقت (${s.open} مفتوح).`];
 }
 function reminder(name,a){const ls=a.filter(late).map(l=>l.n);if(!ls.length)return'';return `يا ${name}، الطلبات دي عدّى ميعادها: ${ls.join('، ')}.\nافتح MT Capital CRM ودوس الحالة بعد ما تتصل، أو رد برقم الطلب، زي «تم ${ls[0]}» أو «${ls[0]} مش مناسب».\n— تمارا، مسؤولة متابعة الـCRM`}
 function pipe(a){const c=ST.map(s=>a.filter(l=>l.status===s).length),n=a.length||1;return `<div class="pipe">${c.map((x,i)=>x?`<i style="width:${x*100/n}%;background:${COL[i]}"></i>`:'').join('')}</div><div class="leg">${ST.map((s,i)=>c[i]?`<span><i style="background:${COL[i]}"></i>${s} ${c[i]}</span>`:'').join('')}</div>`}
@@ -288,7 +365,7 @@ function renderTeam(){
  const a=data.leads,s=stats(a,0,null);
  let h=`<div class="kpis"><div class="kp"><b>${a.filter(l=>!closed(l)).length}</b><span>مفتوح</span></div><div class="kp"><b style="color:var(--red)">${s.late}</b><span>عدّى ميعاده</span></div><div class="kp"><b style="color:var(--gold)">${a.filter(l=>l.status==='اتقفلت').length}</b><span>اتقفل</span></div></div><div class="ag"><h3>مراحل الشغل (${a.length})</h3>${pipe(a)}</div>`;
  h+=data.agents.map(g=>{const m=a.filter(l=>sees(l,g.key)),x=stats(m,0,g.key);
-  return `<div class="ag"><div class="row" style="justify-content:space-between"><h3>${esc(g.name)}</h3><button class="cb" data-goag="${esc(g.key)}">طلباته</button></div><div class="mt">${esc(g.channel||'')} ${g.chat?'· '+esc(g.chat):''}</div>${m.length?pipe(m)+`<div class="grid4"><div><b>${m.length}</b><span>وصله</span></div><div><b>${x.ct}</b><span>اتصل</span></div><div><b style="color:var(--red)">${x.late}</b><span>متأخر</span></div><div><b>${x.conv==null?'–':x.conv+'%'}</b><span>تحويل</span></div></div>`:'<div class="mt">مفيش طلبات عليه لسه.</div>'}</div>`}).join('');
+  return `<div class="ag"><div class="row" style="justify-content:space-between"><h3>${esc(NMx(g.name))}</h3><button class="cb" data-goag="${esc(g.key)}">طلباته</button></div><div class="mt">${esc(g.channel||'')} ${g.chat?'· '+esc(g.chat):''}</div>${m.length?pipe(m)+`<div class="grid4"><div><b>${m.length}</b><span>وصله</span></div><div><b>${x.ct}</b><span>اتصل</span></div><div><b style="color:var(--red)">${x.late}</b><span>متأخر</span></div><div><b>${x.conv==null?'–':x.conv+'%'}</b><span>تحويل</span></div></div>`:'<div class="mt">مفيش طلبات عليه لسه.</div>'}</div>`}).join('');
  $('vTeam').innerHTML=tamaraAdmin()+h;
 }
 function renderRep(){
@@ -296,42 +373,42 @@ function renderRep(){
  let T0={as:0,acts:0,won:0,late:0};
  const rows=data.agents.map(g=>{const m=data.leads.filter(l=>sees(l,g.key)),x=stats(m,from,g.key);T0.as+=x.as;T0.acts+=x.acts;T0.won+=x.won;T0.late+=x.late;
   const [vc,vt]=verdict(x),msg=reminder(g.name,m);
-  return `<div class="ag"><h3>${esc(g.name)}</h3><div class="vd ${vc}">${esc(vt)}</div><div class="grid4"><div><b>${x.as}</b><span>وصله</span></div><div><b>${x.ct}</b><span>اتصل</span></div><div><b>${x.views}</b><span>معاينات</span></div><div><b style="color:var(--gold)">${x.won}</b><span>اتقفل</span></div><div><b>${x.conv==null?'–':x.conv+'%'}</b><span>تحويل</span></div><div><b>${x.avg==null?'–':dur(x.avg)}</b><span>وقت الرد</span></div><div><b style="color:var(--red)">${x.late}</b><span>متأخر دلوقتي</span></div><div><b>${x.open}</b><span>مفتوح</span></div></div>${msg?`<div class="msg">${esc(msg)}</div><div class="row" style="margin-top:6px"><button class="cb" data-copy="${esc(g.key)}">انسخ التذكير</button></div>`:''}</div>`});
+  return `<div class="ag"><h3>${esc(NMx(g.name))}</h3><div class="vd ${vc}">${esc(vt)}</div><div class="grid4"><div><b>${x.as}</b><span>وصله</span></div><div><b>${x.ct}</b><span>اتصل</span></div><div><b>${x.views}</b><span>معاينات</span></div><div><b style="color:var(--gold)">${x.won}</b><span>اتقفل</span></div><div><b>${x.conv==null?'–':x.conv+'%'}</b><span>تحويل</span></div><div><b>${x.avg==null?'–':dur(x.avg)}</b><span>وقت الرد</span></div><div><b style="color:var(--red)">${x.late}</b><span>متأخر دلوقتي</span></div><div><b>${x.open}</b><span>مفتوح</span></div></div>${msg?`<div class="msg">${esc(msg)}</div><div class="row" style="margin-top:6px"><button class="cb" data-copy="${esc(g.key)}">انسخ التذكير</button></div>`:''}</div>`});
  T0.as=data.leads.filter(l=>T(l.sent_at)>=from).length;T0.late=data.leads.filter(late).length;
- $('vRep').innerHTML=`<div class="tabs">${P.map(([k,t])=>`<button class="tab${per===k?' on':''}" data-per="${k}">${t}</button>`).join('')}</div><div class="ag"><b>${P.find(p=>p[0]===per)[1]}:</b> وصل للفريق ${T0.as}، واتسجل ${T0.acts} تحديث، واتقفل ${T0.won}، و${T0.late} متأخر دلوقتي.</div>`+rows.join('');
+ $('vRep').innerHTML=`<div class="tabs">${P.map(([k,t])=>`<button class="tab${per===k?' on':''}" data-per="${k}">${t}</button>`).join('')}</div><div class="ag">${en()?`<b>${EN[P.find(p=>p[0]===per)[1]]}:</b> the team received ${T0.as}, recorded ${T0.acts} updates, closed ${T0.won}, and ${T0.late} are overdue now.`:`<b>${P.find(p=>p[0]===per)[1]}:</b> وصل للفريق ${T0.as}، واتسجل ${T0.acts} تحديث، واتقفل ${T0.won}، و${T0.late} متأخر دلوقتي.`}</div>`+rows.join('');
 }
-const TAM='تمارا – مسؤولة متابعة الـCRM';
+const TAMa='تمارا – مسؤولة متابعة الـCRM';let TAM=TAMa;
 function todayEnd(){return startOf('day')+864e5}
 function tamaraAgent(){
  const a=data.leads,end=todayEnd(),items=[];
- a.filter(late).forEach(l=>{const d=l.status==='جديد'?T(l.call_due):T(l.final_due);items.push([0,d,l,l.status==='جديد'?`عدّى ميعاد الاتصال بـ ${dur(now()-d)}، كلّم صاحب الطلب دلوقتي`:`عدّى ميعاد الرد النهائي بـ ${dur(now()-d)}، حدد معاينة أو تفاوض أو مش مناسب`])});
- a.filter(l=>!late(l)&&!closed(l)&&l.next_follow_at&&T(l.next_follow_at)<end).forEach(l=>items.push([1,T(l.next_follow_at),l,'متابعة النهارده '+fmt(l.next_follow_at)]));
- a.filter(l=>!late(l)&&l.status==='جديد'&&T(l.call_due)<end+864e5).forEach(l=>items.push([2,T(l.call_due),l,'اتصل قبل '+fmt(l.call_due)]));
- a.filter(l=>!late(l)&&l.status==='معاينة').forEach(l=>items.push([3,T(l.updated_at),l,'معاينة: اكتب اللي حصل بعدها']));
+ a.filter(late).forEach(l=>{const d=l.status==='جديد'?T(l.call_due):T(l.final_due);items.push([0,d,l,l.status==='جديد'?(en()?`Call overdue by ${dur(now()-d)}, call the client now`:`عدّى ميعاد الاتصال بـ ${dur(now()-d)}، كلّم صاحب الطلب دلوقتي`):(en()?`Final answer overdue by ${dur(now()-d)}, set Viewing, Negotiating or Not suitable`:`عدّى ميعاد الرد النهائي بـ ${dur(now()-d)}، حدد معاينة أو تفاوض أو مش مناسب`)])});
+ a.filter(l=>!late(l)&&!closed(l)&&l.next_follow_at&&T(l.next_follow_at)<end).forEach(l=>items.push([1,T(l.next_follow_at),l,(en()?'Follow-up today ':'متابعة النهارده ')+fmt(l.next_follow_at)]));
+ a.filter(l=>!late(l)&&l.status==='جديد'&&T(l.call_due)<end+864e5).forEach(l=>items.push([2,T(l.call_due),l,(en()?'Call before ':'اتصل قبل ')+fmt(l.call_due)]));
+ a.filter(l=>!late(l)&&l.status==='معاينة').forEach(l=>items.push([3,T(l.updated_at),l,en()?'Viewing: record what happened after it':'معاينة: اكتب اللي حصل بعدها']));
  const seen=new Set(),list=items.sort((x,y)=>x[0]-y[0]||x[1]-y[1]).filter(x=>!seen.has(x[2].n)&&seen.add(x[2].n));
  const nl=a.filter(late).length;
- let head=list.length?(nl?`عندك ${nl} طلب عدّى ميعاده، ابدأ بيهم. وده باقي شغل النهارده بالترتيب:`:`مفيش حاجة متأخرة. ده شغل النهارده بالترتيب:`):'مفيش حاجة مستنياك دلوقتي. برافو.';
+ let head=en()?(list.length?(nl?`you have ${nl} overdue leads, start with them. Here's the rest of today's work in order:`:`nothing is overdue. Here's today's work in order:`):'nothing is waiting for you right now. Well done.'):(list.length?(nl?`عندك ${nl} طلب عدّى ميعاده، ابدأ بيهم. وده باقي شغل النهارده بالترتيب:`:`مفيش حاجة متأخرة. ده شغل النهارده بالترتيب:`):'مفيش حاجة مستنياك دلوقتي. برافو.');
  const sh=list.slice(0,8);
- return `<div class="tam"><h3>${TAM}</h3><div class="mt">أهلاً ${esc(me.name)}، ${head}</div><ul>${sh.map(([k,,l,t])=>`<li><button class="go" data-goto="${l.n}"><b>#${l.n}</b> ${esc(l.title)}<br><span class="${k===0?'r':'mt'}">${esc(t)}</span></button></li>`).join('')}</ul>${list.length>8?`<div class="mt">و${list.length-8} كمان تحت.</div>`:''}</div>`;
+ return `<div class="tam"><h3>${TAM}</h3><div class="mt">${en()?'Hi '+esc(NMx(me.name))+', ':'أهلاً '+esc(me.name)+'، '}${head}</div><ul>${sh.map(([k,,l,t])=>`<li><button class="go" data-goto="${l.n}"><b>#${l.n}</b> ${esc(l.title)}<br><span class="${k===0?'r':'mt'}">${esc(t)}</span></button></li>`).join('')}</ul>${list.length>8?`<div class="mt">${en()?'+'+(list.length-8)+' more below.':'و'+(list.length-8)+' كمان تحت.'}</div>`:''}</div>`;
 }
 function tamaraAdmin(){
  const from=startOf('day');
- const lines=data.agents.map(g=>{const m=data.leads.filter(l=>sees(l,g.key)),x=stats(m,from,g.key),[vc,vt]=verdict(x);return `<li><b>${esc(g.name)}:</b> <span class="${vc==='bad'?'r':''}">${esc(vt)}</span></li>`});
+ const lines=data.agents.map(g=>{const m=data.leads.filter(l=>sees(l,g.key)),x=stats(m,from,g.key),[vc,vt]=verdict(x);return `<li><b>${esc(NMx(g.name))}:</b> <span class="${vc==='bad'?'r':''}">${esc(vt)}</span></li>`});
  const nl=data.leads.filter(late).length;
- return `<div class="tam"><h3>${TAM}</h3><div class="mt">متابعة النهارده: ${nl?nl+' طلب عدّى ميعاده في الفريق.':'مفيش حاجة متأخرة في الفريق.'}</div><ul>${lines.join('')}</ul></div>`;
+ return `<div class="tam"><h3>${TAM}</h3><div class="mt">${en()?'Today: '+(nl?nl+' leads overdue across the team.':'nothing overdue across the team.'):'متابعة النهارده: '+(nl?nl+' طلب عدّى ميعاده في الفريق.':'مفيش حاجة متأخرة في الفريق.')}</div><ul>${lines.join('')}</ul></div>`;
 }
 const LBASE='https://aqaratkemet.com/crm/?k=';
 let LK=null,newLk={},sure={};
 function welcome(name,link){return `أهلاً يا ${name}\nده لينك MT Capital CRM الخاص بيك:\n${LBASE+link}\nدوس عليه هتدخل على طول من غير رقم سري، والموبايل هيفتكرك.\nاللينك ده بتاعك انت بس، متبعتهوش لحد.\n— تمارا، مسؤولة متابعة الـCRM (مساعدة ذكاء اصطناعي)`}
-function fmtD(t){try{return new Date(t).toLocaleString('ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
+function fmtD(t){try{return new Date(t).toLocaleString(en()?'en-GB':'ar-EG',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}}
 function linkCard(a){
  const nl=newLk[a.key],ph=a.phone||'';
- let st=a.link_at?`ليه لينك من ${esc(fmtD(a.link_at))}`:'مالوش لينك لسه';
- st+=a.active_sessions?` · داخل على ${a.active_sessions} موبايل`:' · مش داخل دلوقتي';
+ let st=a.link_at?(en()?`Link made ${esc(fmtD(a.link_at))}`:`ليه لينك من ${esc(fmtD(a.link_at))}`):(en()?'No link yet':'مالوش لينك لسه');
+ st+=a.active_sessions?(en()?` · logged in on ${a.active_sessions} phone(s)`:` · داخل على ${a.active_sessions} موبايل`):(en()?' · not logged in':' · مش داخل دلوقتي');
  let box='';
  if(nl){const m=welcome(a.name,nl);box=`<div class="box" style="margin-top:10px"><h4>رسالة ${esc(a.name)} جاهزة</h4><textarea readonly data-wmsg="${esc(a.key)}" style="width:100%;min-height:150px">${esc(m)}</textarea>
  <div class="row" style="display:flex;gap:8px;margin-top:8px"><button class="big" data-wcopy="${esc(a.key)}" style="flex:1">نسخ</button>${ph?`<a class="big" style="flex:1;text-align:center;text-decoration:none;display:block" target="_blank" rel="noopener" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent(m)}">ابعت واتساب</a>`:''}</div>${ph?'':'<div class="mt">اكتب رقم الواتساب فوق عشان يظهر زرار «ابعت واتساب».</div>'}</div>`}
- return `<div class="ag" data-lkcard="${esc(a.key)}"><b>${esc(a.name)}</b><div class="mt">${st}</div>
+ return `<div class="ag" data-lkcard="${esc(a.key)}"><b>${esc(NMx(a.name))}</b><div class="mt">${st}</div>
  <div style="display:flex;gap:8px;margin-top:8px"><input class="search" style="flex:1;margin:0;direction:ltr;text-align:left" inputmode="tel" data-ph="${esc(a.key)}" value="${esc(ph)}" placeholder="رقم الواتساب" aria-label="رقم واتساب ${esc(a.name)}"><button class="tab" data-phsave="${esc(a.key)}">احفظ الرقم</button></div>
  <button class="big" style="margin-top:8px" data-newlk="${esc(a.key)}">${sure[a.key]?'متأكد؟ اللينك القديم هيقف':'لينك جديد'}</button>${box}</div>`}
 async function renderLinks(){
@@ -341,6 +418,7 @@ async function renderLinks(){
 }
 function render(){
  if(!data)return;
+ TAM=en()?'Tamara – CRM follow-up (AI assistant)':TAMa;
  const AT=[['team','الفريق'],['late','المتأخر'],['rep','التقارير'],['list','كل الطلبات'],['links','لينكات الدخول']];
  $('adminTabs').innerHTML=me.admin?AT.map(([k,t])=>`<button class="tab${view===k?' on':''}" data-v="${k}">${t}</button>`).join(''):'';
  $('vList').classList.toggle('hide',view!=='list');$('vTeam').classList.toggle('hide',view!=='team');$('vRep').classList.toggle('hide',view!=='rep');$('vLinks').classList.toggle('hide',view!=='links');
@@ -385,6 +463,9 @@ $('q').addEventListener('input',renderList);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok)load()});
 setInterval(()=>{if(!document.hidden&&tok&&!document.activeElement?.matches('textarea,input'))load()},120000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+$('bLang').addEventListener('click',()=>{LANG=en()?'ar':'en';try{localStorage.setItem('mtcrm_lang',LANG)}catch(e){}if(LANG==='ar'){location.reload();return}applyPrefs();if(data)render();if(tok&&data){$('who').textContent=me.admin?'Hi Mahmoud · whole team':'Hi '+NMx(me.name)}trNode(document.body)});
+$('bTheme').addEventListener('click',()=>{const h=document.documentElement,lt=h.dataset.theme!=='light';if(lt)h.dataset.theme='light';else delete h.dataset.theme;try{localStorage.setItem('mtcrm_theme',lt?'light':'dark')}catch(e){}applyPrefs()});
+applyPrefs();trNode(document.body);
 (async()=>{
  let k=null;try{k=new URLSearchParams(location.search).get('k')}catch(e){}
  if(k){try{history.replaceState(null,'',location.pathname)}catch(e){}
