@@ -409,6 +409,17 @@ if(location.hash.length>1)open_(location.hash.slice(1),false);
 
 /* ===== MT news & launches bar ===== */
 const NEWS=[
+{t:'الذهب: عيار 21 5,820 جنيه، عيار 24 6,651، الجنيه الدهب 46,560 | الفضة 999: 81 جنيه للجرام',s:'أسعار الصاغة 6 ص',d:'2026-12-18',pin:1},
+{t:'العملات (بيع): الدولار 54.21، اليورو 58.11، الريال السعودي 14.45، الإسترليني 69.36، الدرهم الإماراتي 14.76، الدينار الكويتي 174.79 جنيه',s:'البنك الأهلي 6 ص',d:'2026-12-18',pin:1},
+{t:'الحكومة بتدرس تعديل قانون التصالح: مد التقديم لحد 5 مايو 2029، وخصم لحد 50% لمستفيدي تكافل وكرامة والعمالة غير المنتظمة',s:'البنكر',d:'2026-12-17'},
+{t:'التصالح في القاهرة: 100,950 طلب، اتبت في 89,724 منهم (88.88%)، والأحياء لازم تخلص الباقي قبل 25 ديسمبر',s:'اليوم السابع',d:'2026-12-17'},
+{t:'سكن لكل المصريين: 866,894 شقة خلصت لمحدودي الدخل، و174,524 شقة لسه تحت التنفيذ',s:'الجريدة العقارية',d:'2026-12-17'},
+{t:'آسر عمر: قرار الفايدة هيعيد رسم خريطة الطلب العقاري في 2027، ودقة البيانات بقت أهم من الحملات الإعلانية',s:'جريدة المطور',d:'2026-12-17'},
+{t:'بنك مصر: وديعة سنة بعائد ثابت لحد 17.5% بيتصرف كل شهر، بعد تثبيت الفايدة',s:'الجريدة العقارية',d:'2026-12-17'},
+{t:'الحكومة: هدف 4.8 تريليون جنيه حيز مالي بحلول 2030، من غير ضرايب جديدة على المواطنين',s:'اليوم السابع',d:'2026-12-17'},
+{t:'اتحاد الغرف التجارية: مفيش زيادة في أسعار السلع الغذائية لحد آخر رمضان رغم زيادة البنزين',s:'اليوم السابع',d:'2026-12-17'},
+{t:'البترول قفز أكتر من 4% وبرنت قرب من 90 دولار للبرميل',s:'الجريدة العقارية',d:'2026-12-17'},
+{t:'المونوريل: غلق شارع السودان يومين لرفع كمرات المسار، مع تحويلات مرورية',s:'اليوم السابع',d:'2026-12-18'},
 {t:'قانون تنظيم السوق العقاري هيروح لمجلس النواب في يناير، وأقرب موعد لإقراره الربع التاني من 2027',s:'حابي',d:'2026-12-16'},
 {t:'التمويل العقاري من الشركات قفز 96.2% لـ 14.3 مليار جنيه في الربع التالت، والقاهرة واخدة حوالي 76% منه',s:'القاهرة مباشر',d:'2026-12-16'},
 {t:'رؤوس أموال شركات التمويل العقاري زادت 34.1% ووصلت 13 مليار جنيه بنهاية سبتمبر',s:'أموال الغد',d:'2026-12-16'},
@@ -428,22 +439,13 @@ const NEWS=[
 {t:'بيت الوطن: طرح أراضي جديد للمصريين في الخارج في أول 3 شهور من 2027',s:'مصراوي',d:'2026-12-15'},
 {t:'الإسكان الاجتماعي: شقق بمقدم حجز 50 ألف جنيه وتمويل لحد 20 سنة بفايدة 8% في بورسعيد',s:'مصراوي',d:'2026-12-15'},
 {t:'البنك المركزي ثبّت الفايدة: الإيداع 20% والإقراض 21% والعملية الرئيسية 20.5%، يعني أقساط التمويل العقاري المرتبطة بالفايدة هتفضل زي ما هي',s:'اليوم السابع',d:'2026-12-17'},
-{t:'نجيب ساويرس: تأخير مشروعاتنا العقارية في مصر مش أكتر من سنة، ومش هنبيع وحدات قبل الترخيص',s:'أموال الغد',d:'2026-12-01'},
 {t:'الشهر العقاري: موقع جديد بمساعد ذكي، والتحقق من التوكيلات إلكترونيًا في 38 بنك',s:'ماسبيرو',d:'2026-12-12'},
 {t:'البورصة: العقارات أعلى قطاع تداولًا الأسبوع اللي فات بـ 5.6 مليار جنيه',s:'بايونيرز مصر',d:'2026-12-12'},
 {t:'السكن البديل للإيجار القديم: حوالي 98 ألف متقدم، والتقديم مفتوح لحد 12 يناير 2027',s:'تواصل نيوز',d:'2026-12-10'},
 {t:'التضخم السنوي في مصر طلع لـ 14.1% في نوفمبر بعد 12% في أكتوبر',s:'البنكر',d:'2026-12-10'},
-{t:'نجيب ساويرس: مفيش فقاعة عقارية في مصر، ونصيحتي للمشتري يراجع تاريخ المطور قبل ما يتعاقد',s:'أموال الغد',d:'2026-12-01'},
-{t:'هشام طلعت مصطفى: اتفاق مع الدولة على 4 مشروعات باستثمارات مستهدفة 11 تريليون جنيه في شرق القاهرة وإسكندرية والساحل',s:'الجريدة العقارية',d:'2026-12-01'},
-{t:'الجونة: شركة جديدة لإدارة وتأجير شقق الملاك للسياح بنظام حجز أونلاين وتنظيف وصيانة',s:'البنكر',d:'2026-12-03'},
-{t:'نجيب ساويرس بيحذّر من التقسيط على 12 و15 سنة: مخاطرة على المطور والمشتري',s:'جريدة المطور',d:'2026-12-01'},
 {t:'تسليم 26 عمارة من "سكن لكل المصريين" في 6 أكتوبر من 15 ديسمبر لحد 7 فبراير',s:'مصراوي',d:'2026-12-12'},
 {t:'التصالح في مخالفات البناء: مد المهلة لحد 4 مايو 2027 عشان أصحاب العقارات يقننوا أوضاعهم',s:'الجريدة العقارية',d:'2026-12-11'},
-{t:'الإسكان: طرح 200 ألف وحدة سكنية مطلع 2027 ضمن برنامج المليون وحدة',s:'مصراوي',d:'2026-12-09'},
-{t:'4 آلاف وحدة جديدة للمصريين في الخارج ضمن مبادرة "بيتك في مصر"',s:'مصراوي',d:'2026-12-11'},
-{t:'الشيخ زايد: مشروع على 205 فدان عدّى 70% تنفيذ، فيه 3 أبراج لحد 40 دور و600 غرفة فندقية',s:'مصراوي',d:'2026-12-08'},
-{t:'117 فرصة استثمارية على أراضي المدن الجديدة خلال ديسمبر، منها 6 أكتوبر والتجمع والشروق',s:'القاهرة مباشر',d:'2026-12-07'},
-{t:'خبير عقاري: المطورين بيمدّوا التقسيط لـ12 و15 سنة وبيقدّموا خصومات واضحة.. فرصة للمشتري',s:'مصراوي',d:'2026-12-07'}
+{t:'4 آلاف وحدة جديدة للمصريين في الخارج ضمن مبادرة "بيتك في مصر"',s:'مصراوي',d:'2026-12-11'}
 ];window.MT_NEWS=NEWS;
 {const WAN='201096666295',W=t=>'https://wa.me/'+WAN+'?text='+encodeURIComponent(t);
 const L=D.filter(d=>d.deal==='من المطور'&&(d.status||'متاحة')==='متاحة').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.hot?1:0)-(a.hot?1:0)).slice(0,10);
@@ -1182,9 +1184,7 @@ function slotHtml(id,ad){var d=DEVS.filter(function(x){return x.slug===ad.slug})
  var ch=(ad.chips||[]).map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
  return '<a class="slot dv xad" data-s="'+id+'" data-dv="'+d.slug+'" href="#" role="button" style="background-image:linear-gradient(120deg,'+(ad.c1||'#141a33')+','+(ad.c2||'#2d3a7a')+' 70%,#141a33)"><span class="xsp">★ إعلان مميز<em> • '+esc(d.name)+'</em></span>'+lg2+'<span class="xbd"><span class="xtg">'+esc(ad.tag||'')+'</span><b class="xh">'+esc(ad.head||ad.hook)+'</b><span class="xch">'+ch+'</span>'+(ad.p2?'<span class="xpr">'+esc(ad.p2)+'</span>':'')+'</span><span class="xgo">شوف العرض ←</span></a>'}
 function islHtml(id,code){var D=window.MT_D||[],F=window.MT_CODE,d=null;for(var i=0;i<D.length;i++)if(F&&F(D[i])===code){d=D[i];break}if(!d)return '';var cl=function(t){return String(t||'').replace(/^[^\u0600-\u06FFA-Za-z0-9]+/,'').trim()};
- var pz=(d.price&&d.price[0])||'اسأل على السعر';
- if(d.img&&d.img[0])return '<a class="slot dv isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'"><span class="dvm2 ph"><img src="'+esc(d.img[0])+'" alt="" loading="lazy"></span><span class="sp"><i>★</i> إعلان مميز<em>✔ وسيط شريك</em></span><span class="tx"><b>'+esc(cl(d.hook))+'</b><span class="pz">'+esc(pz)+'</span><small>'+esc(cl(d.sub))+'</small></span></a>';
- return '<a class="slot dv xad isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'" style="background-image:linear-gradient(120deg,#0f3d3a,#1f6b5c 70%,#0f2a2a)"><span class="xsp">★ إعلان مميز<em> • وسيط شريك</em></span><span class="xbd"><b class="xh">'+esc(cl(d.hook))+'</b>'+(d.sub?'<span class="xch"><span>'+esc(cl(d.sub))+'</span></span>':'')+'<span class="xpr">'+esc(pz)+'</span></span><span class="xgo">شوف العرض ←</span></a>'}
+ return '<a class="slot dv isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'">'+(d.img&&d.img[0]?'<span class="dvm2 ph"><img src="'+esc(d.img[0])+'" alt="" loading="lazy"></span>':'<span class="dvm2 kl"></span>')+'<span class="sp"><i>★</i> إعلان مميز<em>✔ وسيط شريك</em></span><span class="tx"><b>'+esc(cl(d.hook))+'</b><span class="pz">'+esc((d.price&&d.price[0])||'اسأل على السعر')+'</span><small>'+esc(cl(d.sub))+'</small></span></a>'}
 function klFill(){var L=document.querySelector('.top .logo svg,.top .logo img');if(!L)return;document.querySelectorAll('.dvm2.kl:empty').forEach(function(x){var c=L.cloneNode(true);c.removeAttribute('id');c.alt='';x.appendChild(c)})}
 function fillIsl(){if(NOW>END)return 0;var done=0;ISLS.forEach(function(id,j){var code='MT-'+ISL[(DAY0*2+TICK*2+j)%ISL.length],h=islHtml(id,code);if(!h)return;document.querySelectorAll('.slot[data-s="'+id+'"]').forEach(function(el){if(el.matches('.e,.isl')){el.outerHTML=h;done++}})});klFill();return done}
 function fillSlots(){var done=fillIsl(),n=ORDER.length;if(NOW>END||!n)return done;SL.forEach(function(id,i){var ad=ADS[ORDER[(DAY0*3+TICK*SL.length+i)%n]],h=ad&&slotHtml(id,ad);if(!h)return;document.querySelectorAll('.slot[data-s="'+id+'"]').forEach(function(el){if(el.matches('.e,.dv')){el.outerHTML=h;done++}})});if(window.__rotNow)window.__rotNow();return done}
@@ -1208,7 +1208,6 @@ setTimeout(slow,800);setTimeout(slow,3000);setTimeout(slow,8000);addEventListene
 var t=document.getElementById('nbt');if(t&&window.MutationObserver)new MutationObserver(function(){setTimeout(slow,50)}).observe(t,{childList:true,attributes:true,attributeFilter:['style']})})();
 
 </script>
-
 
 
 
