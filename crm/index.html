@@ -258,7 +258,7 @@ function renderList(){
 }
 function stats(a,from,key){
  const inP=t=>T(t)>=from;let views=0,won=0,acts=0,ct=0;const rt=[];
- a.forEach(l=>{let first=null,touched=false;(l.log||[]).forEach((x,i)=>{if(i===0||(key&&x.agent!==key))return;
+ a.forEach(l=>{let first=null,touched=false;(l.log||[]).forEach((x,i)=>{if(i===0||x.via==='claude'||(key&&x.agent!==key))return;
    if(x.status&&first===null)first=T(x.at);
    if(inP(x.at)){acts++;if(x.status==='معاينة')views++;if(x.status==='اتقفلت')won++;if(x.status)touched=true}});
   if(first!==null&&first>=from){ct++;rt.push(first-T(l.sent_at))}});
