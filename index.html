@@ -1092,6 +1092,8 @@ html.dk .hero::before{opacity:.13}
 .dvb2 .dpg{margin:0;display:grid}
 
 html body .ads .slot:not(.xad) .sp{top:auto!important;left:auto!important;right:5px!important;bottom:5px!important;width:auto!important;height:auto!important;max-width:calc(100% - 10px)!important}
+
+@media(max-width:600px){.dvb2{height:64px!important}.dvb2 .dpg button{height:58px!important;justify-content:center;gap:4px!important}.dvb2 .nm{line-height:1.3;font-size:11px}}
 </style>
 <script>
 (function(){
@@ -1109,7 +1111,7 @@ var hb=document.createElement('button');hb.type='button';hb.className='hmb';hb.s
 w.appendChild(hb);w.appendChild(logo);
 var ov=document.createElement('div');ov.className='dvo';
 var dr=document.createElement('aside');dr.className='dvd';dr.setAttribute('aria-label','المطورين');
-dr.innerHTML='<div class="hd"><div><b>قائمة المطورين</b><small>شركاء عقارات كيميت • دوس على أي مطوّر تشوف عروضه</small></div><button type="button" aria-label="قفل">✕</button></div><div class="sec" id="dvSec">المطورين <span>▾</span></div><input class="q" id="dvQ" placeholder="دوّر على مطوّر..." aria-label="دوّر على مطوّر"><div class="ls" id="dvLs"></div>';
+dr.innerHTML='<div class="hd"><div><b>قائمة المطورين</b><small>دوس على أي مطوّر تشوف عروضه</small></div><button type="button" aria-label="قفل">✕</button></div><div class="sec" id="dvSec">المطورين <span>▾</span></div><input class="q" id="dvQ" placeholder="دوّر على مطوّر..." aria-label="دوّر على مطوّر"><div class="ls" id="dvLs"></div>';
 document.body.appendChild(ov);document.body.appendChild(dr);
 function opn(){dr.classList.add('on');ov.classList.add('on');document.body.style.overflow='hidden'}
 function cls(){dr.classList.remove('on');ov.classList.remove('on');document.body.style.overflow=''}
@@ -1174,6 +1176,7 @@ fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).t
 setTimeout(slow,800);setTimeout(slow,3000);setTimeout(slow,8000);addEventListener('resize',slow);
 var t=document.getElementById('nbt');if(t&&window.MutationObserver)new MutationObserver(function(){setTimeout(slow,50)}).observe(t,{childList:true,attributes:true,attributeFilter:['style']})})();
 </script>
+
 
 
 
