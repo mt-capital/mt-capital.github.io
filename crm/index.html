@@ -189,7 +189,7 @@ $('bOut').addEventListener('click',async()=>{try{await rpc('crm_logout',{p_token
 $('bRefresh').addEventListener('click',()=>load());
 $('bHelp').addEventListener('click',()=>{show('vHelp');scrollTo(0,0)});
 $('bBack').addEventListener('click',()=>{if(tok&&data){show('vApp');render()}else{show('vLogin');loadNames()}});
-const NM={talal:'طلال',hossam:'حسام',miraal:'ميرال',reham:'ريهام',ahmed:'أحمد مرزوق',zoxxx:'زوكس',hadeel:'هديل'};
+const NM={talal:'طلال',hossam:'حسام',miraal:'ميرال',reham:'ريهام',ahmed:'أحمد مرزوق',zoxxx:'أحمد مرزوق',hadeel:'هديل'};
 const agName=k=>((data?.agents||[]).find(a=>a.key===k)||{}).name||NM[k]||k;
 const sees=(l,k)=>l.agent_key===k||((l.shared_with||[]).includes(k)&&!closed(l));
 function dueTxt(l){
