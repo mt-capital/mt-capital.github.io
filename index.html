@@ -1182,7 +1182,9 @@ function slotHtml(id,ad){var d=DEVS.filter(function(x){return x.slug===ad.slug})
  var ch=(ad.chips||[]).map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
  return '<a class="slot dv xad" data-s="'+id+'" data-dv="'+d.slug+'" href="#" role="button" style="background-image:linear-gradient(120deg,'+(ad.c1||'#141a33')+','+(ad.c2||'#2d3a7a')+' 70%,#141a33)"><span class="xsp">★ إعلان مميز<em> • '+esc(d.name)+'</em></span>'+lg2+'<span class="xbd"><span class="xtg">'+esc(ad.tag||'')+'</span><b class="xh">'+esc(ad.head||ad.hook)+'</b><span class="xch">'+ch+'</span>'+(ad.p2?'<span class="xpr">'+esc(ad.p2)+'</span>':'')+'</span><span class="xgo">شوف العرض ←</span></a>'}
 function islHtml(id,code){var D=window.MT_D||[],F=window.MT_CODE,d=null;for(var i=0;i<D.length;i++)if(F&&F(D[i])===code){d=D[i];break}if(!d)return '';var cl=function(t){return String(t||'').replace(/^[^\u0600-\u06FFA-Za-z0-9]+/,'').trim()};
- return '<a class="slot dv isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'">'+(d.img&&d.img[0]?'<span class="dvm2 ph"><img src="'+esc(d.img[0])+'" alt="" loading="lazy"></span>':'<span class="dvm2 kl"></span>')+'<span class="sp"><i>★</i> إعلان مميز<em>✔ وسيط شريك</em></span><span class="tx"><b>'+esc(cl(d.hook))+'</b><span class="pz">'+esc((d.price&&d.price[0])||'اسأل على السعر')+'</span><small>'+esc(cl(d.sub))+'</small></span></a>'}
+ var pz=(d.price&&d.price[0])||'اسأل على السعر';
+ if(d.img&&d.img[0])return '<a class="slot dv isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'"><span class="dvm2 ph"><img src="'+esc(d.img[0])+'" alt="" loading="lazy"></span><span class="sp"><i>★</i> إعلان مميز<em>✔ وسيط شريك</em></span><span class="tx"><b>'+esc(cl(d.hook))+'</b><span class="pz">'+esc(pz)+'</span><small>'+esc(cl(d.sub))+'</small></span></a>';
+ return '<a class="slot dv xad isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'" style="background-image:linear-gradient(120deg,#0f3d3a,#1f6b5c 70%,#0f2a2a)"><span class="xsp">★ إعلان مميز<em> • وسيط شريك</em></span><span class="xbd"><b class="xh">'+esc(cl(d.hook))+'</b>'+(d.sub?'<span class="xch"><span>'+esc(cl(d.sub))+'</span></span>':'')+'<span class="xpr">'+esc(pz)+'</span></span><span class="xgo">شوف العرض ←</span></a>'}
 function klFill(){var L=document.querySelector('.top .logo svg,.top .logo img');if(!L)return;document.querySelectorAll('.dvm2.kl:empty').forEach(function(x){var c=L.cloneNode(true);c.removeAttribute('id');c.alt='';x.appendChild(c)})}
 function fillIsl(){if(NOW>END)return 0;var done=0;ISLS.forEach(function(id,j){var code='MT-'+ISL[(DAY0*2+TICK*2+j)%ISL.length],h=islHtml(id,code);if(!h)return;document.querySelectorAll('.slot[data-s="'+id+'"]').forEach(function(el){if(el.matches('.e,.isl')){el.outerHTML=h;done++}})});klFill();return done}
 function fillSlots(){var done=fillIsl(),n=ORDER.length;if(NOW>END||!n)return done;SL.forEach(function(id,i){var ad=ADS[ORDER[(DAY0*3+TICK*SL.length+i)%n]],h=ad&&slotHtml(id,ad);if(!h)return;document.querySelectorAll('.slot[data-s="'+id+'"]').forEach(function(el){if(el.matches('.e,.dv')){el.outerHTML=h;done++}})});if(window.__rotNow)window.__rotNow();return done}
@@ -1206,6 +1208,7 @@ setTimeout(slow,800);setTimeout(slow,3000);setTimeout(slow,8000);addEventListene
 var t=document.getElementById('nbt');if(t&&window.MutationObserver)new MutationObserver(function(){setTimeout(slow,50)}).observe(t,{childList:true,attributes:true,attributeFilter:['style']})})();
 
 </script>
+
 
 
 
