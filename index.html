@@ -96,7 +96,7 @@ html.dk .chip.on,html.dk .dd .tabs button.on,html.dk .dd2 .row .chip.on,html.dk 
 <div class="dd" id="dd"><button type="button" id="ddB" aria-haspopup="true" aria-expanded="false"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>الأقسام: <b id="ddV">الكل</b><span class="cv" aria-hidden="true">▾</span></button><div class="tabs" id="deals"></div></div>
 <div class="sb"><input id="q" type="search" placeholder="بحث" aria-label="بحث"><button type="button" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button></div>
 <a class="taxl" href="/tax.html"><span>🧮</span>حاسبة ضريبة التصرفات العقارية<b>←</b></a>
-<a class="taxl" href="/calc.html"><span>💰</span>حاسبة الأقساط العقارية: احسب قسطك في ثانية<b>←</b></a>
+<a class="taxl" href="/calc.html"><span>💰</span>حاسبة الأقساط العقارية<b>←</b></a>
 <style>.taxl{display:inline-flex;max-width:100%;text-align:right;line-height:1.4;align-items:center;gap:8px;margin:12px 0 4px;background:linear-gradient(135deg,#f3d27a,#d4a537);color:#141a33;text-decoration:none;font:800 15px Cairo,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(201,154,46,.3)}.taxl:hover{filter:brightness(1.05)}.taxl b{font-size:17px}</style>
 <div class="stats" id="stats"></div><div class="ads a" id="adsA"></div></div></section>
 <style>
@@ -1007,6 +1007,22 @@ html.dk .hero::before{opacity:.13}
 .dvt b{font:700 12.5px/1.35 Cairo,sans-serif;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.7em}
 .dvd .emp{grid-column:1/-1;padding:16px;color:var(--mut);text-align:center}
 @media(max-width:600px){.dvd{width:92vw}.dvd .ls{grid-template-columns:repeat(2,1fr);gap:10px;padding:10px 14px 20px}.dvd .q{margin:12px 14px 4px}.dvd .hd{padding:16px 16px 12px}}
+
+.dvb2{background:#141a33;border-bottom:1px solid #f3d27a55;min-height:52px}
+.dvb2 .lb{background:linear-gradient(135deg,#f3d27a,#d4a537);color:#141a33}
+.dvb2 .pg{flex:1;display:grid;align-items:center;min-width:0;padding:6px 8px}
+.dvb2 .pg.fd{animation:xfade .7s ease both}
+.dvb2 .pg button{display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;border:0;background:transparent;color:#fff;cursor:pointer;padding:4px 10px;border-radius:12px;transition:background .2s;font:700 14px Cairo,sans-serif}
+.dvb2 .pg button+button{box-shadow:inset -1px 0 0 #ffffff1a}
+.dvb2 .pg button:hover{background:#ffffff12}
+.dvb2 .tl{flex:none;width:38px;height:38px;border-radius:10px;background:#fff;padding:4px;box-sizing:border-box;display:grid;place-items:center;box-shadow:0 2px 6px #0004}
+.dvb2 .tl img{width:100%;height:100%;object-fit:contain;display:block}
+.dvb2 .tl.mn{background:linear-gradient(135deg,#f3d27a,#d4a537);color:#141a33;font:800 12px Cairo,sans-serif;direction:ltr}
+.dvb2 .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:600px){.dvb2{min-height:48px}.dvb2 .pg{padding:5px 4px}.dvb2 .pg button{gap:7px;padding:4px 6px;font-size:12.5px}.dvb2 .tl{width:32px;height:32px;border-radius:8px;padding:3px}}
+
+.taxl{width:min(300px,100%)!important;box-sizing:border-box;justify-content:flex-start}.taxl b{margin-inline-start:auto}
+@media(max-width:600px){.taxl{width:min(270px,100%)!important}}
 </style>
 <script>
 (function(){
@@ -1049,17 +1065,17 @@ document.getElementById('dvQ').oninput=function(){list(this.value)};
 document.getElementById('dvLs').onclick=function(e){var b=e.target.closest('.dvt');if(b){cls();show(b.getAttribute('data-s'))}};
 // ticker under news bar
 function ticker(){var feat=DEVS.filter(live);if(!feat.length)return;var nb=document.getElementById('nb');
- var bar=document.createElement('div');bar.className='dvb';bar.setAttribute('aria-label','قائمة المطورين');
- var it=feat.map(function(d){return '<button type="button" data-s="'+d.slug+'">'+lg(d)+'<span>'+esc(d.name)+'</span></button>'}).join('');
- bar.innerHTML='<button type="button" class="lb"><span class="lbt"><span>☰ قائمة المطورين</span><span class="lbc">شركاء عقارات كيميت</span></span></button><div class="vw"><div class="tr st" id="dvT">'+it+'</div></div>';
+ var bar=document.createElement('div');bar.className='dvb dvb2';bar.setAttribute('aria-label','قائمة المطورين');
+ bar.innerHTML='<button type="button" class="lb"><span class="lbt"><span>☰ قائمة المطورين</span><span class="lbc">شركاء عقارات كيميت</span></span></button><div class="pg" id="dvT"></div>';
  if(nb&&nb.parentNode)nb.parentNode.insertBefore(bar,nb.nextSibling);else document.body.insertBefore(bar,document.body.firstChild);
- bar.querySelector('.lb').onclick=opn;bar.querySelector('.vw').onclick=function(e){var b=e.target.closest('button');if(b)show(b.getAttribute('data-s'))};
- function size(){var L=nb&&nb.querySelector('.lb'),M=bar.querySelector('.lb');if(L&&M){M.style.width=L.getBoundingClientRect().width+'px'}}
- size();setTimeout(size,1500);addEventListener('resize',size);
- var T=bar.querySelector('#dvT');
- setInterval(function(){if(document.hidden||bar.matches(':hover'))return;var w=T.parentNode.getBoundingClientRect(),v=0;
-  [].forEach.call(T.children,function(c){var r=c.getBoundingClientRect();if(r.left>=w.left-1&&r.right<=w.right+1)v++});v=Math.max(1,v);
-  T.classList.remove('fd');void T.offsetWidth;for(var i=0;i<v;i++)T.appendChild(T.firstElementChild);T.classList.add('fd')},10000)}
+ bar.querySelector('.lb').onclick=opn;var T=bar.querySelector('#dvT');T.onclick=function(e){var b=e.target.closest('button');if(b)show(b.getAttribute('data-s'))};
+ var P=0,K=0;function per(){var w=T.getBoundingClientRect().width;return Math.max(1,Math.min(6,Math.floor(w/(w<520?125:190))))}
+ function chip(d){return '<button type="button" data-s="'+d.slug+'">'+(d.logo?'<span class="tl"><img src="'+d.logo+'" alt="" loading="lazy" decoding="async"></span>':'<span class="tl mn">'+esc(ini(d.name))+'</span>')+'<span class="nm">'+esc(d.name)+'</span></button>'}
+ function draw(anim){K=per();var pages=Math.ceil(feat.length/K);P=P%pages;var h='';for(var i=0;i<K;i++){var d=feat[(P*K+i)%feat.length];h+=chip(d)}
+  T.style.gridTemplateColumns='repeat('+K+',1fr)';T.innerHTML=h;if(anim){T.classList.remove('fd');void T.offsetWidth;T.classList.add('fd')}}
+ function size(){var L=nb&&nb.querySelector('.lb'),M=bar.querySelector('.lb');if(L&&M){M.style.width=L.getBoundingClientRect().width+'px';M.style.minHeight=''}}
+ size();draw();setTimeout(function(){size();draw()},1500);var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(per()!==K)draw()},200)});
+ setInterval(function(){if(document.hidden||bar.matches(':hover'))return;P++;draw(true)},10000)}
 var ADS={},ORDER=[];
 var SL=['B1','B2','B3','C1','C2','H1','H2','S1','S2'],ISL='1081,1130,1139,1148,1189,1349,1466,1474,1722,1770,1793,1913,2261,2328,2384,2437,2460,2461,2465,2610,2765,2767,2783,2787,2953,3029,3167,3189,3240,3248,3269,3276,3390,3443,3538,3558,3700,3717,3737,3801,3819,3825,4001,4388,4517,4830,4831,4844,4898,4905,4960,5166,5180,5392,5405,5443,5536,5547,5576,5615,5652,5772,5785,5805,5846,5962,5967,5978,6015,6119,6122,6210,6270,6285,6430,6521,6527,6543,6572,6681,6706,6781,6821,6854,6878,7083,7121,7167,7268,7309,7355,7362,7406,7509,7596,7670,7671,7678,7735,7760,7847,8011,8122,8202,8331,8407,8593,8750,8782,8790,8834,8876,9040,9053,9058,9114,9153,9245,9327,9360,9508,9555,9619,9627,9760,9808,9866,9877,9891'.split(','),ISLS=['A3','C3'],START=new Date('2026-12-18T00:00:00+02:00'),END=new Date('2027-01-18T23:59:59+02:00');
 var TICK=0,DAY0=Math.max(0,Math.floor((NOW-START)/864e5));
@@ -1083,5 +1099,6 @@ function startSlots(){setTimeout(autoRows,3000);var tries=0,iv=setInterval(funct
 fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){DEVS=a.filter(function(x){return !x.hidden});list('');ticker();return fetch('dev-ads.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){if(!DEVS.some(function(d){return d.slug===x.slug}))return;ADS[x.slug]=x;ORDER.push(x.slug)});startSlots()}).catch(function(){});
 })();
 </script>
+
 
 </body></html>
