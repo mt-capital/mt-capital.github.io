@@ -544,10 +544,10 @@ html.dk .cbU .r button{background:transparent!important;color:var(--ink)!importa
 @supports(height:100dvh){.cbP{height:min(620px,calc(100dvh - 32px))}}
 @media(max-width:560px){.cbB{width:78px;height:86px}.cbT{right:90px;bottom:36px;max-width:190px;font-size:13px}}
 `;document.head.appendChild(st);
-const btn=document.createElement('button');btn.className='cbB';btn.type='button';btn.innerHTML=AG+'<i></i>';btn.setAttribute('aria-label','كلّم خدمة العملاء');
-const tip=document.createElement('div');tip.className='cbT';tip.innerHTML='<button type="button" aria-label="إخفاء">×</button><b>هنا لمساعدتك فورًا 👋</b>بيع أو شراء أو إيجار.. قولّي بتدوّر على إيه';tip.hidden=true;
-const P=document.createElement('div');P.className='cbP';P.setAttribute('role','dialog');P.setAttribute('aria-label','خدمة عملاء عقارات كيميت');
-P.innerHTML='<div class="cbH"><div class="av">'+AG+'</div><div><b>هنا لمساعدتك فورًا</b><small>بيع • شراء • إيجار</small></div><button type="button" aria-label="إغلاق">×</button></div><div class="cbM"></div><form class="cbF"><input placeholder="اكتب سؤالك… مثلاً: شقة في زايد بـ 5 مليون" aria-label="رسالتك"><button type="submit" aria-label="إرسال">➤</button></form>';
+const btn=document.createElement('button');btn.className='cbB';btn.type='button';btn.innerHTML=AG+'<i></i>';btn.setAttribute('aria-label','كلّم المساعد الذكي (AI)');
+const tip=document.createElement('div');tip.className='cbT';tip.innerHTML='<button type="button" aria-label="إخفاء">×</button><b>مساعد ذكي (AI) هنا لمساعدتك 👋</b>بيع أو شراء أو إيجار.. قولّي بتدوّر على إيه';tip.hidden=true;
+const P=document.createElement('div');P.className='cbP';P.setAttribute('role','dialog');P.setAttribute('aria-label','المساعد الذكي لعقارات كيميت');
+P.innerHTML='<div class="cbH"><div class="av">'+AG+'</div><div><b>المساعد الذكي (AI)</b><small>عقارات كيميت • بيع • شراء • إيجار</small></div><button type="button" aria-label="إغلاق">×</button></div><div class="cbM"></div><form class="cbF"><input placeholder="اكتب سؤالك… مثلاً: شقة في زايد بـ 5 مليون" aria-label="رسالتك"><button type="submit" aria-label="إرسال">➤</button></form>';
 document.body.append(tip,btn,P);const M=P.querySelector('.cbM'),F=P.querySelector('.cbF'),I=F.querySelector('input');
 let tipT=setTimeout(()=>{if(!P.classList.contains('on'))tip.hidden=false},2500);
 tip.onclick=e=>{tip.hidden=true;if(e.target.tagName!=='BUTTON')show()};
@@ -564,7 +564,7 @@ const BUY=['من المطور','من المالك','ريسيل','أراضي لل
 const pv=d=>{const t=N((d.price||[])[0]||'');let m=t.match(/([\d.,]+)\s*مليون/);if(m)return parseFloat(m[1].replace(/,/g,''))*1e6;m=t.match(/([\d.,]+)\s*الف/);if(m)return parseFloat(m[1].replace(/,/g,''))*1e3;m=t.match(/\d[\d,]{4,}/);if(m)return parseFloat(m[0].replace(/,/g,''));return null};
 const pool=()=>D.filter(d=>(d.status||'متاحة')==='متاحة'&&(S.mode==='rent'?RENT:BUY).includes(d.deal));
 const menu=()=>opts([['🏠 عايز أشتري',()=>{S={mode:'buy'};next()}],['🔑 عايز أأجّر',()=>{S={mode:'rent'};next()}],['📢 عايز أعرض وحدتي',sell],['❓ عندي سؤال',faq]]);
-function start(){S={};say('أهلاً بيك في عقارات كيميت 👋 معاك خدمة العملاء.');say('قولي بتدوّر على إيه، أو اكتبلي طلبك على طول زي «شقة في التجمع بـ 6 مليون»، وأنا أطلعلك المتاح.');menu()}
+function start(){S={};say('أهلاً بيك في عقارات كيميت 👋 أنا المساعد الذكي (AI) للموقع، مش إنسان. ولو حابب تكلّم حد من فريقنا، قولّي وأوصّلك على واتساب.');say('قولي بتدوّر على إيه، أو اكتبلي طلبك على طول زي «شقة في التجمع بـ 6 مليون»، وأنا أطلعلك المتاح.');menu()}
 function sell(){say('تمام! املا بيانات وحدتك في فورم «اعرض وحدتك» وفريقنا هيراجعها ويكلمك. العرض مجاني، وهتلاقي في حسابك ترشيحات لطلبات تناسب وحدتك.');opts([['افتح الفورم',()=>{hide();document.getElementById('add')?.scrollIntoView({behavior:'smooth',block:'start'})}],['رجوع',menu]])}
 const FAQ={pay:'أغلب وحدات المطورين عندنا بمقدمات بتبدأ من 0% لـ 10% وتقسيط لحد 10 و12 سنة، ونظام كل وحدة مكتوب في إعلانها. قولي ميزانيتك وأطلعلك المناسب.',
  view:'بتختار الوحدة اللي عاجباك، ونرتبلك معاد معاينة مع فريق المبيعات. التواصل كله بيكون من زرار «تواصل معنا» أو «اتصل بنا» اللي في الموقع.',
@@ -572,7 +572,7 @@ const FAQ={pay:'أغلب وحدات المطورين عندنا بمقدمات �
  code:'كل وحدة على الموقع ليها كود زي MT-1234. ابعتلي الكود هنا وأنا أطلعلك تفاصيلها.'};
 function faq(){say('اتفضل، سؤالك عن إيه؟');opts([['💳 المقدم والتقسيط',()=>{say(FAQ.pay);after()}],['👀 المعاينة والحجز',()=>{say(FAQ.view);after()}],['📍 إنتوا فين؟',()=>{say(FAQ.where);after()}],['🔖 عندي كود وحدة',()=>{say(FAQ.code)}]])}
 const after=()=>opts([['🔎 دوّرلي على وحدة',menu],['💬 كلّم فريق المبيعات',()=>talk('عندي استفسار')]]);
-function talk(why){say('تمام، دوس الزرار ده وهتكلم فريق المبيعات على واتساب على طول.');opts([['💬 افتح واتساب',()=>{window.open(W('أهلاً، '+why+'\n(من خدمة عملاء موقع عقارات كيميت)'),'_blank');say('اتفتحلك واتساب ✅ لو محتاج أي حاجة تانية أنا هنا.');after()},'wa'],['رجوع',menu]])}
+function talk(why){say('تمام، دوس الزرار ده وهتكلم فريق المبيعات على واتساب على طول.');opts([['💬 افتح واتساب',()=>{window.open(W('أهلاً، '+why+'\n(من المساعد الذكي لموقع عقارات كيميت)'),'_blank');say('اتفتحلك واتساب ✅ لو محتاج أي حاجة تانية أنا هنا.');after()},'wa'],['رجوع',menu]])}
 function next(){if(!S.cat)return askCat();if(!S.area)return askArea();if(S.b===undefined)return askBud();results()}
 function askCat(){const c=[...new Set(pool().map(d=>d.cat))];say(S.mode==='rent'?'حلو، الإيجار لنوع وحدة إيه؟':'تمام، نوع الوحدة اللي بتدوّر عليها إيه؟');opts([...c.map(x=>[tr(x),()=>{S.cat=x;next()}]),['أي نوع',()=>{S.cat='*';next()}]])}
 function askArea(){const a=[...new Set(pool().filter(d=>S.cat==='*'||d.cat===S.cat).map(d=>d.area))];say('في أنهي منطقة؟');opts([...a.map(x=>[tr(x),()=>{S.area=x;next()}]),['أي منطقة',()=>{S.area='*';next()}]])}
@@ -581,7 +581,7 @@ function askBud(){say('وميزانيتك في حدود كام تقريبًا؟'
 const sumT=()=>(S.mode==='rent'?'إيجار':'شراء')+(S.cat&&S.cat!=='*'?' – '+S.cat:'')+(S.place?' – '+S.place:(S.area&&S.area!=='*'?' – '+S.area:''))+(S.b?' – '+S.b[2]:'');
 function results(){let L=pool().filter(d=>(S.cat==='*'||d.cat===S.cat)&&(S.area==='*'||d.area===S.area)&&(!S.place||N((d.hook||'')+' '+(d.sub||'')+' '+(d.area||'')).includes(S.place)));
  if(S.b){L=L.filter(d=>{const v=pv(d);if(v==null)return true;if(S.mode!=='rent'&&v<2e5)return true;return v>=S.b[0]&&v<S.b[1]});L.sort((a,b)=>(pv(a)==null)-(pv(b)==null))}
- if(!L.length){say('للأسف مفيش حاجة مطابقة منشورة على الموقع دلوقتي، بس عندنا وحدات كتير مش منشورة. ابعتلنا طلبك وفريق المبيعات هيدوّرلك.');opts([['💬 ابعت طلبي واتساب',()=>{window.open(W('أهلاً، بدوّر على: '+sumT()+'\n(من خدمة عملاء موقع عقارات كيميت)'),'_blank');after()},'wa'],['غيّر الاختيارات',menu]]);return}
+ if(!L.length){say('للأسف مفيش حاجة مطابقة منشورة على الموقع دلوقتي، بس عندنا وحدات كتير مش منشورة. ابعتلنا طلبك وفريق المبيعات هيدوّرلك.');opts([['💬 ابعت طلبي واتساب',()=>{window.open(W('أهلاً، بدوّر على: '+sumT()+'\n(من المساعد الذكي لموقع عقارات كيميت)'),'_blank');after()},'wa'],['غيّر الاختيارات',menu]]);return}
  say(`لقيتلك <b>${L.length}</b> وحدة مناسبة. دي أقرب ${Math.min(5,L.length)} ليك 👇`).then(()=>{const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;gap:8px';
  box.innerHTML=L.slice(0,5).map(d=>`<div class="cbU"><div class="p">${esc(d.price[0]||'اسأل على السعر')}</div><h4>${esc(clean(d.hook))}</h4><div class="s">${esc(clean(d.sub))} • كود ${CODE(d)}</div><div class="r"><button type="button" data-c="${CODE(d)}">التفاصيل</button><a target="_blank" rel="noopener" href="${W(WAmsg(d))}">احجز معاينة</a></div></div>`).join('');
  box.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hide();open_(b.dataset.c)});M.appendChild(box);end()});
