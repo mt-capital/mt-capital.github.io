@@ -1026,7 +1026,7 @@ html.dk .hero::before{opacity:.13}
 
 @media(max-width:600px){.dvb2 .dpg button{flex-direction:column;gap:3px;padding:3px 4px;font-size:11px}.dvb2 .nm{max-width:100%}.dvb2 .tl{width:30px;height:30px}}
 
-@media(max-width:760px){.ads{overflow:hidden!important;display:block!important;scroll-snap-type:none!important}.ads>.slot{width:100%!important;max-width:100%!important;flex:none!important;margin:0!important;box-sizing:border-box}.ads>.slot:not(.on){display:none!important}.ads>.slot.fi{animation:xfade .6s ease both}}
+@media(max-width:760px){.ads{overflow:hidden!important;display:block!important;scroll-snap-type:none!important}.ads>.slot{width:100%!important;max-width:100%!important;flex:none!important;margin:0!important;box-sizing:border-box}.ads.rot>.slot:not(.on){display:none!important}.ads>.slot.fi{animation:xfade .6s ease both}}
 
 .dvd{width:min(440px,92vw)}
 .dvd .hd{padding:12px 16px 10px}.dvd .hd b{font-size:16px}.dvd .hd small{font-size:11.5px}.dvd .hd button{width:32px;height:32px;font-size:14px}
@@ -1162,11 +1162,12 @@ var HIT=null;try{HIT=supabase.createClient('https://tblzzsmzrdhrecmitbap.supabas
 function hitItem(slot,ad){try{HIT&&HIT.rpc('hit_ad_item',{p_slot:slot,p_ad:ad,p_kind:'click'}).then(function(){},function(){})}catch(e){}}
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.slot.isl');if(x)hitItem(x.getAttribute('data-s'),x.getAttribute('data-c'))},true);
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.slot.dv:not(.isl)');if(!x)return;e.preventDefault();var s=x.getAttribute('data-dv');hitItem(x.getAttribute('data-s'),s);show(s,ADS[s])},true);
-function autoRows(){if(!matchMedia('(max-width:760px)').matches)return;var R=['adsA','adsB','adsS','adsC'],I={};
+function autoRows(){if(window.__arOn||!matchMedia('(max-width:760px)').matches)return;window.__arOn=1;var R=['adsA','adsB','adsS','adsC'],I={};
  function rot(adv){R.forEach(function(id){var el=document.getElementById(id);if(!el)return;var s=[].filter.call(el.children,function(c){return c.classList.contains('slot')&&!c.classList.contains('e')});
-  if(!s.length){el.style.display='none';return}el.style.display='';if(adv)I[id]=(I[id]||0)+1;var i=(I[id]||0)%s.length;
+  if(!s.length){el.classList.remove('rot');return}el.classList.add('rot');if(adv)I[id]=(I[id]||0)+1;var i=(I[id]||0)%s.length;
   s.forEach(function(c,k){var on=k===i;if(on&&!c.classList.contains('on')&&adv){c.classList.add('fi')}c.classList.toggle('on',on)})})}
  rot();setInterval(function(){rot(false)},150);setInterval(function(){if(!document.hidden)rot(true)},10000)}
+setTimeout(autoRows,300);
 function startSlots(){autoRows();var tries=0,iv=setInterval(function(){tries++;fillSlots();var left=document.querySelectorAll(SL.concat(ISLS).map(function(i){return '.slot.e[data-s="'+i+'"]'}).join(',')).length;if((tries>6&&!left)||tries>80)clearInterval(iv)},500);
  setInterval(function(){if(document.hidden||document.querySelector('.slot.dv:hover,.slot.isl:hover'))return;TICK++;fillSlots()},10000)}
 fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){DEVS=a.filter(function(x){return !x.hidden});list('');ticker();return fetch('dev-ads.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){if(!DEVS.some(function(d){return d.slug===x.slug}))return;ADS[x.slug]=x;ORDER.push(x.slug)});startSlots()}).catch(function(){});
@@ -1175,7 +1176,10 @@ fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).t
 (function(){function slow(){var t=document.getElementById('nbt');if(!t)return;var w=t.scrollWidth/2;if(w>50){var d=Math.round(w/26)+'s';if(t.style.getPropertyValue('--d')!==d)t.style.setProperty('--d',d)}}
 setTimeout(slow,800);setTimeout(slow,3000);setTimeout(slow,8000);addEventListener('resize',slow);
 var t=document.getElementById('nbt');if(t&&window.MutationObserver)new MutationObserver(function(){setTimeout(slow,50)}).observe(t,{childList:true,attributes:true,attributeFilter:['style']})})();
+
 </script>
+
+
 
 
 
