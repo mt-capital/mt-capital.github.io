@@ -218,7 +218,7 @@ footer{background:#1d2340;color:#cfd3e6;text-align:center;padding:30px 16px 90px
 .add .nt{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
 @media(max-width:600px){.fg{grid-template-columns:1fr}}
 </style>
-<section class="add" id="add"><div class="bx"><h2>اعرض وحدتك أو اطلب وحدة معانا</h2><p>عندك شقة أو فيلا أو محل أو أرض عايز تبيعها أو تأجّرها؟ أو بتدوّر على وحدة؟ املا البيانات وهنتواصل معاك فورًا.</p>
+<section class="add" id="add"><div class="bx"><h2>اعرض وحدتك أو اطلب وحدة معانا</h2><p>عندك شقة أو فيلا أو محل أو أرض عايز تبيعها أو تأجّرها؟ أو بتدوّر على وحدة؟ املا البيانات وهنتواصل معاك فورًا.</p><p style="margin-top:-4px">🤝 ولما تسجّل، هتلاقي في حسابك <b>ترشيحات</b> من عندنا: طلبات شرا وإيجار تناسب وحدتك، أو وحدات تناسب طلبك، وبتتحدث لوحدها.</p>
 <div class="tg"><button type="button" id="mSell" class="on">🏠 عايز أعرض وحدتي</button><button type="button" id="mBuy">🔎 عايز أشتري / أأجّر</button></div>
 <form id="af" class="fg">
 <label>نوع العملية<select id="aOp"></select></label>
@@ -270,10 +270,10 @@ async function load(){if(!sb)return;const {data}=await sb.auth.getSession();user
  if(user){const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();prof=r.data}
  btn.textContent=user?'👤 '+(prof?.username||'حسابي'):'👤 سجّل معانا'}
 function authView(tab,msg){const reg=tab!=='login';
- open(`<h3>${reg?'سجّل معانا':'تسجيل الدخول'}</h3><p class="sub">${msg||'عشان تعرض وحدتك أو تطلب وحدة لازم يكون ليك حساب'}</p>
+ open(`<h3>${reg?'سجّل معانا':'تسجيل الدخول'}</h3><p class="sub">${msg||'عشان تعرض وحدتك أو تطلب وحدة لازم يكون ليك حساب، وهتلاقي فيه ترشيحات من عندنا تناسبك'}</p>
  <div class="tg"><button type="button" class="${reg?'on':''}" data-t="reg">حساب جديد</button><button type="button" class="${reg?'':'on'}" data-t="login">عندي حساب</button></div>
  <form id="auf">${reg?'<label>الاسم<input id="uN" required autocomplete="name"></label><label>رقم الموبايل (واتساب)<input id="uP" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></label><label>الإيميل<input id="uM" type="email" required autocomplete="email" placeholder="name@example.com"></label>':''}
- ${reg?'<p class="sub" style="margin:0 0 8px">اسم المستخدم بيتعمل لك أوتوماتيك: اسمك وبعده رقم (زي محمد1005)</p>':'<label>اسم المستخدم<input id="uU" required autocomplete="username" placeholder="زي محمد1005"></label>'}
+ ${reg?'<p class="sub" style="margin:0 0 8px">اسم المستخدم بيتعمل لك أوتوماتيك: اسمك بالإنجليزي وبعده رقم (زي mohamed1005)</p>':'<label>اسم المستخدم<input id="uU" required autocomplete="username" placeholder="زي mohamed1005"></label>'}
  <label>كلمة السر<input id="uW" type="password" required minlength="6" autocomplete="${reg?'new-password':'current-password'}"></label>
  <button class="go2" type="submit">${reg?'إنشاء الحساب':'دخول'}</button><div class="err" id="uE"></div></form>`);
  ab.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>authView(b.dataset.t,msg));
@@ -292,16 +292,20 @@ function verifyView(fresh){open(`<h3>${fresh?'تم إنشاء حسابك 🎉':'
  <p class="sub" style="margin:0">اسم المستخدم بتاعك: <b>${E(prof.username)}</b> (احفظه عشان تدخل بيه)</p><div class="code">${E(prof.verify_code)}</div><a class="go2 wa" style="display:block;text-align:center;text-decoration:none" target="_blank" href="${waCode()}">ابعت الكود واتساب ✅</a>
  <button class="go2 gh" type="button" id="vNext" style="margin-top:8px">${pending?'كمّل وابعت وحدتك':'تمام'}</button>`);
  document.getElementById('vNext').onclick=()=>{if(pending){const p=pending;pending=null;close();window.MTsubmit(p.m,p.v)}else acctView()}}
-async function acctView(){const [{data},mu]=await Promise.all([sb.from('submissions').select('kind,op,cat,area,status,created_at').order('created_at',{ascending:false}),sb.rpc('my_units')]);const units=mu.data||[];
+async function acctView(){const [{data},mu,mm]=await Promise.all([sb.from('submissions').select('kind,op,cat,area,status,created_at').order('created_at',{ascending:false}),sb.rpc('my_units'),sb.rpc('my_matches')]);const units=mu.data||[],mt=mm.data||[];
+ const grp={};mt.forEach(r=>{(grp[r.my_code]=grp[r.my_code]||{t:r.my_title,side:r.my_side,l:[]}).l.push(r)});const gk=Object.keys(grp);
+ const tx=s=>String(s||'').replace(/^[^\u0600-\u06FFA-Za-z0-9]+/,'').trim();
  const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long'})}catch(e){return d}};
  open(`<h3>أهلاً ${E(prof?.full_name||prof?.username||'')}</h3><p class="sub">${E(prof?.username)} • ${E(prof?.phone)} • ${prof?.phone_verified?'<span class="bd ok">الرقم متأكد ✓</span>':'<span class="bd wt">الرقم مستني التأكيد</span>'}</p>
  ${prof&&!prof.phone_verified?'<a class="go2 wa" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" href="'+waCode()+'">ابعت كود التأكيد واتساب ('+E(prof.verify_code)+')</a>':''}
  <a class="go2" style="display:block;text-align:center;text-decoration:none" href="#add" id="goAdd">➕ اعرض وحدة أو اطلب وحدة</a>
  ${units.length?`<h4 style="font:800 16px Cairo;margin:16px 0 4px">وحداتك على الموقع (${units.length})</h4><ul class="sl" style="max-height:260px;overflow:auto">${units.map(x=>`<li><a href="/u/${E(x.code)}.html" style="color:inherit;font-weight:700">${E(x.code)}</a> – ${E(x.cat||'')} – ${E(x.area||'')}${x.price?' – '+E(x.price):''}${x.featured_until?'<br><small><span class="bd ok">مميّز ⭐ لحد '+E(fd(x.featured_until))+'</span></small>':''}</li>`).join('')}</ul><p class="sub" style="margin:4px 0 0">عايز تعدّل أو تشيل وحدة؟ ابعت لنا الكود واتساب</p>`:''}
+ <h4 style="font:800 16px Cairo;margin:16px 0 4px">🤝 ترشيحات ليك${gk.length?' ('+mt.length+')':''}</h4><p class="sub" style="margin:0 0 6px">طلبات شرا وإيجار تناسب وحداتك، ووحدات تناسب طلباتك. بتتحدث لوحدها كل ما ينزل جديد على الموقع.</p>${gk.length?`<ul class="sl" style="max-height:320px;overflow:auto">${gk.map(k=>{const g=grp[k];return `<li><b>${k.startsWith('#')?'':E(k)+' – '}${E(tx(g.t))}</b><br><small>${g.side==='sell'?'طلبات ممكن تناسبها:':'وحدات ممكن تناسبك:'}</small>${g.l.map(r=>`<div style="margin:6px 0 0;padding:6px 8px;border:1px solid #c99a2e55;border-radius:10px"><a href="#${E(r.code)}" data-mc="${E(r.code)}" style="color:inherit;font-weight:700">${E(r.code)}</a> – ${E(tx(r.hook))}${r.area?'<br><small>📍 '+E(r.area)+'</small>':''}${r.price?'<small> • 💰 '+E(r.price)+'</small>':''}<br><a target="_blank" rel="noopener" style="font:700 13px Cairo;color:#1f9d55" href="https://wa.me/${OUR}?text=${encodeURIComponent('أهلاً، عندي ترشيح في حسابي على عقارات كيميت ('+(prof?.username||'')+'):\n'+(k.startsWith('#')?'طلبي':'وحدتي '+k)+' ↔ '+r.code+'\nعايز أعرف تفاصيل أكتر.')}">💬 كلّم فريقنا عن الترشيح ده</a></div>`).join('')}</li>`}).join('')}</ul>`:'<p class="sub" style="margin:0">لسه مفيش ترشيحات دلوقتي، وأول ما ينزل حاجة تناسبك هتظهر هنا.</p>'}
  <h4 style="font:800 16px Cairo;margin:16px 0 4px">طلباتك</h4><ul class="sl">${(data||[]).map(d=>`<li>${d.kind==='sell'?'🏠 عرض':'🔎 طلب'} – ${E(d.op)} ${E(d.cat)} – ${E(d.area)}<br><small>${E(d.status)} • ${new Date(d.created_at).toLocaleDateString('ar-EG')}</small></li>`).join('')||'<li>لسه مفيش</li>'}</ul>
  <button class="go2 gh" type="button" id="cpw" style="margin-bottom:8px">🔑 غيّر كلمة السر</button>
  <button class="go2 gh" type="button" id="lo">تسجيل خروج</button>`);
  document.getElementById('cpw').onclick=()=>pwView();
+ ab.querySelectorAll('[data-mc]').forEach(a=>a.onclick=e=>{e.preventDefault();close();const c=a.dataset.mc;if(location.hash==='#'+c)dispatchEvent(new PopStateEvent('popstate'));else{location.hash=c}});
  document.getElementById('goAdd').onclick=close;document.getElementById('lo').onclick=async()=>{await sb.auth.signOut();await load();close()}}
 function pwForm(title,sub,onSave){open(`<h3>${title}</h3><p class="sub">${sub}</p><form id="pwf"><label>كلمة السر الجديدة (8 حروف أو أرقام على الأقل)<input id="p1" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label><label>اكتبها تاني<input id="p2" type="password" required minlength="8" maxlength="72" autocomplete="new-password"></label><button class="go2" type="submit">حفظ ودخول</button><div class="err" id="pE"></div></form>`);
  document.getElementById('pwf').onsubmit=async e=>{e.preventDefault();const a=document.getElementById('p1').value,b=document.getElementById('p2').value,er=document.getElementById('pE');if(a!==b){er.textContent='الكلمتين مش زي بعض';return}er.textContent='لحظة...';const m=await onSave(a);if(m)er.textContent=m}}
@@ -561,7 +565,7 @@ const pv=d=>{const t=N((d.price||[])[0]||'');let m=t.match(/([\d.,]+)\s*مليو
 const pool=()=>D.filter(d=>(d.status||'متاحة')==='متاحة'&&(S.mode==='rent'?RENT:BUY).includes(d.deal));
 const menu=()=>opts([['🏠 عايز أشتري',()=>{S={mode:'buy'};next()}],['🔑 عايز أأجّر',()=>{S={mode:'rent'};next()}],['📢 عايز أعرض وحدتي',sell],['❓ عندي سؤال',faq]]);
 function start(){S={};say('أهلاً بيك في عقارات كيميت 👋 معاك خدمة العملاء.');say('قولي بتدوّر على إيه، أو اكتبلي طلبك على طول زي «شقة في التجمع بـ 6 مليون»، وأنا أطلعلك المتاح.');menu()}
-function sell(){say('تمام! املا بيانات وحدتك في فورم «اعرض وحدتك» وفريقنا هيراجعها ويكلمك. العرض مجاني.');opts([['افتح الفورم',()=>{hide();document.getElementById('add')?.scrollIntoView({behavior:'smooth',block:'start'})}],['رجوع',menu]])}
+function sell(){say('تمام! املا بيانات وحدتك في فورم «اعرض وحدتك» وفريقنا هيراجعها ويكلمك. العرض مجاني، وهتلاقي في حسابك ترشيحات لطلبات تناسب وحدتك.');opts([['افتح الفورم',()=>{hide();document.getElementById('add')?.scrollIntoView({behavior:'smooth',block:'start'})}],['رجوع',menu]])}
 const FAQ={pay:'أغلب وحدات المطورين عندنا بمقدمات بتبدأ من 0% لـ 10% وتقسيط لحد 10 و12 سنة، ونظام كل وحدة مكتوب في إعلانها. قولي ميزانيتك وأطلعلك المناسب.',
  view:'بتختار الوحدة اللي عاجباك، ونرتبلك معاد معاينة مع فريق المبيعات. التواصل كله بيكون من زرار «تواصل معنا» أو «اتصل بنا» اللي في الموقع.',
  where:'إحنا شغالين في كل مصر، وأكتر شغلنا في 6 أكتوبر والشيخ زايد وحدائق أكتوبر ونيو جيزة والتجمع. كلمنا واتساب أو اتصل بنا من الزراير اللي في الموقع، أو ابعتلنا على info@aqaratkemet.com.',

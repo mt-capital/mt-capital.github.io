@@ -39,7 +39,7 @@ main{max-width:1200px;margin:0 auto;padding:18px max(4vw,14px) 60px}
 const sb=supabase.createClient('https://tblzzsmzrdhrecmitbap.supabase.co','sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe');
 const DOM='@members.mtcapital.app',app=document.getElementById('app'),who=document.getElementById('who');
 const STATUSES=['قيد المراجعة','اتنشرت','اتواصلنا','اتباعت / اتقفلت','مرفوض'];
-let profiles=[],subs=[],tab='subs',uc={},lk={},fresh={},pk={};
+let profiles=[],subs=[],tab='subs',uc={},lk={},fresh={},pk={},ag={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa=p=>{p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='2'+p;return 'https://wa.me/'+p};
 const dt=d=>new Date(d).toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
@@ -91,9 +91,9 @@ async function start(){
 
 async function load(){
   app.innerHTML='<div class="empty">بيحمّل...</div>';
-  const [e2,a,b,c,d]=await Promise.all([sb.from('account_perks').select('user_id,lines'),sb.from('profiles').select('*').order('created_at',{ascending:false}),sb.from('submissions').select('*').order('created_at',{ascending:false}),sb.rpc('admin_unit_counts'),sb.rpc('site_links')]);
+  const [e2,a,b,c,d]=await Promise.all([sb.from('account_perks').select('user_id,lines,agent'),sb.from('profiles').select('*').order('created_at',{ascending:false}),sb.from('submissions').select('*').order('created_at',{ascending:false}),sb.rpc('admin_unit_counts'),sb.rpc('site_links')]);
   if(a.error||b.error){app.innerHTML='<div class="empty">حصلت مشكلة في التحميل: '+esc((a.error||b.error).message)+'</div>';return}
-  profiles=a.data;subs=b.data;pk=Object.fromEntries((e2.data||[]).map(x=>[x.user_id,x.lines||[]]));uc=Object.fromEntries((c.data||[]).map(x=>[x.user_id,x]));lk=Object.fromEntries((d.data||[]).map(x=>[x.user_id,x]));render();
+  profiles=a.data;subs=b.data;pk=Object.fromEntries((e2.data||[]).map(x=>[x.user_id,x.lines||[]]));ag=Object.fromEntries((e2.data||[]).filter(x=>x.agent).map(x=>[x.user_id,x.agent]));uc=Object.fromEntries((c.data||[]).map(x=>[x.user_id,x]));lk=Object.fromEntries((d.data||[]).map(x=>[x.user_id,x]));render();
 }
 
 function render(){
@@ -116,6 +116,7 @@ function list(byId){
     const rows=profiles.filter(p=>!q||[p.username,p.full_name,p.phone,p.verify_code].join(' ').toLowerCase().includes(q));
     L.innerHTML=rows.length?rows.map(p=>`<div class="card"><div><h3>${esc(p.full_name||'—')} <span class="tag ${p.phone_verified?'ok':'no'}">${p.phone_verified?'الرقم متأكد':'مستني التأكيد'}</span></h3>
       <div class="meta">${esc(p.username)} • ${esc(p.phone)} • كود: <b>${esc(p.verify_code||'—')}</b> • ${dt(p.created_at)} • طلباته: ${subs.filter(s=>s.user_id===p.id).length}${uc[p.id]?' • وحداته على الموقع: <b>'+uc[p.id].n+'</b>'+(uc[p.id].feat_until?' (مميّز لحد '+esc(fdate(uc[p.id].feat_until))+')':''):''}</div>
+      ${ag[p.id]?`<div class="meta">🤖 الرسايل باسم: <b>${esc(ag[p.id])}</b></div>`:''}
       ${lk[p.id]?`<div class="meta">🔗 في لينك دخول شغال لحد ${dt(lk[p.id].expires_at)} (لسه ماستخدمهوش)</div>`:''}
       ${fresh[p.id]?`<div style="margin-top:8px;padding:10px;border:1px dashed var(--gold);border-radius:10px;background:#fffaf0"><b>لينك الدخول جاهز</b> (بيشتغل مرة واحدة، لمدة 7 أيام)<br><a class="btn b2" style="display:inline-block;margin-top:6px;text-decoration:none" target="_blank" rel="noopener" href="${fresh[p.id].wa}">ابعت واتساب 📲</a> <button class="btn b3" data-cp="${p.id}" style="margin-top:6px">نسخ الرسالة</button></div>`:''}</div>
       <div class="act"><button class="btn b1" data-l="${p.id}">🔗 لينك دخول</button><button class="btn ${p.phone_verified?'b3':'b2'}" data-v="${p.id}" data-to="${!p.phone_verified}">${p.phone_verified?'إلغاء التأكيد':'✔ تأكيد الرقم'}</button><a class="btn b3" href="${wa(p.phone)}" target="_blank" rel="noopener">واتساب</a></div></div>`).join(''):'<div class="empty">مفيش حسابات</div>';
@@ -135,7 +136,7 @@ function list(byId){
     const {data,error}=await sb.rpc('site_new_link',{p_user:id});if(error||!data||data.error){b.disabled=false;return alert('ماعرفتش أعمل اللينك: '+((error&&error.message)||(data&&data.error)||''))}
     const url='https://aqaratkemet.com/?k='+data.link,f=uc[id]&&uc[id].feat_until;
     const perks=(pk[id]&&pk[id].length)?pk[id]:(uc[id]?['⭐ وحداتك نزلت على الموقع'+(f?' وعليها علامة «مميّز» ببلاش لحد '+fdate(f):'')]:[]);
-    const msg='أهلاً يا '+(data.name||'')+' 👋\nأنا محمود من عقارات كيميت. عملتلك حساب على موقعنا aqaratkemet.com'+(perks.length?'، وده اللي خدته معانا:\n'+perks.join('\n')+'\n👤 حساب باسمك تتابع منه وحداتك':'.')+'\nاسم المستخدم: '+data.username+'\n\n🔗 ادخل على حسابك من هنا: '+url+'\nأول ما تفتحه هتختار كلمة السر بنفسك. اللينك بيشتغل مرة واحدة وخلال 7 أيام.\nلو احتجت أي حاجة كلمني.';
+    const msg='أهلاً يا '+(data.name||'')+' 👋\n'+(ag[id]?'أنا '+ag[id]+'، المساعد الذكي (AI) لعقارات كيميت.':'أنا المساعد الذكي (AI) لعقارات كيميت.')+' عملتلك حساب على موقعنا aqaratkemet.com'+(perks.length?'، وده اللي خدته معانا:\n'+perks.join('\n')+'\n👤 حساب باسمك تتابع منه وحداتك':'.')+'\nاسم المستخدم: '+data.username+'\n\n🔗 ادخل على حسابك من هنا: '+url+'\nأول ما تفتحه هتختار كلمة السر بنفسك. اللينك بيشتغل مرة واحدة وخلال 7 أيام.\nلو احتجت أي حاجة كلمني.';
     fresh[id]={wa:wa(data.phone)+'?text='+encodeURIComponent(msg),msg};lk[id]={expires_at:new Date(Date.now()+7*864e5).toISOString()};render()});
   L.querySelectorAll('[data-cp]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(fresh[b.dataset.cp].msg);b.textContent='اتنسخت ✓'}catch(e){alert('ماعرفتش أنسخ، استخدم زرار واتساب')}});
   L.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.rpc('admin_set_verified',{uid:b.dataset.v,v:b.dataset.to==='true'});if(error)return alert(error.message);const p=profiles.find(x=>x.id===b.dataset.v);p.phone_verified=b.dataset.to==='true';render()});
