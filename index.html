@@ -1075,6 +1075,11 @@ html.dk .hero::before{opacity:.13}
 .ads .slot:not(.xad) .tx{padding-bottom:24px;min-width:0}
 .ads .slot:not(.xad) .tx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .ads .slot:not(.xad) .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+
+.ads .slot:not(.xad) .tx b{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5!important;-webkit-line-clamp:unset}
+.ads .slot:not(.xad) .tx{padding-bottom:28px!important;justify-content:center}
+.ads .slot:not(.xad) .tx small{line-height:1.5}
+@media(min-width:761px){.ads.b .slot.isl .tx,.ads.c .slot.isl .tx{padding:4px 10px 24px!important;gap:1px}.ads.b .slot.isl .tx small,.ads.c .slot.isl .tx small{display:none!important}.ads.b .slot.isl .tx b,.ads.c .slot.isl .tx b{font-size:13px!important}.ads.b .slot.isl .pz,.ads.c .slot.isl .pz{font-size:12px!important}}
 </style>
 <script>
 (function(){
@@ -1157,6 +1162,7 @@ fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).t
 setTimeout(slow,800);setTimeout(slow,3000);setTimeout(slow,8000);addEventListener('resize',slow);
 var t=document.getElementById('nbt');if(t&&window.MutationObserver)new MutationObserver(function(){setTimeout(slow,50)}).observe(t,{childList:true,attributes:true,attributeFilter:['style']})})();
 </script>
+
 
 
 
