@@ -25,6 +25,9 @@ header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#000 0%
 .logo{width:42px;height:42px;flex:none}
 .brand{font-weight:800;line-height:1.05;letter-spacing:.3px}.brand .wm{font-family:"Cairo",Arial,sans-serif;font-weight:800;font-size:17px;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}.brand b{color:var(--ink);font-weight:700;font-size:13px;margin-inline-start:4px;border:1px solid var(--goldd);border-radius:6px;padding:0 5px;vertical-align:2px}.brand small{display:block;color:var(--mut);font-weight:600;font-size:12px;margin-top:3px}
 .sp{flex:1}
+.brand .bt{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.brand b{margin:0!important}
+.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
+.ib{white-space:nowrap}.ib.ic{font-size:20px;width:42px;padding:0}
 .ib{background:#111;border:1px solid var(--line);border-radius:12px;min-height:42px;padding:4px 12px;color:var(--ink);font-weight:600;font-size:14px}
 .ib:hover{border-color:var(--goldd)}
 main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
@@ -93,6 +96,7 @@ textarea:focus,select:focus,.fu input:focus{border-color:var(--goldd);outline:0}
 .step b{color:var(--gold2)}
 .tam{background:linear-gradient(135deg,#241c09 0%,#141414 70%);border:1px solid #5a4815;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.4)}.tam h3{margin:0 0 2px;font-size:16px;font-weight:800;color:var(--gold2)}.tam .mt{margin-bottom:6px}.tam ul{margin:0;padding:0;list-style:none}.tam li{padding:8px 0;border-top:1px solid #2c2a25;font-size:14px}.tam li:first-child{border:0}.tam .r{color:var(--red);font-weight:800}.tam button.go{background:none;border:0;color:var(--ink);text-align:start;padding:0;width:100%;min-height:32px}
 .empty{color:var(--mut);text-align:center;padding:30px 0}
+@media(max-width:420px){header{gap:6px;padding:8px}.logo{width:36px;height:36px}.brand .wm{font-size:14px}.brand b{font-size:11px}.ib{font-size:13px;padding:4px 8px;min-height:40px}}
 @media(max-width:380px){.brand small{display:none}.ib{padding:4px 8px;font-size:13px}.num{width:44px;height:44px;font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -100,9 +104,9 @@ textarea:focus,select:focus,.fu input:focus{border-color:var(--goldd);outline:0}
 <body>
 <header>
 <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d77e"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#a8841f"/></linearGradient></defs><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#000" stroke="url(#lg)" stroke-width="2"/><path d="M9 34V14l7.5 11L24 14v20M28 14h12M34 14v20" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="brand"><span class="wm">MT CAPITAL</span><b>CRM</b><small id="who">متابعة طلبات الفريق</small></div>
+<div class="brand"><span class="bt" dir="ltr"><span class="wm">MT CAPITAL</span><b>CRM</b></span><small id="who">متابعة طلبات الفريق</small></div>
 <span class="sp"></span>
-<button class="ib hide" id="bRefresh" aria-label="تحديث">تحديث</button>
+<button class="ib ic hide" id="bRefresh" aria-label="تحديث" title="تحديث">↻</button>
 <button class="ib" id="bHelp">إزاي أستخدمه</button>
 <button class="ib hide" id="bOut">خروج</button>
 </header>
