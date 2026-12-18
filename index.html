@@ -95,7 +95,7 @@ html.dk .chip.on,html.dk .dd .tabs button.on,html.dk .dd2 .row .chip.on,html.dk 
 <section class="hero"><div class="in"><h1>هتلاقي بيتك أو استثمارك الجاي في أي مكان في مصر</h1><p>شقق وفيلات وشاليهات ومحلات وأراضي في كل مصر.. من المطورين ومن الملاك مباشرة.</p>
 <div class="dd" id="dd"><button type="button" id="ddB" aria-haspopup="true" aria-expanded="false"><span class="hb" aria-hidden="true"><i></i><i></i><i></i></span>الأقسام: <b id="ddV">الكل</b><span class="cv" aria-hidden="true">▾</span></button><div class="tabs" id="deals"></div></div>
 <div class="sb"><input id="q" type="search" placeholder="بحث" aria-label="بحث"><button type="button" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button></div>
-<a class="taxl" href="/tax.html"><span>🧮</span>هتبيع؟ احسب ضريبة التصرفات العقارية مجانًا<b>←</b></a>
+<a class="taxl" href="/tax.html"><span>🧮</span>حاسبة ضريبة التصرفات العقارية<b>←</b></a>
 <a class="taxl" href="/calc.html"><span>💰</span>حاسبة الأقساط العقارية: احسب قسطك في ثانية<b>←</b></a>
 <style>.taxl{display:inline-flex;max-width:100%;text-align:right;line-height:1.4;align-items:center;gap:8px;margin:12px 0 4px;background:linear-gradient(135deg,#f3d27a,#d4a537);color:#141a33;text-decoration:none;font:800 15px Cairo,sans-serif;padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(201,154,46,.3)}.taxl:hover{filter:brightness(1.05)}.taxl b{font-size:17px}</style>
 <div class="stats" id="stats"></div><div class="ads a" id="adsA"></div></div></section>
@@ -938,6 +938,34 @@ html.dk .hero::before{opacity:.13}
 .slot.dv .dvl{width:34%;flex:none;object-fit:contain;background:#fff;padding:10px;box-sizing:border-box}
 .slot.dv .dvm2{width:34%;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#f3d27a,#d4a537);color:#141a33;font:800 26px Cairo,sans-serif;direction:ltr}
 .slot.dv .sp em{font-style:normal;margin-inline-start:4px;opacity:.9}
+.taxl[href="/tax.html"]{font-size:13px!important;padding:5px 12px!important;gap:6px!important;margin-top:8px!important}.taxl[href="/tax.html"] b{font-size:14px!important}.taxl[href="/tax.html"] span{font-size:13px}
+@media(max-width:600px){.taxl[href="/tax.html"]{font-size:12px!important;padding:4px 10px!important}}
+@media(max-width:760px){
+ .ads.a,.ads.b,.ads.c,.ads.s{gap:10px;padding:4px 12px 8px!important;scroll-behavior:smooth}
+ .ads.a .slot,.ads.b .slot,.ads.c .slot,.ads.s .slot{flex:0 0 80%!important;height:auto!important;min-height:112px!important}
+ .ads .slot img{width:32%!important}
+ .ads .slot .sp{top:6px!important;left:6px!important;font-size:10px!important;padding:1px 7px 1px 5px!important}
+ .ads .slot .sp em{display:none}
+ .ads .slot .tx{padding:28px 10px 8px!important;gap:2px!important}
+ .ads .slot .tx b{font-size:13.5px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ads .slot .tx .pz{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ads .slot .tx small{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ads .slot.e{min-height:90px!important}
+}
+.slot.xad{position:relative;display:flex!important;flex-direction:row;gap:12px;align-items:center;color:#fff!important;padding:28px 14px 30px 14px;border:1px solid #c99a2e!important;background-color:#141a33!important;background-size:cover;text-align:start}
+.slot.xad .xlg{flex:none;width:76px;height:76px;border-radius:50%;background:#fff center/cover no-repeat;border:3px solid #f3d27a;box-shadow:0 0 0 4px #ffffff22;display:grid;place-items:center;color:#141a33;font:800 22px Cairo,sans-serif;direction:ltr}
+.slot.xad .xlg.mn{background:linear-gradient(135deg,#f3d27a,#d4a537)}
+.slot.xad .xbd{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.slot.xad .xtg{font:800 10.5px Cairo,sans-serif;letter-spacing:.4px;color:#f3d27a;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot.xad .xh{font:800 15.5px/1.3 Cairo,sans-serif;color:#fff}
+.slot.xad .xch{display:flex;flex-wrap:wrap;gap:4px}.slot.xad .xch span{background:#ffffff1f;border:1px solid #ffffff40;border-radius:20px;padding:1px 8px;font:700 11.5px Cairo,sans-serif;color:#fff}
+.slot.xad .xch span:first-child{background:linear-gradient(135deg,#f6dc8c,#c99a2e);color:#141a33;border:0}
+.slot.xad .xpr{font:700 12px Cairo,sans-serif;color:#ffffffde}
+.slot.xad .xsp{position:absolute;top:6px;left:8px;background:#141a33cc;color:#f3d27a;border:1px solid #c99a2e;font:800 10px Cairo,sans-serif;padding:1px 8px;border-radius:12px;white-space:nowrap;max-width:calc(100% - 16px);overflow:hidden;text-overflow:ellipsis}
+.slot.xad .xgo{position:absolute;bottom:6px;left:10px;font:800 11px Cairo,sans-serif;color:#141a33;background:#f3d27a;border-radius:12px;padding:2px 10px}
+.hside .slot.xad,.sky .slot.xad{flex-direction:column;text-align:center;padding:30px 8px 34px;justify-content:center;gap:6px}.hside .slot.xad .xch,.sky .slot.xad .xch{justify-content:center}.hside .slot.xad .xh,.sky .slot.xad .xh{font-size:13.5px}.hside .slot.xad .xlg,.sky .slot.xad .xlg{width:64px;height:64px}.hside .slot.xad .xsp,.sky .slot.xad .xsp{left:50%;transform:translateX(-50%)}.hside .slot.xad .xch span:nth-child(n+3),.sky .slot.xad .xch span:nth-child(n+3){display:none}
+@media(max-width:760px){.ads .slot.xad{padding:26px 10px 28px!important;gap:9px}.ads .slot.xad .xlg{width:56px;height:56px}.ads .slot.xad .xh{font-size:13.5px}.ads .slot.xad .xch span{font-size:10.5px}.ads .slot.xad .xch span:nth-child(3){display:none}.ads .slot.xad .xpr{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.dvm .xof{margin:0 0 10px;min-height:0;padding:26px 12px 12px;animation:none;text-align:start}.dvm .xof .xlg{width:56px;height:56px}.dvm .soon{font:800 14px Cairo,sans-serif;color:var(--gold);margin:0 0 12px}.dvm .bx{max-height:92vh;overflow:auto}
 .hside .slot.dv,.sky .slot.dv{flex-direction:column}.hside .slot.dv .dvl,.sky .slot.dv .dvl,.hside .slot.dv .dvm2,.sky .slot.dv .dvm2{width:100%;height:92px}.hside .slot.dv .sp,.sky .slot.dv .sp{flex-wrap:wrap;max-width:calc(100% - 16px)}
 .dvm .un{text-align:start;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:0 0 12px;font:600 13.5px/1.75 Cairo,sans-serif;white-space:pre-line;max-height:40vh;overflow:auto}
 .dvm .un b{display:block;font:800 15px Cairo,sans-serif;margin-bottom:4px;white-space:normal}
@@ -970,10 +998,12 @@ document.getElementById('dvSec').onclick=function(){this.classList.toggle('cl');
 var md=document.createElement('div');md.className='dvm';md.setAttribute('role','dialog');document.body.appendChild(md);
 md.onclick=function(e){if(e.target===md)md.classList.remove('on')};
 addEventListener('keydown',function(e){if(e.key==='Escape'){md.classList.remove('on');cls()}});
-function show(slug,ad){var d=DEVS.filter(function(x){return x.slug===slug})[0];if(!d)return;
- var t=encodeURIComponent('أهلاً، عايز أعرف أكتر عن '+(ad?ad.hook+' من ':'مشروعات ')+d.name+' (من موقع عقارات كيميت)');
- var u=ad?'<div class="un"><b>'+esc(ad.hook)+'</b>'+(ad.price?'<div class="pz">'+esc(ad.price)+'</div>':'')+esc(ad.body)+'</div>':'';
- md.innerHTML='<div class="bx"><button class="x" type="button" aria-label="قفل">✕</button><div class="tp">'+lg(d)+'<h3>'+esc(d.name)+'</h3></div><div class="bd">'+(ad?'<span class="ft">★ إعلان مميز</span>':'')+(ad?'':'<p>'+esc(d.line)+'</p>')+u+'<a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+t+'">اسأل على واتساب</a></div></div>';
+function offerCard(d,ad){var lg2=d.logo?'<span class="xlg" style="background-image:url('+d.logo+')"></span>':'<span class="xlg mn">'+esc(ini(d.name))+'</span>';
+ return '<div class="slot xad xof" style="background-image:linear-gradient(120deg,'+(ad.c1||'#141a33')+','+(ad.c2||'#2d3a7a')+' 70%,#141a33)"><span class="xsp">★ عرض '+esc(d.name)+'</span>'+lg2+'<span class="xbd"><span class="xtg">'+esc(ad.tag||'')+'</span><b class="xh">'+esc(ad.head||ad.hook)+'</b><span class="xch">'+(ad.chips||[]).map(function(c){return '<span>'+esc(c)+'</span>'}).join('')+'</span>'+(ad.p2?'<span class="xpr">'+esc(ad.p2)+'</span>':'')+'</span></div>'}
+function show(slug,ad){var d=DEVS.filter(function(x){return x.slug===slug})[0];if(!d)return;ad=ad||ADS[slug];
+ var t=encodeURIComponent('أهلاً، عايز أعرف أكتر عن '+(ad?(ad.tag||ad.hook)+' من ':'مشروعات ')+d.name+' (من موقع عقارات كيميت)');
+ var u=ad?offerCard(d,ad)+'<div class="un">'+esc(ad.body)+'</div>':'<p>'+esc(d.line)+'</p><p class="soon">العروض قريبًا</p>';
+ md.innerHTML='<div class="bx"><button class="x" type="button" aria-label="قفل">✕</button><div class="tp">'+lg(d)+'<h3>'+esc(d.name)+'</h3></div><div class="bd">'+(ad?'<span class="ft">عروض '+esc(d.name)+'</span>':'')+u+'<a class="go" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+t+'">اسأل على واتساب</a></div></div>';
  md.querySelector('.x').onclick=function(){md.classList.remove('on')};md.classList.add('on');
 }
 function list(q){q=(q||'').trim().toLowerCase();var h=DEVS.filter(function(d){return !q||d.name.toLowerCase().indexOf(q)>-1}).map(function(d){return '<button type="button" class="dvi" data-s="'+d.slug+'">'+lg(d)+'<span>'+esc(d.name)+'</span></button>'}).join('');
@@ -995,14 +1025,18 @@ var ADS={},ORDER=[];
 var SL=['B1','B2','B3','C1','C2','H1','H2','S1','S2'],ISL='1081,1130,1139,1148,1189,1349,1466,1474,1722,1770,1793,1913,2261,2328,2384,2437,2460,2461,2465,2610,2765,2767,2783,2787,2953,3029,3167,3189,3240,3248,3269,3276,3390,3443,3538,3558,3700,3717,3737,3801,3819,3825,4001,4388,4517,4830,4831,4844,4898,4905,4960,5166,5180,5392,5405,5443,5536,5547,5576,5615,5652,5772,5785,5805,5846,5962,5967,5978,6015,6119,6122,6210,6270,6285,6430,6521,6527,6543,6572,6681,6706,6781,6821,6854,6878,7083,7121,7167,7268,7309,7355,7362,7406,7509,7596,7670,7671,7678,7735,7760,7847,8011,8122,8202,8331,8407,8593,8750,8782,8790,8834,8876,9040,9053,9058,9114,9153,9245,9327,9360,9508,9555,9619,9627,9760,9808,9866,9877,9891'.split(','),ISLS=['A3','C3'],START=new Date('2026-12-18T00:00:00+02:00'),END=new Date('2027-01-18T23:59:59+02:00');
 function todays(){if(NOW>END||!ORDER.length)return [];var day=Math.max(0,Math.floor((NOW-START)/864e5)),n=ORDER.length,k=Math.min(SL.length,n),r=[];for(var j=0;j<k;j++)r.push(ORDER[(day*3+j)%n]);return r}
 function slotHtml(id,ad){var d=DEVS.filter(function(x){return x.slug===ad.slug})[0];if(!d)return '';
- var im=d.logo?'<img class="dvl" src="'+d.logo+'" alt="'+esc(d.name)+'" loading="lazy">':'<span class="dvm2">'+esc(ini(d.name))+'</span>';
- return '<a class="slot dv" data-s="'+id+'" data-dv="'+d.slug+'" href="#" role="button">'+im+'<span class="sp"><i>★</i> إعلان مميز<em>✔ '+esc(d.name)+'</em></span><span class="tx"><b>'+esc(ad.hook)+'</b>'+(ad.price?'<span class="pz">'+esc(ad.price)+'</span>':'')+'<small>'+esc(d.name)+' • مطوّر عقاري</small></span></a>'}
+ var lg2=d.logo?'<span class="xlg" style="background-image:url('+d.logo+')"></span>':'<span class="xlg mn">'+esc(ini(d.name))+'</span>';
+ var ch=(ad.chips||[]).map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
+ return '<a class="slot dv xad" data-s="'+id+'" data-dv="'+d.slug+'" href="#" role="button" style="background-image:linear-gradient(120deg,'+(ad.c1||'#141a33')+','+(ad.c2||'#2d3a7a')+' 70%,#141a33)"><span class="xsp">★ إعلان مميز • '+esc(d.name)+'</span>'+lg2+'<span class="xbd"><span class="xtg">'+esc(ad.tag||'')+'</span><b class="xh">'+esc(ad.head||ad.hook)+'</b><span class="xch">'+ch+'</span>'+(ad.p2?'<span class="xpr">'+esc(ad.p2)+'</span>':'')+'</span><span class="xgo">شوف العرض ←</span></a>'}
 function islHtml(id,code){var D=window.MT_D||[],F=window.MT_CODE,d=null;for(var i=0;i<D.length;i++)if(F&&F(D[i])===code){d=D[i];break}if(!d)return '';var cl=function(t){return String(t||'').replace(/^[^\u0600-\u06FFA-Za-z0-9]+/,'').trim()};
  return '<a class="slot dv isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'"><span class="dvm2">★</span><span class="sp"><i>★</i> إعلان مميز<em>✔ وسيط شريك</em></span><span class="tx"><b>'+esc(cl(d.hook))+'</b><span class="pz">'+esc((d.price&&d.price[0])||'اسأل على السعر')+'</span><small>'+esc(cl(d.sub))+'</small></span></a>'}
 function fillIsl(){if(NOW>END)return 0;var day=Math.max(0,Math.floor((NOW-START)/864e5)),done=0;ISLS.forEach(function(id,j){var h=islHtml(id,'MT-'+ISL[(day*2+j)%ISL.length]);if(!h)return;document.querySelectorAll('.slot.e[data-s="'+id+'"]').forEach(function(el){el.outerHTML=h;done++})});return done}
 function fillSlots(){var td=todays(),done=fillIsl();if(!td.length)return done;SL.forEach(function(id,i){if(i>=td.length)return;var h=slotHtml(id,ADS[td[i]]);if(!h)return;document.querySelectorAll('.slot.e[data-s="'+id+'"]').forEach(function(el){el.outerHTML=h;done++})});return done}
 document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('.slot.dv:not(.isl)');if(!x)return;e.preventDefault();var s=x.getAttribute('data-dv');show(s,ADS[s])},true);
-function startSlots(){var tries=0,iv=setInterval(function(){tries++;fillSlots();var left=document.querySelectorAll(SL.concat(ISLS).map(function(i){return '.slot.e[data-s="'+i+'"]'}).join(',')).length;if((tries>6&&!left)||tries>80)clearInterval(iv)},500)}
+function autoRows(){if(!matchMedia('(max-width:760px)').matches)return;['adsA','adsB','adsS','adsC'].forEach(function(id,k){var el=document.getElementById(id);if(!el||el.__ar)return;el.__ar=1;var hold=0;['touchstart','pointerdown','wheel'].forEach(function(ev){el.addEventListener(ev,function(){hold=Date.now()},{passive:true})});
+ setTimeout(function(){setInterval(function(){if(Date.now()-hold<8000||document.hidden)return;var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;var s=el.querySelector('.slot');if(!s)return;var step=s.getBoundingClientRect().width+10,max=el.scrollWidth-el.clientWidth;if(max<5)return;
+ if(Math.abs(el.scrollLeft)>=max-5)el.scrollTo({left:0,behavior:'smooth'});else el.scrollBy({left:(getComputedStyle(el).direction==='rtl'?-step:step),behavior:'smooth'})},4500)},k*1100)})}
+function startSlots(){setTimeout(autoRows,3000);var tries=0,iv=setInterval(function(){tries++;fillSlots();var left=document.querySelectorAll(SL.concat(ISLS).map(function(i){return '.slot.e[data-s="'+i+'"]'}).join(',')).length;if((tries>6&&!left)||tries>80)clearInterval(iv)},500)}
 fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){DEVS=a.filter(function(x){return !x.hidden});list('');ticker();return fetch('dev-ads.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){if(!DEVS.some(function(d){return d.slug===x.slug}))return;ADS[x.slug]=x;ORDER.push(x.slug)});startSlots()}).catch(function(){});
 })();
 </script>
