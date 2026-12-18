@@ -1036,6 +1036,39 @@ html.dk .hero::before{opacity:.13}
 .dvt .tl{max-width:62px;padding:6px;border-radius:10px}
 .dvt b{font-size:11px;min-height:2.6em;line-height:1.3}
 @media(max-width:600px){.dvd{width:88vw}.dvd .ls{grid-template-columns:repeat(3,1fr);gap:7px;padding:8px 12px 14px}.dvd .q{margin:8px 12px 4px}.dvd .hd{padding:10px 12px 8px}.dvt .tl{max-width:58px}.dvt b{font-size:10.5px}}
+
+/* ad fit Dec 18 */
+.slot.xad,.slot.xad *{box-sizing:border-box}
+.slot.xad{overflow:hidden!important;min-width:0}
+.slot.xad .xbd>*{min-width:0;max-width:100%;overflow:hidden}
+.slot.xad .xh{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-word}
+.slot.xad .xpr,.slot.xad .xtg{white-space:nowrap;text-overflow:ellipsis}
+.slot.xad .xch{flex-wrap:nowrap!important;overflow:hidden}
+.slot.xad .xch span{white-space:nowrap;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.slot.xad .xsp{max-width:min(150px,calc(100% - 12px))!important}
+/* wide rows (A/B/C) */
+.ads .slot.xad{padding:8px 12px 8px 124px!important;gap:10px!important}
+.ads .slot.xad .xlg{width:46px!important;height:46px!important;padding:5px!important}
+.ads .slot.xad .xbd{gap:2px}
+.ads .slot.xad .xtg,.ads .slot.xad .xch{display:none!important}
+.ads .slot.xad .xh{font-size:14px!important;line-height:1.35;-webkit-line-clamp:1}
+.ads .slot.xad .xpr{font-size:11.5px!important}
+.ads .slot.xad .xsp{top:8px;left:8px;max-width:108px!important;font-size:9.5px}
+.ads .slot.xad .xgo{bottom:8px;left:8px;font-size:10.5px;padding:2px 9px}
+/* tall narrow sides (H/S) */
+.hside .slot.xad,.sky .slot.xad{padding:8px 6px!important;gap:5px!important;justify-content:flex-start!important}
+.hside .slot.xad .xsp,.sky .slot.xad .xsp{position:static!important;transform:none!important;white-space:normal!important;font-size:9.5px!important;line-height:1.35;padding:2px 6px!important;max-width:100%!important;order:-1;text-align:center}
+.hside .slot.xad .xlg,.sky .slot.xad .xlg{width:46px!important;height:46px!important;padding:5px!important;margin-top:2px}
+.hside .slot.xad .xbd,.sky .slot.xad .xbd{width:100%;align-items:center;gap:4px}
+.hside .slot.xad .xtg,.sky .slot.xad .xtg{display:none!important}
+.hside .slot.xad .xh,.sky .slot.xad .xh{font-size:12.5px!important;line-height:1.4;-webkit-line-clamp:4;text-align:center}
+.hside .slot.xad .xch,.sky .slot.xad .xch{justify-content:center}
+.hside .slot.xad .xch span:nth-child(n+2),.sky .slot.xad .xch span:nth-child(n+2){display:none}
+.hside .slot.xad .xch span,.sky .slot.xad .xch span{font-size:10px;padding:1px 7px}
+.hside .slot.xad .xpr,.sky .slot.xad .xpr{font-size:10.5px!important;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;text-align:center}
+.hside .slot.xad .xgo,.sky .slot.xad .xgo{position:static!important;margin-top:auto;font-size:10.5px;padding:2px 9px}
+/* mobile rows: room for 2-line headline + one chip row */
+@media(max-width:760px){.ads .slot.xad{padding:28px 12px 30px!important;min-height:118px}.ads .slot.xad .xlg{width:54px!important;height:54px!important}.ads .slot.xad .xh{-webkit-line-clamp:2;font-size:14px!important}.ads .slot.xad .xch{display:flex!important}.ads .slot.xad .xch span{font-size:10.5px}.ads .slot.xad .xsp{max-width:calc(100% - 16px)!important;font-size:10px}}
 </style>
 <script>
 (function(){
@@ -1114,6 +1147,7 @@ function startSlots(){autoRows();var tries=0,iv=setInterval(function(){tries++;f
 fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){DEVS=a.filter(function(x){return !x.hidden});list('');ticker();return fetch('dev-ads.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){if(!DEVS.some(function(d){return d.slug===x.slug}))return;ADS[x.slug]=x;ORDER.push(x.slug)});startSlots()}).catch(function(){});
 })();
 </script>
+
 
 
 
