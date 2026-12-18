@@ -1,1 +1,458 @@
-[{"slug":"orchid","name":"Orchid Verde","line":"مشروع Orchid 1: عيادات ومحلات بمقدم يبدأ من 25%.","logo":"d/orchid.webp","until":"2027-01-18"},{"slug":"zhour","name":"ZHOUR","line":"شقق في Fiori Compound بأنظمة تقسيط طويلة.","logo":"d/zhour.webp","until":"2027-01-18"},{"slug":"roshan","name":"Roshan Masr","line":"مشروع بيزنس بارك إداري وتجاري.","logo":"d/roshan.webp","until":"2027-01-18"},{"slug":"segments","name":"Segments","line":"جيزا كراون تاورز في حدائق أكتوبر على طريق الحي الإيطالي.","logo":"d/segments.webp","until":"2027-01-18"},{"slug":"white-eagle","name":"White Eagle","line":"مشروع LA QUILA: شقق بجاردن وإطلالة على البحيرات.","logo":"d/white-eagle.webp","until":"2027-01-18"},{"slug":"tesla","name":"Tesla","line":"Green City في حدائق أكتوبر، استلام قريب.","logo":"d/tesla.webp","until":"2027-01-18"},{"slug":"harva","name":"Harva","line":"مشروع CRE8T: محلات تجارية بإدارة وتشغيل.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"aljar","name":"Aljar","line":"وحدات Lagoon بغرفة و2 و3 غرف.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"capital-edge","name":"Capital Edge","line":"Invest Mall في التجمع الخامس، منطقة البنوك.","logo":"d/capital-edge.webp","until":"2027-01-18","hidden":true},{"slug":"ajad","name":"AJAD","line":"ELAIA في هليوبوليس الجديدة: فيلات مستقلة.","logo":"d/ajad.webp","until":"2027-01-18"},{"slug":"zaya","name":"Zaya","line":"مشروع One Three One: توين هاوس في زايد.","logo":"d/zaya.webp","until":"2027-01-18"},{"slug":"kastoria","name":"Kastoria","line":"مشروع Westera بمساحات من 80 لـ 212 متر.","logo":"d/kastoria.webp","until":"2027-01-18"},{"slug":"kayan","name":"Kayan","line":"Aqmar و NASA على طريق الواحات قدام جامعة MSA.","logo":"d/kayan.webp","until":"2027-01-18"},{"slug":"elite","name":"Elite Developments","line":"عيادات طبية بتقسيط على 10 سنين.","logo":"d/elite.webp","until":"2027-01-18"},{"slug":"eagle-group","name":"Eagle Group","line":"EAGLE HUB في الشروق: محلات تجارية.","logo":"d/eagle-group.webp","until":"2027-01-18"},{"slug":"townwriters","name":"Townwriters","line":"شقق بجاردن وأنظمة سداد على 10 سنين.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"marquee","name":"Marquee","line":"Shababeek Residence بخصومات للكاش والتقسيط.","logo":"d/marquee.webp","until":"2027-01-18"},{"slug":"haven-rise","name":"Haven & Rise","line":"Haven West في أكتوبر الجديدة على طريق الواحات.","logo":"d/haven-rise.webp","until":"2027-01-18"},{"slug":"keral","name":"Keral","line":"HIVORA BUSINESS HUB: وحدات تجارية وإدارية.","logo":"d/keral.webp","until":"2027-01-18"},{"slug":"top-kapi","name":"Top Kapi","line":"عروض ومشروعات Top Kapi على عقارات كيميت.","logo":"d/top-kapi.webp","until":"2027-01-18"},{"slug":"innovia","name":"Innovia","line":"HORIZON MALL: وحدات تجارية.","logo":"d/innovia.webp","until":"2027-01-18"},{"slug":"elm","name":"Elm","line":"مكاتب إدارية Core & Shell.","logo":"d/elm.webp","until":"2027-01-18"},{"slug":"aplus","name":"A Plus","line":"وحدات بتشطيب وخصوصية عالية.","logo":"d/aplus.webp","until":"2027-01-18"},{"slug":"arabia","name":"Arabia","line":"مشروع KAZUMI من Arabia Holding.","logo":"d/arabia.webp","until":"2027-01-18"},{"slug":"najdar","name":"Najdar","line":"مشروعات سكنية بتسكين بدري.","logo":"d/najdar.webp","until":"2027-01-18"},{"slug":"hig","name":"HIG","line":"عروض ومشروعات HIG على عقارات كيميت.","logo":"d/hig.webp","until":"2027-01-18"},{"slug":"al-forsan","name":"Al Forsan","line":"عروض خاصة على وحداتهم.","logo":"d/al-forsan.webp","until":"2027-01-18"},{"slug":"nilestone","name":"Nile Stone","line":"خصومات خاصة لآخر ديسمبر.","logo":"d/nilestone.webp","until":"2027-01-18"},{"slug":"ma-group","name":"MA Group","line":"مشروعات فندقية مع Triumph Hotels.","logo":"d/ma-group.webp","until":"2027-01-18"},{"slug":"apache","name":"Apache","line":"عروض ومشروعات Apache على عقارات كيميت.","logo":"d/apache.webp","until":"2027-01-18"},{"slug":"partners","name":"Partners","line":"عروض ومشروعات Partners على عقارات كيميت.","logo":"d/partners.webp","until":"2027-01-18"},{"slug":"voya","name":"Voya","line":"وحدات بمقدم 10% وتقسيط مريح.","logo":"d/voya.webp","until":"2027-01-18","hidden":true},{"slug":"emirates","name":"Emirates","line":"مشروعات سكنية وتجارية.","logo":"d/emirates.webp","until":"2027-01-18"},{"slug":"monte","name":"Monte","line":"عروض لفترة محدودة.","logo":"d/monte.webp","until":"2027-01-18"},{"slug":"gha","name":"G.H.A","line":"La Oliva Residence.","logo":"d/gha.webp","until":"2027-01-18"},{"slug":"symphony","name":"Symphony","line":"مساحات تجارية جديدة اتفتحت.","logo":"d/symphony.webp","until":"2027-01-18"},{"slug":"modon","name":"Modon","line":"عروض ومشروعات Modon على عقارات كيميت.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"light-mall","name":"Light Mall","line":"عروض ومشروعات Light Mall على عقارات كيميت.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"larysa","name":"LARYSA","line":"عروض ومشروعات LARYSA على عقارات كيميت.","logo":"d/larysa.webp","until":"2027-01-18"},{"slug":"rock","name":"Rock Development","line":"عروض ومشروعات Rock Development على عقارات كيميت.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"novara","name":"Novara","line":"عروض ومشروعات Novara على عقارات كيميت.","logo":"d/novara.webp","until":"2027-01-18"},{"slug":"stm","name":"STM","line":"عروض ومشروعات STM على عقارات كيميت.","logo":"d/stm.webp","until":"2027-01-18"},{"slug":"cedar-hills","name":"Cedar Hills","line":"عروض ومشروعات Cedar Hills على عقارات كيميت.","logo":"d/cedar-hills.webp","until":"2027-01-18"},{"slug":"pioneer","name":"Pioneer","line":"عروض ومشروعات Pioneer على عقارات كيميت.","logo":"d/pioneer.webp","until":"2027-01-18"},{"slug":"awan","name":"Awan","line":"عروض ومشروعات Awan على عقارات كيميت.","logo":"d/awan.webp","until":"2027-01-18"},{"slug":"remal","name":"Remal","line":"عروض ومشروعات Remal على عقارات كيميت.","logo":"d/remal.webp","until":"2027-01-18"},{"slug":"regent","name":"Regent","line":"عروض ومشروعات Regent على عقارات كيميت.","logo":"d/regent.webp","until":"2027-01-18"},{"slug":"westeleven","name":"West Eleven","line":"عروض ومشروعات West Eleven على عقارات كيميت.","logo":"d/westeleven.webp","until":"2027-01-18"},{"slug":"mabany-edris","name":"Mabany Edris","line":"عروض ومشروعات Mabany Edris على عقارات كيميت.","logo":"d/mabany-edris.webp","until":"2027-01-18"},{"slug":"beta-egypt","name":"Beta Egypt","line":"عروض ومشروعات Beta Egypt على عقارات كيميت.","logo":"d/beta-egypt.webp","until":"2027-01-18"},{"slug":"remas","name":"Remas","line":"عروض ومشروعات Remas على عقارات كيميت.","logo":"d/remas.webp","until":"2027-01-18"},{"slug":"hyde-park","name":"Hyde Park","line":"عروض ومشروعات Hyde Park على عقارات كيميت.","logo":"d/hyde-park.webp","until":"2027-01-18"},{"slug":"somow","name":"Somow","line":"عروض ومشروعات Somow على عقارات كيميت.","logo":"d/somow.webp","until":"2027-01-18"},{"slug":"people-places","name":"People & Places","line":"عروض ومشروعات People & Places على عقارات كيميت.","logo":null,"until":"2027-01-18","hidden":true},{"slug":"hdp","name":"HDP","line":"عروض ومشروعات HDP على عقارات كيميت.","logo":"d/hdp.webp","until":"2027-01-18"},{"slug":"levels","name":"Levels","line":"مشروع Pantera Residence على طريق الحي الإيطالي في حدائق أكتوبر.","logo":"d/levels.webp","until":"2027-01-18"},{"slug":"arkan","name":"Arkan","line":"عروض ومشروعات Arkan على عقارات كيميت.","logo":"d/arkan.webp","until":"2027-01-18"}]
+[
+ {
+  "slug": "orchid",
+  "name": "Orchid Verde",
+  "line": "مشروع Orchid 1: عيادات ومحلات بمقدم يبدأ من 25%.",
+  "logo": "d/orchid.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "zhour",
+  "name": "ZHOUR",
+  "line": "شقق في Fiori Compound بأنظمة تقسيط طويلة.",
+  "logo": "d/zhour.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "roshan",
+  "name": "Roshan Masr",
+  "line": "مشروع بيزنس بارك إداري وتجاري.",
+  "logo": "d/roshan.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "segments",
+  "name": "Segments",
+  "line": "جيزا كراون تاورز في حدائق أكتوبر على طريق الحي الإيطالي.",
+  "logo": "d/segments.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "white-eagle",
+  "name": "White Eagle",
+  "line": "مشروع LA QUILA: شقق بجاردن وإطلالة على البحيرات.",
+  "logo": "d/white-eagle.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "tesla",
+  "name": "Tesla",
+  "line": "Green City في حدائق أكتوبر، استلام قريب.",
+  "logo": "d/tesla.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "harva",
+  "name": "Harva",
+  "line": "مشروع CRE8T: محلات تجارية بإدارة وتشغيل.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "aljar",
+  "name": "Aljar",
+  "line": "شقق جنب سيتي سنتر ألماظة وقدام مدينتي.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "capital-edge",
+  "name": "Capital Edge",
+  "line": "Invest Mall في التجمع الخامس، منطقة البنوك.",
+  "logo": "d/capital-edge.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "ajad",
+  "name": "AJAD",
+  "line": "ELAIA في هليوبوليس الجديدة: فيلات مستقلة.",
+  "logo": "d/ajad.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "zaya",
+  "name": "Zaya",
+  "line": "مشروع One Three One: توين هاوس في زايد.",
+  "logo": "d/zaya.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "kastoria",
+  "name": "Kastoria",
+  "line": "مشروع Westera بمساحات من 80 لـ 212 متر.",
+  "logo": "d/kastoria.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "kayan",
+  "name": "Kayan",
+  "line": "Aqmar و NASA على طريق الواحات قدام جامعة MSA.",
+  "logo": "d/kayan.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "elite",
+  "name": "Elite Developments",
+  "line": "عيادات طبية بتقسيط على 10 سنين.",
+  "logo": "d/elite.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "eagle-group",
+  "name": "Eagle Group",
+  "line": "EAGLE HUB في الشروق: محلات تجارية.",
+  "logo": "d/eagle-group.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "townwriters",
+  "name": "Townwriters",
+  "line": "شقق بجاردن وأنظمة سداد على 10 سنين.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "marquee",
+  "name": "Marquee",
+  "line": "Shababeek Residence بخصومات للكاش والتقسيط.",
+  "logo": "d/marquee.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "haven-rise",
+  "name": "Haven & Rise",
+  "line": "Haven West في أكتوبر الجديدة على طريق الواحات.",
+  "logo": "d/haven-rise.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "keral",
+  "name": "Keral",
+  "line": "HIVORA BUSINESS HUB: وحدات تجارية وإدارية.",
+  "logo": "d/keral.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "top-kapi",
+  "name": "Top Kapi",
+  "line": "عروض ومشروعات Top Kapi على عقارات كيميت.",
+  "logo": "d/top-kapi.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "innovia",
+  "name": "Innovia",
+  "line": "HORIZON MALL: وحدات تجارية.",
+  "logo": "d/innovia.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "elm",
+  "name": "Elm",
+  "line": "مكاتب إدارية Core & Shell.",
+  "logo": "d/elm.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "aplus",
+  "name": "A Plus",
+  "line": "وحدات بتشطيب وخصوصية عالية.",
+  "logo": "d/aplus.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "arabia",
+  "name": "Arabia",
+  "line": "مشروع KAZUMI من Arabia Holding.",
+  "logo": "d/arabia.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "najdar",
+  "name": "Najdar",
+  "line": "مشروعات سكنية بتسكين بدري.",
+  "logo": "d/najdar.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "hig",
+  "name": "HIG",
+  "line": "عروض ومشروعات HIG على عقارات كيميت.",
+  "logo": "d/hig.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "al-forsan",
+  "name": "Al Forsan",
+  "line": "عروض خاصة على وحداتهم.",
+  "logo": "d/al-forsan.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "nilestone",
+  "name": "Nile Stone",
+  "line": "خصومات خاصة لآخر ديسمبر.",
+  "logo": "d/nilestone.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "ma-group",
+  "name": "MA Group",
+  "line": "مشروعات فندقية مع Triumph Hotels.",
+  "logo": "d/ma-group.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "apache",
+  "name": "Apache",
+  "line": "عروض ومشروعات Apache على عقارات كيميت.",
+  "logo": "d/apache.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "partners",
+  "name": "Partners",
+  "line": "عروض ومشروعات Partners على عقارات كيميت.",
+  "logo": "d/partners.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "voya",
+  "name": "Voya",
+  "line": "وحدات بمقدم 10% وتقسيط مريح.",
+  "logo": "d/voya.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "emirates",
+  "name": "Emirates",
+  "line": "مشروعات سكنية وتجارية.",
+  "logo": "d/emirates.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "monte",
+  "name": "Monte",
+  "line": "عروض لفترة محدودة.",
+  "logo": "d/monte.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "gha",
+  "name": "G.H.A",
+  "line": "La Oliva Residence.",
+  "logo": "d/gha.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "symphony",
+  "name": "Symphony",
+  "line": "مساحات تجارية جديدة اتفتحت.",
+  "logo": "d/symphony.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "modon",
+  "name": "Modon",
+  "line": "عروض ومشروعات Modon على عقارات كيميت.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "light-mall",
+  "name": "Light Mall",
+  "line": "عروض ومشروعات Light Mall على عقارات كيميت.",
+  "logo": null,
+  "until": "2027-01-18",
+  "hidden": true
+ },
+ {
+  "slug": "larysa",
+  "name": "LARYSA",
+  "line": "عروض ومشروعات LARYSA على عقارات كيميت.",
+  "logo": "d/larysa.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "rock",
+  "name": "Rock Development",
+  "line": "عروض ومشروعات Rock Development على عقارات كيميت.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "novara",
+  "name": "Novara",
+  "line": "عروض ومشروعات Novara على عقارات كيميت.",
+  "logo": "d/novara.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "stm",
+  "name": "STM",
+  "line": "عروض ومشروعات STM على عقارات كيميت.",
+  "logo": "d/stm.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "cedar-hills",
+  "name": "Cedar Hills",
+  "line": "عروض ومشروعات Cedar Hills على عقارات كيميت.",
+  "logo": "d/cedar-hills.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "pioneer",
+  "name": "Pioneer",
+  "line": "عروض ومشروعات Pioneer على عقارات كيميت.",
+  "logo": "d/pioneer.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "awan",
+  "name": "Awan",
+  "line": "عروض ومشروعات Awan على عقارات كيميت.",
+  "logo": "d/awan.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "remal",
+  "name": "Remal",
+  "line": "عروض ومشروعات Remal على عقارات كيميت.",
+  "logo": "d/remal.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "regent",
+  "name": "Regent",
+  "line": "عروض ومشروعات Regent على عقارات كيميت.",
+  "logo": "d/regent.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "westeleven",
+  "name": "West Eleven",
+  "line": "عروض ومشروعات West Eleven على عقارات كيميت.",
+  "logo": "d/westeleven.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "mabany-edris",
+  "name": "Mabany Edris",
+  "line": "عروض ومشروعات Mabany Edris على عقارات كيميت.",
+  "logo": "d/mabany-edris.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "beta-egypt",
+  "name": "Beta Egypt",
+  "line": "عروض ومشروعات Beta Egypt على عقارات كيميت.",
+  "logo": "d/beta-egypt.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "remas",
+  "name": "Remas",
+  "line": "عروض ومشروعات Remas على عقارات كيميت.",
+  "logo": "d/remas.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "hyde-park",
+  "name": "Hyde Park",
+  "line": "عروض ومشروعات Hyde Park على عقارات كيميت.",
+  "logo": "d/hyde-park.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "somow",
+  "name": "Somow",
+  "line": "عروض ومشروعات Somow على عقارات كيميت.",
+  "logo": "d/somow.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "people-places",
+  "name": "People & Places",
+  "line": "عروض ومشروعات People & Places على عقارات كيميت.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "hdp",
+  "name": "HDP",
+  "line": "عروض ومشروعات HDP على عقارات كيميت.",
+  "logo": "d/hdp.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "levels",
+  "name": "Levels",
+  "line": "مشروع Pantera Residence على طريق الحي الإيطالي في حدائق أكتوبر.",
+  "logo": "d/levels.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "arkan",
+  "name": "Arkan",
+  "line": "عروض ومشروعات Arkan على عقارات كيميت.",
+  "logo": "d/arkan.webp",
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "quick-era",
+  "name": "Quick Era",
+  "line": "مول Twin Era Plaza التجاري والطبي في حدائق أكتوبر.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "ead",
+  "name": "EAD Developments",
+  "line": "Treno Mall في حدائق أكتوبر: محلات ومكاتب وعيادات بمقدم من 0%.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "we-do",
+  "name": "We Do Real Estate",
+  "line": "عروضهم هتنزل أول بأول من الجروب.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "nad",
+  "name": "NAD",
+  "line": "حصص تجارية في محل مؤجر بإيجار شهري.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "taj-misr",
+  "name": "Taj Misr",
+  "line": "شقق De Joya في زايد الجديدة استلام سنتين.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "future",
+  "name": "Future Developments",
+  "line": "وحدات تجارية ومطاعم بمقدم 10%.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "ibuild",
+  "name": "I Build",
+  "line": "شقق بيت الوطن في التجمع بمقدم 25%.",
+  "logo": null,
+  "until": "2027-01-18"
+ },
+ {
+  "slug": "dream-hills",
+  "name": "Dream Hills+",
+  "line": "عيادات JOYA MALL بمقدم 20%.",
+  "logo": null,
+  "until": "2027-01-18"
+ }
+]
