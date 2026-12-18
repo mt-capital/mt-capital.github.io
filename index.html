@@ -1023,6 +1023,8 @@ html.dk .hero::before{opacity:.13}
 
 .taxl{width:min(300px,100%)!important;box-sizing:border-box;justify-content:flex-start}.taxl b{margin-inline-start:auto}
 @media(max-width:600px){.taxl{width:min(270px,100%)!important}}
+
+@media(max-width:600px){.dvb2 .pg button{flex-direction:column;gap:3px;padding:3px 4px;font-size:11px}.dvb2 .nm{max-width:100%}.dvb2 .tl{width:30px;height:30px}}
 </style>
 <script>
 (function(){
@@ -1099,6 +1101,7 @@ function startSlots(){setTimeout(autoRows,3000);var tries=0,iv=setInterval(funct
 fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){DEVS=a.filter(function(x){return !x.hidden});list('');ticker();return fetch('dev-ads.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){if(!DEVS.some(function(d){return d.slug===x.slug}))return;ADS[x.slug]=x;ORDER.push(x.slug)});startSlots()}).catch(function(){});
 })();
 </script>
+
 
 
 </body></html>
