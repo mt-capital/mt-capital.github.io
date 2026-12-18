@@ -1069,6 +1069,12 @@ html.dk .hero::before{opacity:.13}
 .hside .slot.xad .xgo,.sky .slot.xad .xgo{position:static!important;margin-top:auto;font-size:10.5px;padding:2px 9px}
 /* mobile rows: room for 2-line headline + one chip row */
 @media(max-width:760px){.ads .slot.xad{padding:28px 12px 30px!important;min-height:118px}.ads .slot.xad .xlg{width:54px!important;height:54px!important}.ads .slot.xad .xh{-webkit-line-clamp:2;font-size:14px!important}.ads .slot.xad .xch{display:flex!important}.ads .slot.xad .xch span{font-size:10.5px}.ads .slot.xad .xsp{max-width:calc(100% - 16px)!important;font-size:10px}}
+
+.slot.xad .xsp em{font-style:normal}
+@media(min-width:761px){.ads .slot.xad .xsp em{display:none}.ads .slot.xad{padding-left:112px!important}.ads .slot.xad .xsp{max-width:96px!important}}
+.ads .slot:not(.xad) .tx{padding-bottom:24px;min-width:0}
+.ads .slot:not(.xad) .tx b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.ads .slot:not(.xad) .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 </style>
 <script>
 (function(){
@@ -1123,12 +1129,12 @@ function ticker(){var feat=DEVS.filter(live);if(!feat.length)return;var nb=docum
  size();draw();setTimeout(function(){size();draw()},1500);var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();if(per()!==K)draw()},200)});
  setInterval(function(){if(document.hidden||bar.matches(':hover'))return;P++;draw(true)},10000)}
 var ADS={},ORDER=[];
-var SL=['B1','B2','B3','C1','C2','H1','H2','S1','S2'],ISL='1081,1130,1139,1148,1189,1349,1466,1474,1722,1770,1793,1913,2261,2328,2384,2437,2460,2461,2465,2610,2765,2767,2783,2787,2953,3029,3167,3189,3240,3248,3269,3276,3390,3443,3538,3558,3700,3717,3737,3801,3819,3825,4001,4388,4517,4830,4831,4844,4898,4905,4960,5166,5180,5392,5405,5443,5536,5547,5576,5615,5652,5772,5785,5805,5846,5962,5967,5978,6015,6119,6122,6210,6270,6285,6430,6521,6527,6543,6572,6681,6706,6781,6821,6854,6878,7083,7121,7167,7268,7309,7355,7362,7406,7509,7596,7670,7671,7678,7735,7760,7847,8011,8122,8202,8331,8407,8593,8750,8782,8790,8834,8876,9040,9053,9058,9114,9153,9245,9327,9360,9508,9555,9619,9627,9760,9808,9866,9877,9891'.split(','),ISLS=['A3','C3'],START=new Date('2026-12-18T00:00:00+02:00'),END=new Date('2027-01-18T23:59:59+02:00');
+var SL=['A2','B1','B2','B3','C1','C2','H1','H2','S1','S2'],ISL='1081,1130,1139,1148,1189,1349,1466,1474,1722,1770,1793,1913,2261,2328,2384,2437,2460,2461,2465,2610,2765,2767,2783,2787,2953,3029,3167,3189,3240,3248,3269,3276,3390,3443,3538,3558,3700,3717,3737,3801,3819,3825,4001,4388,4517,4830,4831,4844,4898,4905,4960,5166,5180,5392,5405,5443,5536,5547,5576,5615,5652,5772,5785,5805,5846,5962,5967,5978,6015,6119,6122,6210,6270,6285,6430,6521,6527,6543,6572,6681,6706,6781,6821,6854,6878,7083,7121,7167,7268,7309,7355,7362,7406,7509,7596,7670,7671,7678,7735,7760,7847,8011,8122,8202,8331,8407,8593,8750,8782,8790,8834,8876,9040,9053,9058,9114,9153,9245,9327,9360,9508,9555,9619,9627,9760,9808,9866,9877,9891'.split(','),ISLS=['A3','C3'],START=new Date('2026-12-18T00:00:00+02:00'),END=new Date('2027-01-18T23:59:59+02:00');
 var TICK=0,DAY0=Math.max(0,Math.floor((NOW-START)/864e5));
 function slotHtml(id,ad){var d=DEVS.filter(function(x){return x.slug===ad.slug})[0];if(!d)return '';
  var lg2=d.logo?'<span class="xlg" style="background-image:url('+d.logo+')"></span>':'<span class="xlg mn">'+esc(ini(d.name))+'</span>';
  var ch=(ad.chips||[]).map(function(c){return '<span>'+esc(c)+'</span>'}).join('');
- return '<a class="slot dv xad" data-s="'+id+'" data-dv="'+d.slug+'" href="#" role="button" style="background-image:linear-gradient(120deg,'+(ad.c1||'#141a33')+','+(ad.c2||'#2d3a7a')+' 70%,#141a33)"><span class="xsp">★ إعلان مميز • '+esc(d.name)+'</span>'+lg2+'<span class="xbd"><span class="xtg">'+esc(ad.tag||'')+'</span><b class="xh">'+esc(ad.head||ad.hook)+'</b><span class="xch">'+ch+'</span>'+(ad.p2?'<span class="xpr">'+esc(ad.p2)+'</span>':'')+'</span><span class="xgo">شوف العرض ←</span></a>'}
+ return '<a class="slot dv xad" data-s="'+id+'" data-dv="'+d.slug+'" href="#" role="button" style="background-image:linear-gradient(120deg,'+(ad.c1||'#141a33')+','+(ad.c2||'#2d3a7a')+' 70%,#141a33)"><span class="xsp">★ إعلان مميز<em> • '+esc(d.name)+'</em></span>'+lg2+'<span class="xbd"><span class="xtg">'+esc(ad.tag||'')+'</span><b class="xh">'+esc(ad.head||ad.hook)+'</b><span class="xch">'+ch+'</span>'+(ad.p2?'<span class="xpr">'+esc(ad.p2)+'</span>':'')+'</span><span class="xgo">شوف العرض ←</span></a>'}
 function islHtml(id,code){var D=window.MT_D||[],F=window.MT_CODE,d=null;for(var i=0;i<D.length;i++)if(F&&F(D[i])===code){d=D[i];break}if(!d)return '';var cl=function(t){return String(t||'').replace(/^[^\u0600-\u06FFA-Za-z0-9]+/,'').trim()};
  return '<a class="slot dv isl" data-s="'+id+'" data-c="'+code+'" href="#'+code+'"><span class="dvm2">★</span><span class="sp"><i>★</i> إعلان مميز<em>✔ وسيط شريك</em></span><span class="tx"><b>'+esc(cl(d.hook))+'</b><span class="pz">'+esc((d.price&&d.price[0])||'اسأل على السعر')+'</span><small>'+esc(cl(d.sub))+'</small></span></a>'}
 function fillIsl(){if(NOW>END)return 0;var done=0;ISLS.forEach(function(id,j){var code='MT-'+ISL[(DAY0*2+TICK*2+j)%ISL.length],h=islHtml(id,code);if(!h)return;document.querySelectorAll('.slot[data-s="'+id+'"]').forEach(function(el){if(el.matches('.e,.isl')){el.outerHTML=h;done++}})});return done}
@@ -1146,7 +1152,13 @@ function startSlots(){autoRows();var tries=0,iv=setInterval(function(){tries++;f
  setInterval(function(){if(document.hidden||document.querySelector('.slot.dv:hover,.slot.isl:hover'))return;TICK++;fillSlots()},10000)}
 fetch('developers.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(a){DEVS=a.filter(function(x){return !x.hidden});list('');ticker();return fetch('dev-ads.json',{cache:'no-cache'})}).then(function(r){return r.json()}).then(function(a){a.forEach(function(x){if(!DEVS.some(function(d){return d.slug===x.slug}))return;ADS[x.slug]=x;ORDER.push(x.slug)});startSlots()}).catch(function(){});
 })();
+
+(function(){function slow(){var t=document.getElementById('nbt');if(!t)return;var w=t.scrollWidth/2;if(w>50){var d=Math.round(w/26)+'s';if(t.style.getPropertyValue('--d')!==d)t.style.setProperty('--d',d)}}
+setTimeout(slow,800);setTimeout(slow,3000);setTimeout(slow,8000);addEventListener('resize',slow);
+var t=document.getElementById('nbt');if(t&&window.MutationObserver)new MutationObserver(function(){setTimeout(slow,50)}).observe(t,{childList:true,attributes:true,attributeFilter:['style']})})();
 </script>
+
+
 
 
 
