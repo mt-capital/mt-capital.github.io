@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أعلن معانا وطريقة الدفع | عقارات كيميت</title>
+<meta name="description" content="أعلن على عقارات كيميت: إعلان مميز أو مساحة إعلانية أو باقة مطورين، والدفع بانستاباي أو فودافون كاش.">
+<link rel="canonical" href="https://aqaratkemet.com/pay.html"><link rel="icon" href="/ankh.png">
+<style>
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#0b1530;color:#eef1f8;line-height:1.7}
+.w{max-width:680px;margin:0 auto;padding:18px}
+a{color:#f3d27a}h1{color:#f3d27a;font-size:24px;margin:8px 0}h2{font-size:18px;color:#f3d27a;margin:0 0 8px}
+.card{background:#14214a;border:1px solid #2a3a6e;border-radius:14px;padding:16px;margin:14px 0}
+.pk{display:grid;gap:10px}.pk div{background:#0f1b3d;border-radius:10px;padding:10px 12px}.pk b{color:#f3d27a}
+ol{padding-inline-start:20px;margin:0}li{margin:6px 0}
+.pay{display:grid;gap:10px;margin-top:10px}.m{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0f1b3d;border-radius:10px;padding:10px 12px;flex-wrap:wrap}
+.m span{direction:ltr;font-weight:700;letter-spacing:.5px}.cp{background:#6b5a2e;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-family:inherit;cursor:pointer}
+label{display:block;margin:8px 0 4px}input,select{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #2a3a6e;background:#0f1b3d;color:#fff;font-family:inherit;font-size:15px}
+.go{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:12px;margin-top:12px}
+.note{font-size:13px;color:#b9c2dc}
+</style></head><body><div class="w">
+<a href="/">← الرجوع لعقارات كيميت</a>
+<h1>أعلن معانا على عقارات كيميت</h1>
+<p>عشان تعلن لازم يكون ليك حساب على الموقع. لو معندكش، اعمل حساب من زرار «حسابي» في الصفحة الرئيسية الأول.</p>
+
+<div class="card"><h2>الباقات</h2><div class="pk">
+<div><b>إعلان مميز</b><br>إعلانك يظهر فوق في الموقع بشارة «مميز»، ولازم يكون ليه صور حقيقية أو إعلان متصمم.</div>
+<div><b>مساحة إعلانية</b><br>مكان ثابت في الصفحة الرئيسية (صف A أو B أو C أو المساحات الطولية).</div>
+<div><b>باقة المطورين</b><br>لوجو شركتك في قايمة المطورين، وإعلاناتك في الشريط المتحرك.</div>
+</div><p class="note">السعر والمدة بيتأكدوا معاك على واتساب قبل ما تدفع.</p></div>
+
+<div class="card"><h2>خطوات الدفع</h2><ol>
+<li>ابعتلنا واتساب بالباقة اللي عايزها واسم المستخدم بتاعك، وهنأكدلك السعر.</li>
+<li>حوّل المبلغ بانستاباي أو فودافون كاش.</li>
+<li>ابعت صورة التحويل واسم المستخدم على نفس المحادثة.</li>
+<li>بنراجع التحويل ونفعّل إعلانك، ونبعتلك تأكيد.</li>
+</ol>
+<div class="pay" id="pay"></div>
+<p class="note" id="tax" hidden>متاح فاتورة ضريبية لو محتاجها، اطلبها على واتساب.</p></div>
+
+<div class="card"><h2>ابعتلنا</h2>
+<label>اسم المستخدم على الموقع<input id="un" placeholder="مثلاً: islam1001" dir="ltr"></label>
+<label>الباقة<select id="pk"><option>إعلان مميز</option><option>مساحة إعلانية</option><option>باقة المطورين</option></select></label>
+<a class="go" id="go" target="_blank" rel="noopener" href="https://wa.me/201096666295">ابعت واتساب</a>
+<p class="note">المحادثة بتكون مع سليم، مساعد المتابعة الذكي (AI) بتاع عقارات كيميت، وفريقنا بيراجع التحويل ويفعّل الإعلان.</p></div>
+</div>
+<script>
+/* بيانات التحويل: تتملا لما تتأكد. لو فاضية، بيانات التحويل بتوصل على واتساب */
+var INSTAPAY='mahmoudsalemnbe@instapay',INSTAPAY_LINK='https://ipn.eg/S/mahmoudsalemnbe/instapay/9khVEO',VODAFONE_CASH='',SHOW_TAX=false;
+var P=document.getElementById('pay');
+function row(n,v){var d=document.createElement('div');d.className='m';d.innerHTML='<b>'+n+'</b><span>'+v+'</span><button class="cp" type="button">نسخ</button>';d.querySelector('button').onclick=function(){var b=this;navigator.clipboard.writeText(v).then(function(){b.textContent='اتنسخ ✓'},function(){})};P.appendChild(d)}
+if(INSTAPAY)row('انستاباي',INSTAPAY);if(INSTAPAY_LINK){var a=document.createElement('a');a.className='go';a.style.background='#5b2d8e';a.style.marginTop='0';a.target='_blank';a.rel='noopener';a.href=INSTAPAY_LINK;a.textContent='ادفع بانستاباي من الموبايل';P.appendChild(a)}if(VODAFONE_CASH)row('فودافون كاش',VODAFONE_CASH);
+if(INSTAPAY&&!VODAFONE_CASH){var n=document.createElement('div');n.className='m';n.innerHTML='<b>فودافون كاش: الرقم بيوصلك على واتساب لو محتاجه.</b>';P.appendChild(n)}if(!INSTAPAY&&!VODAFONE_CASH)P.innerHTML='<div class="m"><b>بيانات التحويل بتوصلك على واتساب بعد تأكيد السعر.</b></div>';
+if(SHOW_TAX)document.getElementById('tax').hidden=false;
+function upd(){var u=document.getElementById('un').value.trim(),k=document.getElementById('pk').value;document.getElementById('go').href='https://wa.me/201096666295?text='+encodeURIComponent('أهلاً، عايز أعلن على عقارات كيميت\nالباقة: '+k+(u?'\nاسم المستخدم: '+u:''))}
+document.getElementById('un').oninput=upd;document.getElementById('pk').onchange=upd;upd();
+</script></body></html>
