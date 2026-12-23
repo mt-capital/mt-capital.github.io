@@ -331,15 +331,15 @@ function leadHTML(l){
  const si=ST.indexOf(l.status),[dc,dt]=dueTxt(l),isOpen=open.has(l.n);
  const cls='st'+si+(late(l)?' late':l.status==='اتقفلت'?' won':l.status==='مش مناسب'?' dead':'');
  let h=`<article class="lead ${cls}" data-n="${l.n}"><button class="lh" data-tog="${l.n}" aria-expanded="${isOpen}"><div class="num">${l.n}</div><div style="flex:1">
-<div class="row" style="justify-content:space-between"><span class="pill s${si}">${esc(l.status)}</span><span class="due ${dc}">${esc(dt)}</span></div>
-<div class="tt">${l.kind==='عرض'?'عرض: ':''}${esc(l.title)}</div>
+<div class="row" style="justify-content:space-between"><span class="pill s${si}">${esc(l.status)}</span>${l.party?` <span class="pill" style="background:${l.party==='بروكر'?'#5a3d0c':'#0f4a3a'}">${esc(l.party)}</span>`:''}<span class="due ${dc}">${esc(dt)}</span></div>
+<div class="tt">${l.dup_of?'<b style="color:var(--red)">مكرر من #'+l.dup_of+'</b> ':''}${l.kind==='عرض'?'عرض: ':''}${esc(l.title)}</div>
 <div class="mt">${[l.code,l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${me.admin?' · <b style="color:var(--gold2)">'+esc(agName(l.agent_key))+((l.shared_with||[]).length?' + '+(l.shared_with||[]).map(agName).map(esc).join(' + '):'')+'</b>':(l.agent_key!==me.key?' · <b style="color:var(--gold2)">مشترك مع '+esc(agName(l.agent_key))+'</b>':((l.shared_with||[]).length?' · <b style="color:var(--gold2)">مشترك مع '+(l.shared_with||[]).map(agName).map(esc).join(' و')+'</b>':''))}</div></div></button>`;
  if(isOpen){
   const ph=phones(l.owner);
   const ms=(l.matches||[]).map(m=>{const p=phones(m.phone);return `<div class="m">${m.code?'<b>'+esc(m.code)+'</b> ':''}${esc(m.title)}${m.price?' – '+esc(m.price):''}<div class="row" style="margin-top:4px">${p.map(callBtns).join(' ')}${safeUrl(m.link)?` <a class="cb" href="${esc(safeUrl(m.link))}">${/aqaratkemet/.test(m.link)?'صفحة الوحدة':'البوست'}</a>`:''}</div></div>`}).join('')||'<div class="m">'+(en()?'No units with this lead.':'مفيش وحدات مع الطلب ده.')+'</div>';
   const lg=(l.log||[]).slice().reverse().map(a=>`<li>${esc(fmt(a.at))}: ${esc(a.status?SL(a.status):(en()?'Note':'ملاحظة'))}${a.by?' ('+esc(a.by)+')':''}${a.note?' – '+esc(a.note):''}</li>`).join('');
   h+=`<div class="body">
-<div class="box"><h4>${l.kind==='عرض'?'صاحب العرض':'صاحب الطلب'}</h4><div>${esc(l.owner||'من غير رقم')}</div><div class="row" style="margin-top:6px">${ph.map(callBtns).join(' ')}${safeUrl(l.post)?` <a class="cb" href="${esc(safeUrl(l.post))}">البوست</a>`:''}</div>${l.notes?'<div class="mt" style="margin-top:6px">'+esc(l.notes)+'</div>':''}</div>
+<div class="box"><h4>${l.kind==='عرض'?'صاحب العرض':'صاحب الطلب'}</h4><div>${esc(l.owner||'من غير رقم')}</div><div class="row" style="margin-top:6px">${ph.map(callBtns).join(' ')}${safeUrl(l.post)?` <a class="cb" href="${esc(safeUrl(l.post))}">البوست</a>`:''}</div>${l.notes?'<div class="mt" style="margin-top:6px">'+esc(l.notes)+'</div>':''}<div class="row" style="margin-top:8px"><span class="mt">${l.kind==='عرض'?'المعلن':'الطالب'}:</span> ${['مباشر','بروكر'].map(x=>`<button class="cb" data-party="${x}" data-pn="${l.n}" style="${l.party===x?'background:var(--gold);color:#0b1a33':''}">${x==='مباشر'?'مالك / مشتري مباشر':'بروكر'}</button>`).join(' ')}</div>${(()=>{const o=data.leads.filter(x=>x.n!==l.n&&ph.some(p=>phones(x.owner).includes(p)));return o.length?'<div class="mt" style="margin-top:8px">طلبات تانية لنفس الرقم:</div><div class="row" style="margin-top:4px">'+o.map(x=>`<button class="cb" data-goto="${x.n}">#${x.n} ${esc(String(x.title).slice(0,28))}</button>`).join(' ')+'</div>':''})()}</div>
 <div class="box"><h4>${l.kind==='عرض'?'الطلبات المناسبة':'الوحدات المناسبة'} (${(l.matches||[]).length})</h4>${ms}</div>
 <div class="box"><h4>سجّل اللي حصل</h4><textarea data-note="${l.n}" maxlength="1000" placeholder="ملاحظة (اختياري) قبل ما تدوس"></textarea>
 <div class="acts">${ST.slice(1).map((s,i)=>`<button class="ab a${i+1}${s===l.status?' on':''}" data-st="${s}" data-n="${l.n}">${s}</button>`).join('')}<button class="ab" data-st="" data-n="${l.n}">ملاحظة بس</button></div>
@@ -482,6 +482,9 @@ document.addEventListener('click',async e=>{
   try{const r=await rpc('crm_update',{p_token:tok,p_n:n,p_status:st,p_note:note||null,p_follow:null});
    if(r.ok){toast(st?'اتسجل: '+st:'الملاحظة اتسجلت');await load()}else if(r.error==='auth'){load()}else toast('ماتسجلش، جرّب تاني')}
   catch(err){toast('مفيش نت، ماتسجلش')}
+  t.disabled=false;return}
+ if(t.dataset.party&&t.dataset.pn){const n=+t.dataset.pn,l=data.leads.find(x=>x.n===n),v=l&&l.party===t.dataset.party?null:t.dataset.party;t.disabled=true;
+  try{const r=await rpc('crm_set_party',{p_token:tok,p_n:n,p_party:v});if(r.ok){l.party=v;toast(v?'اتسجل: '+v:'اتشال النوع');const el=t.closest('.lead');el.outerHTML=leadHTML(l)}else toast('ماتسجلش، جرّب تاني')}catch(err){toast('مفيش نت')}
   t.disabled=false;return}
  if(t.dataset.assign){const n=+t.dataset.assign,sel=document.querySelector(`[data-asg="${n}"]`);if(!sel)return;t.disabled=true;
   try{const r=await rpc('crm_assign',{p_token:tok,p_n:n,p_agent:sel.value});if(r.ok){toast('الطلب اتحوّل لـ '+agName(sel.value));await load()}else toast('ماتحوّلش، جرّب تاني')}catch(err){toast('مفيش نت')}
