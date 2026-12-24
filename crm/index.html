@@ -178,7 +178,7 @@ html[data-theme=light] header .ib{background:#0b234d;color:#f7f3ea;border-color:
 <div id="tam"></div>
 <div class="kpis" id="kpis"></div>
 <div class="tabs" id="filters"></div>
-<input class="search" id="q" type="search" placeholder="دوّر برقم الطلب أو تليفون أو منطقة" aria-label="بحث">
+<input class="search" id="q" type="search" placeholder="دوّر برقم التليفون أو رقم الطلب أو المنطقة" aria-label="بحث">
 <div id="list"></div>
 </div>
 <div id="vTeam" class="hide"></div>
@@ -221,7 +221,7 @@ const NMx=x=>en()?(NE[x]||x):x;
 const EN={'متابعة طلبات الفريق':'Team lead follow-up','تحديث':'Refresh','إزاي أستخدمه':'How to use','خروج':'Log out',
 'افتح اللينك الخاص بيك اللي جالك على واتساب، وهتدخل على طول.':"Open your personal link from WhatsApp and you're in.",
 'أو اختار اسمك واكتب الرقم السري':'Or pick your name and enter your PIN','بيحمّل…':'Loading…','الرقم السري':'PIN','دخول':'Log in',
-'دوّر برقم الطلب أو تليفون أو منطقة':'Search by lead number, phone or area','بحث':'Search',
+'دوّر برقم التليفون أو رقم الطلب أو المنطقة':'Search by phone, lead number or area','بحث':'Search',
 'إزاي أستخدم MT Capital CRM':'How to use MT Capital CRM','1. افتح اللينك':'1. Open the link',
 'دوس على اللينك الخاص بيك اللي جالك على واتساب. هتدخل على طول من غير رقم سري، والموبايل هيفتكرك.':"Tap your personal link from WhatsApp. You'll be logged in without a PIN, and your phone will remember you.",
 '2. حطه على الشاشة':'2. Add it to your home screen',
@@ -238,7 +238,7 @@ const EN={'متابعة طلبات الفريق':'Team lead follow-up','تحدي
 'اتقفل الدخول ربع ساعة بسبب محاولات غلط كتير. كلّم محمود.':'Login locked for 15 minutes after too many wrong tries. Contact Mahmoud.','الرقم السري غلط':'Wrong PIN',
 'مفيش نت، المعروض آخر نسخة':'No connection, showing the last saved copy','واتساب':'WhatsApp','صفحة الوحدة':'Unit page','البوست':'Post',
 'مفيش وحدات مع الطلب ده.':'No units with this lead.','صاحب العرض':'Listing owner','صاحب الطلب':'Client','من غير رقم':'No number',
-'سجّل اللي حصل':'Record what happened','ملاحظة (اختياري) قبل ما تدوس':'Note (optional) before you tap','ميعاد متابعة':'Follow-up time','حفظ':'Save',
+'سجّل اللي حصل':'Record what happened','ملاحظة (اختياري) قبل ما تدوس':'Note (optional) before you tap','ميعاد متابعة':'Follow-up time','ميعاد متابعة (اختياري)':'Follow-up time (optional)','حفظ':'Save',
 'حوّل الطلب لحد تاني':'Reassign this lead','حوّل':'Reassign','السجل':'History','محتاج اتصال':'Needs a call','عدّى ميعاده':'Overdue','اتقفل':'Closed',
 'متأخر':'Overdue','شغال':'In progress','مقفول':'Done','الكل':'All','كل الفريق':'Whole team','مفيش طلبات هنا.':'No leads here.','مفتوح':'Open','طلباته':'Leads',
 'وصله':'Received','اتصل':'Called','تحويل':'Conversion','مفيش طلبات عليه لسه.':'No leads yet.','النهارده':'Today','الأسبوع ده':'This week','الشهر ده':'This month',
@@ -343,7 +343,7 @@ function leadHTML(l){
 <div class="box"><h4>${l.kind==='عرض'?'الطلبات المناسبة':'الوحدات المناسبة'} (${(l.matches||[]).length})</h4>${ms}</div>
 <div class="box"><h4>سجّل اللي حصل</h4><textarea data-note="${l.n}" maxlength="1000" placeholder="ملاحظة (اختياري) قبل ما تدوس"></textarea>
 <div class="acts">${ST.slice(1).map((s,i)=>`<button class="ab a${i+1}${s===l.status?' on':''}" data-st="${s}" data-n="${l.n}">${s}</button>`).join('')}<button class="ab" data-st="" data-n="${l.n}">ملاحظة بس</button></div>
-<div class="fu"><label class="mt" for="fu${l.n}">ميعاد متابعة</label><input id="fu${l.n}" type="datetime-local" data-fu="${l.n}"><button class="cb" data-fusave="${l.n}">حفظ</button></div></div>
+${closed(l)?'':`<div class="fu"><label class="mt" for="fu${l.n}">ميعاد متابعة (اختياري)</label><input id="fu${l.n}" type="datetime-local" data-fu="${l.n}"><button class="cb" data-fusave="${l.n}">حفظ</button></div>`}</div>
 ${me.admin?`<div class="box"><h4>حوّل الطلب لحد تاني</h4><div class="fu"><select data-asg="${l.n}" style="flex:1;background:#021230;border:1px solid var(--line);border-radius:10px;padding:8px;min-height:44px">${data.agents.map(g=>`<option value="${esc(g.key)}"${g.key===l.agent_key?' selected':''}>${esc(NMx(g.name))}</option>`).join('')}</select><button class="cb" data-assign="${l.n}">حوّل</button></div></div>`:''}
 <div class="box"><h4>السجل</h4><ul class="log">${lg}</ul></div></div>`;
  }
@@ -359,8 +359,10 @@ function renderList(){
  let ag='';if(me.admin)ag=`<button class="tab${agentF===''?' on':''}" data-ag="">كل الفريق</button>`+data.agents.map(x=>`<button class="tab${agentF===x.key?' on':''}" data-ag="${esc(x.key)}">${esc(NMx(x.name))}</button>`).join('');
  $('filters').innerHTML=(ag?ag+'<span style="flex:none;width:8px"></span>':'')+F.map(([k,t])=>`<button class="tab${filt===k?' on':''}" data-f="${k}">${t} <small>${c[k]}</small></button>`).join('');
  const q=$('q').value.trim();
- let v=a.filter(l=>filt==='all'||(filt==='need'&&l.status==='جديد')||(filt==='late'&&late(l))||(filt==='work'&&!closed(l)&&l.status!=='جديد')||(filt==='done'&&closed(l)));
- if(q)v=v.filter(l=>[l.n,l.code,l.title,l.area,l.owner,(l.matches||[]).map(m=>m.code+' '+m.phone).join(' ')].join(' ').includes(q));
+ let v=q?a.slice():a.filter(l=>filt==='all'||(filt==='need'&&l.status==='جديد')||(filt==='late'&&late(l))||(filt==='work'&&!closed(l)&&l.status!=='جديد')||(filt==='done'&&closed(l)));
+ if(q){const qd=q.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''),qn=qd.replace(/^(00)?20(?=1)/,'0');
+  v=v.filter(l=>{const t=[l.n,l.code,l.title,l.area,l.owner,(l.matches||[]).map(m=>m.code+' '+m.phone).join(' ')].join(' ');if(t.includes(q))return true;
+   if(qn.length<4)return false;const d=String(l.owner||'').replace(/\D/g,' ').split(/\s+/).join('')+' '+String(l.owner||'').replace(/\D/g,'');const dn=d.replace(/(^|\s)20(?=1)/g,'$10');return d.includes(qn)||dn.includes(qn)||dn.includes(qn.replace(/^0/,''))})}
  v.sort((x,y)=>(late(y)-late(x))||(x.n-y.n));
  $('list').innerHTML=v.length?v.map(leadHTML).join(''):'<div class="empty">مفيش طلبات هنا.</div>';
 }
