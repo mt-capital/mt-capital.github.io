@@ -94,13 +94,13 @@ html.dk .chip.on,html.dk .dd .tabs button.on,html.dk .dd2 .row .chip.on,html.dk 
 </style>
 <!-- ===== ركن الوظائف: الإعلان الجديد = article.jb جديد جوه #jobsL (سطر واحد، من غير أرقام) ===== -->
 <style>
-.jobs{max-width:760px;margin:10px auto;padding:0 16px;scroll-margin-top:90px}
+.jobs{max-width:920px;margin:10px auto;padding:0 16px;scroll-margin-top:90px}
 .jobs .jw{background:linear-gradient(135deg,#141a33,#24305a);color:#fff;border:1.5px solid #d4a537;border-radius:14px;padding:6px 8px 4px;box-shadow:0 6px 18px #0d102033;position:relative;overflow:hidden}
 .jobs .jw:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#f3d27a22 50%,transparent 65%);transform:translateX(-100%);animation:jsh 4s ease-in-out infinite;pointer-events:none}
 @keyframes jsh{60%,100%{transform:translateX(100%)}}
 .jobs .jb{display:flex;align-items:center;gap:10px;min-height:40px}
 .jobs h2{flex:none;margin:0;font:800 14px/1 Cairo,sans-serif;background:linear-gradient(135deg,#f3d27a,#d4a537);color:#141a33;padding:7px 12px;border-radius:999px;white-space:nowrap}
-.jobs .jt{flex:1;min-width:0;font:700 15px/1.4 Cairo,sans-serif;margin:0}
+.jobs .jt{flex:1;min-width:0;font:700 15px/1.4 Cairo,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jobs .jt b{color:#f3d27a;font-weight:800}
 .jobs .jt span{color:#c9cde0;font-weight:600}
 .jobs a{text-decoration:none;font-family:Cairo,sans-serif}
@@ -108,7 +108,7 @@ html.dk .chip.on,html.dk .dd .tabs button.on,html.dk .dd2 .row .chip.on,html.dk 
 @keyframes jpl{0%,100%{box-shadow:0 0 0 0 #1faa5966}50%{box-shadow:0 0 0 6px #1faa5900}}
 .jobs .jad{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px dashed #d4a53766;margin-top:4px;padding-top:3px;font:600 12px/1.6 Cairo,sans-serif;color:#c9cde0}
 .jobs .jad a{color:#f3d27a;font-weight:800;text-decoration:underline}
-@media(max-width:600px){.jobs{margin:8px auto;padding:0 10px}.jobs .jb{flex-wrap:wrap;gap:6px 8px}.jobs h2{font-size:12px;padding:6px 10px}.jobs .jt{font-size:13px;flex-basis:0}.jobs .ap{width:100%;justify-content:center;padding:8px;font-size:13px}.jobs .jad{font-size:11px}}
+@media(max-width:600px){.jobs{margin:8px auto;padding:0 10px}.jobs .jb{flex-wrap:wrap;gap:6px 8px}.jobs h2{font-size:12px;padding:6px 10px}.jobs .jt{font-size:13px;flex-basis:0;white-space:normal}.jobs .ap{width:100%;justify-content:center;padding:8px;font-size:13px}.jobs .jad{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.jobs .jw:before,.jobs .ap{animation:none}}
 </style>
 <section class="jobs" id="jobs" aria-labelledby="jobsH"><div class="jw"><div id="jobsL">
