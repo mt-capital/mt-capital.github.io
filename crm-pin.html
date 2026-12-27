@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#03183b">
+<title>MT Capital CRM – تغيير الرقم السري</title>
+<link rel="icon" href="/crm/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#021330;color:#f7f3ea;font:17px/1.6 Cairo,Tahoma,"Segoe UI",sans-serif;padding:28px 18px}
+main{max-width:400px;margin:auto}
+img{display:block;width:210px;max-width:70%;height:auto;margin:0 auto 18px}
+h1{font-size:25px;line-height:1.3;margin:0 0 6px;text-align:center}
+p{margin:0 0 16px;color:#a6b0c4;text-align:center}
+label{display:block;margin:14px 0 5px;font-weight:700}
+input,select{width:100%;min-height:54px;background:#0a2149;color:#f7f3ea;border:2px solid #1d3868;border-radius:14px;padding:8px 14px;font:inherit}
+input{text-align:center;font-size:26px;letter-spacing:8px;direction:ltr}
+input:focus,select:focus{outline:0;border-color:#d9aa62}
+button,.go{display:block;width:100%;min-height:54px;margin-top:20px;border:0;border-radius:14px;background:#d9aa62;color:#0b1a33;font:700 18px/54px Cairo,Tahoma,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.6}
+.err{min-height:28px;margin-top:12px;color:#ff8d80;text-align:center;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<img src="/crm/logo-lockup.webp" width="600" height="339" alt="MT Capital">
+<section id="wait"><p>ثانية واحدة…</p></section>
+
+<form id="login" hidden>
+<h1>ادخل على حسابك الأول</h1>
+<p>أو افتح اللينك الخاص بيك بتاع الـCRM، وارجع هنا تاني.</p>
+<label for="who">اسمك</label>
+<select id="who"></select>
+<label for="old">الرقم السري الحالي</label>
+<input id="old" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
+<button>كمّل</button>
+<div class="err" role="alert"></div>
+</form>
+
+<form id="change" hidden>
+<h1>أهلاً <span id="nm"></span></h1>
+<p>اختار رقم سري جديد من 6 أرقام، وما تديهوش لحد.</p>
+<label for="n1">الرقم السري الجديد</label>
+<input id="n1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+<label for="n2">اكتبه تاني</label>
+<input id="n2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+<button>احفظ</button>
+<div class="err" role="alert"></div>
+</form>
+
+<section id="done" hidden>
+<h1>تم، الرقم السري اتغيّر</h1>
+<p>من دلوقتي ادخل على الـCRM بالرقم الجديد.</p>
+<a class="go" href="/crm/">افتح الـCRM</a>
+</section>
+</main>
+<script>
+{
+const API='https://tblzzsmzrdhrecmitbap.supabase.co/rest/v1/rpc/',KEY='sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe';
+const $=i=>document.getElementById(i);
+const rpc=async(f,b)=>{const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(b||{})});if(!r.ok)throw Error(r.status);return r.json()};
+const show=id=>['wait','login','change','done'].forEach(x=>$(x).hidden=x!==id);
+const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).trim();
+const NET='مفيش نت. جرّب تاني.';
+let tok=null;try{tok=localStorage.getItem('mtcrm_t')}catch(e){}
+const err=(f,t)=>$(f).querySelector('.err').textContent=t;
+async function login(msg){
+  tok=null;show('login');if(msg)err('login',msg);
+  try{const a=await rpc('crm_agent_names');$('who').replaceChildren(new Option('اختار اسمك',''),...a.map(x=>new Option(x.name,x.key)))}catch(e){err('login',NET)}
+}
+async function start(){
+  if(!tok)return login();
+  try{const r=await rpc('crm_me',{p_token:tok});if(r.error)return login();$('nm').textContent=r.name;show('change')}
+  catch(e){login(NET)}
+}
+const run=(id,fn)=>$(id).addEventListener('submit',async e=>{e.preventDefault();const b=$(id).querySelector('button');err(id,'');b.disabled=true;try{await fn()}catch(x){err(id,NET)}b.disabled=false});
+run('login',async()=>{
+  const k=$('who').value,p=digits($('old').value);
+  if(!k)return err('login','اختار اسمك الأول');
+  if(!/^\d{6}$/.test(p))return err('login','الرقم السري 6 أرقام');
+  const r=await rpc('crm_login',{p_agent:k,p_pin:p});$('old').value='';
+  if(r.token){tok=r.token;try{localStorage.setItem('mtcrm_t',tok)}catch(e){}return start()}
+  err('login',r.error==='locked'?'الدخول اتقفل ربع ساعة بسبب محاولات غلط كتير.':'الرقم السري غلط');
+});
+run('change',async()=>{
+  const a=digits($('n1').value),b=digits($('n2').value);
+  if(!/^\d{6}$/.test(a))return err('change','لازم 6 أرقام');
+  if(a!==b)return err('change','الرقمين مش زي بعض');
+  const r=await rpc('crm_set_pin',{p_token:tok,p_new:a});
+  if(r.ok){$('n1').value=$('n2').value='';return show('done')}
+  if(r.error==='auth')return login('ادخل تاني وكمّل');
+  err('change',{weak:'الرقم ده سهل يتخمّن، اختار غيره',same:'ده نفس الرقم القديم، اختار غيره'}[r.error]||'لازم 6 أرقام');
+});
+start();
+}
+</script>
+</body>
+</html>
