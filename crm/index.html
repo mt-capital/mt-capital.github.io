@@ -287,7 +287,7 @@ const fmt=x=>x?new Date(x).toLocaleString(en()?'en-GB':'ar-EG-u-nu-latn',{timeZo
 const dur=ms=>{const h=Math.abs(ms)/36e5;return h<1?Math.max(1,Math.round(h*60))+(en()?' min':' دقيقة'):h<48?Math.round(h)+(en()?' h':' ساعة'):Math.round(h/24)+(en()?' days':' يوم')};
 const isReq=l=>l.kind!=='عرض';
 const touchT=l=>T(l.touch_at||l.claimed_at||l.sent_at);
-const pooled=l=>isReq(l)&&!l.claimed_by&&!(l.status==='اتقفلت'||l.status==='مش مناسب');
+const pooled=l=>isReq(l)&&!l.claimed_by&&!l.dup_of&&!(l.status==='اتقفلت'||l.status==='مش مناسب');
 const late=l=>isReq(l)?(!!l.claimed_by&&!(l.status==='اتقفلت'||l.status==='مش مناسب')&&now()-touchT(l)>864e5):((l.status==='جديد'&&now()>T(l.call_due))||(l.status==='اتصلت'&&now()>T(l.final_due)));
 const isRent=l=>/إيجار|ايجار|للايجار|شهري/.test((l.title||'')+' '+(l.budget||''));
 const partyPill=l=>l.party==='مباشر'?'<span class="pl dir">مباشر</span>':l.party==='بروكر'?'<span class="pl brk">بروكر</span>':'<span class="pl unk">مباشر/بروكر؟</span>';
