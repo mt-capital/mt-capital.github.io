@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#021330">
+<title>المطورين – MT Capital CRM</title>
+<link rel="icon" href="/crm/icon-192.png">
+<style>
+:root{--bg:#021330;--card:#0a2149;--card2:#0e2a58;--ink:#f7f3ea;--mut:#a6b0c4;--line:#1d3868;--gold:#d9aa62;--gold2:#f3d38a;--red:#ff6b5b;--green:#3fd18a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Tahoma,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+a{color:var(--gold2)}
+button,input{font:inherit;color:var(--ink)}
+.hide{display:none!important}
+header{position:sticky;top:0;z-index:5;background:#010d22;border-bottom:1px solid var(--line);padding:8px 12px}
+.top{display:flex;align-items:center;gap:8px}
+.top h1{font-size:18px;margin:0;flex:1}.top h1 b{color:var(--gold)}
+.ib{background:#0b234d;border:1px solid #2a4170;border-radius:12px;min-height:40px;padding:4px 12px;color:var(--ink);font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.q{width:100%;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px}
+.chip{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px}
+.chip.on{background:var(--gold);color:#0b1a33;border-color:var(--gold);font-weight:700}
+main{max-width:760px;margin:0 auto;padding:10px 12px 40px}
+.cnt{color:var(--mut);font-size:13px;margin:4px 2px 8px}
+.dev{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.dh{display:flex;gap:10px;align-items:center;padding:10px;width:100%;background:none;border:0;text-align:right}
+.lg{width:46px;height:46px;flex:none;border-radius:10px;background:#fff;object-fit:contain}
+.ini{width:46px;height:46px;flex:none;border-radius:10px;background:var(--card2);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.dn{flex:1}.dn b{display:block;font-size:16px}.dn small{color:var(--mut);display:block;font-size:12.5px;line-height:1.45}
+.tag{display:inline-block;background:var(--card2);border-radius:999px;padding:1px 8px;font-size:11.5px;color:var(--mut);margin:3px 0 0 4px}
+.tag.big{color:#0b1a33;background:var(--gold2)}
+.arw{color:var(--mut);font-size:18px}
+.db{padding:0 12px 12px;border-top:1px solid var(--line)}
+.db h3{font-size:14px;color:var(--gold);margin:12px 0 6px}
+.of{background:var(--card2);border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.of b{display:block}.of .pr{color:var(--gold2);font-weight:700}
+.of ul{margin:4px 0;padding-inline-start:18px}
+.src{color:var(--mut);font-size:11.5px}
+.ct{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ct:last-child{border-bottom:0}
+.ct .n{flex:1}
+.cb{min-width:40px;min-height:36px;border-radius:10px;border:1px solid #2a4170;background:#0b234d;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;color:var(--ink);padding:0 8px}
+.cb.wa{background:#0f3d2a;border-color:#1f6b48}
+.unk{color:var(--mut)}
+.msg{text-align:center;margin:50px 12px;color:var(--mut)}
+.msg b{display:block;color:var(--ink);font-size:18px;margin-bottom:8px}
+.more{width:100%;background:none;border:1px dashed var(--line);border-radius:10px;min-height:38px;color:var(--gold2)}
+.login{max-width:380px;margin:30px auto;text-align:center}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.nm{background:var(--card);border:2px solid var(--line);border-radius:14px;min-height:50px;font-weight:700}
+.nm.on{border-color:var(--gold);color:var(--gold)}
+.pin{width:100%;text-align:center;font-size:26px;letter-spacing:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px}
+.big{width:100%;margin-top:12px;background:var(--gold);color:#0b1a33;border:0;border-radius:14px;min-height:52px;font-weight:800;font-size:17px}
+.err{color:var(--red);min-height:24px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><h1><b>MT Capital</b> · المطورين</h1><button class="ib hide" id="bOut">خروج</button></div>
+<div id="tools" class="hide"><input class="q" id="q" type="search" placeholder="دوّر بالاسم أو المشروع أو المنطقة أو رقم…" aria-label="بحث">
+<div class="chips" id="areas"></div></div>
+</header>
+<main>
+<div id="msg" class="msg">بيحمّل…</div>
+<section id="vLogin" class="login hide">
+<h2 style="margin:0">صفحة المطورين للفريق</h2>
+<div class="src" style="font-size:14px;margin-top:6px">اكتب كود الفريق مرة واحدة، والموبايل هيفتكره</div>
+<input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" aria-label="كود الفريق" style="margin-top:16px">
+<button class="big" id="bLogin">دخول</button>
+<div class="err" id="lErr"></div>
+</section>
+<div id="cnt" class="cnt"></div>
+<div id="list"></div>
+</main>
+<script>
+const API='https://tblzzsmzrdhrecmitbap.supabase.co/rest/v1/rpc/'
+const KEY='sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe'
+const $=id=>document.getElementById(id)
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const norm=s=>String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').replace(/\s+/g,' ')
+const digits=s=>String(s||'').replace(/\D/g,'')
+let DEVS=[],AREA='',OPEN=new Set()
+function waNum(p){let d=digits(p);if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0'))d='2'+d;return d.length>=11?d:''}
+function contactRow(c){
+  const ok=/\d{8}/.test(digits(c.phone)),w=waNum(c.phone)
+  return `<div class="ct"><div class="n"><b>${esc(c.name)}</b> <span dir="ltr">${esc(ok?c.phone:(c.phone||'مش ظاهر'))}</span><div class="src">${esc(c.role||'')} · ${esc(c.src)} · ${esc(c.date)}</div></div>${ok?`<a class="cb" href="tel:${esc(digits(c.phone))}" aria-label="اتصال">اتصال</a>${w?`<a class="cb wa" href="https://wa.me/${w}" target="_blank" rel="noopener" aria-label="واتساب">واتساب</a>`:''}`:''}</div>`}
+function offerRow(o){
+  return `<div class="of"><b>${esc(o.title||'عرض')}</b>${o.where?`<div class="src">${esc(o.where)}</div>`:''}${o.price?`<div class="pr">${esc(o.price)}</div>`:''}${o.pay&&o.pay.length?`<ul>${o.pay.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<div class="src">${o.code?(o.live?`<a href="/u/${esc(o.code)}.html" target="_blank" rel="noopener">${esc(o.code)}</a>`:esc(o.code))+' · ':''}المصدر: ${esc(o.src)} · ${esc(o.date)}</div></div>`}
+function body(d){
+  const unk='<div class="unk">مش معروف لسه</div>'
+  let h=''
+  h+=`<h3>المشاريع</h3>${d.projects.length?`<div>${d.projects.map(esc).join(' · ')}</div>`:unk}`
+  h+=`<h3>المناطق</h3>${d.areas.length?`<div>${d.areas.map(esc).join(' · ')}</div>`:unk}`
+  const offs=d.offers||[]
+  h+=`<h3>العروض والأسعار وأنظمة السداد والتسليم (${offs.length})</h3>`
+  if(!offs.length)h+=`<div class="unk">مفيش عروض متسجلة عندنا. اسألوا في جروب المطور عن آخر عروضهم.</div>`
+  else{h+=offs.slice(0,4).map(offerRow).join('');if(offs.length>4)h+=`<div class="rest hide">${offs.slice(4).map(offerRow).join('')}</div><button class="more" data-more>اعرض الباقي (${offs.length-4})</button>`}
+  h+=`<h3>العمولة</h3>${d.commission&&d.commission.length?d.commission.map(c=>`<div>${esc(c.text)}<div class="src">المصدر: ${esc(c.src)} · ${esc(c.date)}</div></div>`).join(''):'<div class="unk">مش معروفة. اسألوا المطور واكتبوها لمحمود.</div>'}`
+  h+=`<h3>التواصل</h3>`
+  if(d.groups&&d.groups.length)h+=`<div>جروب واتساب: <b>${d.groups.map(esc).join('، ')}</b></div>`
+  if(d.official&&d.official.length)h+=d.official.map(o=>`<div>${esc(o.text)}<div class="src">المصدر: ${esc(o.src)} · ${esc(o.date)}</div></div>`).join('')
+  h+=d.contacts&&d.contacts.length?d.contacts.map(contactRow).join(''):(d.groups&&d.groups.length||d.official&&d.official.length?'':unk)
+  if(d.notes&&d.notes.length)h+=`<h3>ملاحظات</h3>`+d.notes.map(n=>`<div>${esc(n.text)}<div class="src">المصدر: ${esc(n.src)} · ${esc(n.date)}</div></div>`).join('')
+  return h}
+function hay(d){return norm([d.name,d.line,d.projects.join(' '),d.areas.join(' '),(d.groups||[]).join(' '),(d.offers||[]).map(o=>[o.title,o.where,o.code].join(' ')).join(' '),(d.contacts||[]).map(c=>c.name+' '+digits(c.phone)).join(' ')].join(' '))}
+function render(){
+  const q=norm($('q').value.trim()),qd=digits($('q').value)
+  const L=DEVS.filter(d=>(!AREA||d.areas.includes(AREA))&&(!q||d._h.includes(q)||(qd.length>=4&&d._h.includes(qd))))
+  $('cnt').textContent=`${L.length} مطوّر`+(AREA?` في ${AREA}`:'')
+  $('list').innerHTML=L.map(d=>{const o=OPEN.has(d.slug),n=(d.offers||[]).length
+    const ini=esc(d.name.replace(/[^A-Za-z\u0600-\u06ff ]/g,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase())
+    return `<div class="dev" data-s="${esc(d.slug)}"><button class="dh" aria-expanded="${o}">${d.logo?`<img class="lg" src="/d/${esc(d.logo)}" alt="" loading="lazy" width="46" height="46">`:`<span class="ini">${ini}</span>`}<span class="dn"><b>${esc(d.name)}</b><small>${esc(d.line)}</small>${d.kind==='big'?'<span class="tag big">شركة كبيرة</span>':''}${d.areas.slice(0,3).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}<span class="tag">${n?n+' عرض':'مفيش عروض'}</span></span><span class="arw">${o?'▴':'▾'}</span></button>${o?`<div class="db">${body(d)}</div>`:''}</div>`}).join('')
+}
+function areas(){const c={};DEVS.forEach(d=>d.areas.forEach(a=>c[a]=(c[a]||0)+1))
+  const A=Object.keys(c).sort((a,b)=>c[b]-c[a])
+  $('areas').innerHTML=[`<button class="chip on" data-a="">الكل</button>`].concat(A.map(a=>`<button class="chip" data-a="${esc(a)}">${esc(a)} (${c[a]})</button>`)).join('')}
+$('areas').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;AREA=b.dataset.a;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()})
+$('list').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){m.previousElementSibling.classList.remove('hide');m.remove();return}
+  const h=e.target.closest('.dh');if(!h)return;const s=h.parentElement.dataset.s;OPEN.has(s)?OPEN.delete(s):OPEN.add(s);render()})
+$('q').addEventListener('input',render)
+function start(list){DEVS=list.map(d=>Object.assign(d,{_h:hay(d)}));$('msg').classList.add('hide');$('tools').classList.remove('hide');areas();render()}
+async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});return r.json()}
+const getK=()=>{try{return localStorage.getItem('mtdevs_k')||''}catch(e){return ''}}
+const setK=k=>{try{k?localStorage.setItem('mtdevs_k',k):localStorage.removeItem('mtdevs_k')}catch(e){}}
+function showLogin(err){$('msg').classList.add('hide');$('tools').classList.add('hide');$('bOut').classList.add('hide');$('list').innerHTML='';$('cnt').textContent='';$('vLogin').classList.remove('hide');$('lErr').textContent=err||''}
+async function openData(k,v){
+  const t=await (await fetch('data.txt?v='+(v||Date.now()),{cache:'no-cache'})).text()
+  const raw=Uint8Array.from(atob(t.trim()),c=>c.charCodeAt(0))
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g).map(h=>parseInt(h,16))),'AES-GCM',false,['decrypt'])
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12))
+  start(JSON.parse(new TextDecoder().decode(pt)));$('bOut').classList.remove('hide')}
+$('bLogin').addEventListener('click',async()=>{const c=$('pin').value.trim()
+  if(!/^\d{6}$/.test(c)){$('lErr').textContent='الكود 6 أرقام';return}
+  $('bLogin').disabled=true
+  try{const r=await rpc('crm_devs_unlock',{p_code:c})
+    if(r.k){setK(r.k);$('pin').value='';$('vLogin').classList.add('hide');$('msg').classList.remove('hide');$('msg').textContent='بيحمّل…';await openData(r.k,r.v)}
+    else $('lErr').textContent=r.error==='locked'?'الدخول اتقفل ربع ساعة بسبب محاولات غلط كتير.':'الكود غلط.'}
+  catch(e){$('lErr').textContent='مفيش نت. جرّب تاني.'}
+  $('bLogin').disabled=false})
+$('pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('bLogin').click()})
+$('bOut').addEventListener('click',()=>{setK('');showLogin()})
+async function load(){
+  if(window.__DEVS)return start(window.__DEVS)
+  const k=getK()
+  if(!k)return showLogin()
+  try{await openData(k)}catch(e){setK('');showLogin('الكود اتغيّر. اكتب الكود الجديد.')}
+}
+load()
+</script>
+</body>
+</html>
