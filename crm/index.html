@@ -59,6 +59,9 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 .tt{font-weight:700;line-height:1.45;margin-top:4px}
 .mt{color:var(--mut);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+html,body{overflow-x:hidden}.tt,.m,.mt,.box{overflow-wrap:anywhere}.pl.area{background:#24405f}.pl.noarea{background:#6b3b14}
+@media(max-width:420px){main{padding:10px 8px 40px}.lh{gap:8px;padding:12px 10px}.kp{padding:8px}.kp b{font-size:22px}.kp span{font-size:11px}.cb{padding:4px 10px;font-size:13px}.claim{font-size:15px;min-height:46px}.pl{font-size:11px;padding:2px 8px}.ab{min-height:50px;font-size:15px}}
+@media(min-width:900px){main{max-width:900px}}
 .pl{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;background:#3b4a66}.pl.dir{background:#0f4a3a}.pl.brk{background:#5a3d0c}.pl.ok{background:#1f6b3a}.pl.no{background:#7a2232}.pl.unk{background:#3b4a66}.pl.rent{background:#2a3f7a}
 .lead.pool{--sc:var(--gold2)}.claim{display:block;width:calc(100% - 24px);margin:0 12px 12px;min-height:48px;border:0;border-radius:12px;background:var(--gg);color:#0b1a33;font-weight:800;font-size:16px}
 .feed li{padding:6px 0;border-top:1px solid #1d3868;font-size:13px}.feed li:first-child{border:0}.feed{list-style:none;margin:0;padding:0}
@@ -159,7 +162,7 @@ html[data-theme=light] header .ib{background:#0b234d;color:#f7f3ea;border-color:
 <div class="brand"><span class="bt" dir="ltr"><span class="wm"><i>MT</i> CAPITAL</span><b>CRM</b></span><small id="who">متابعة طلبات الفريق</small></div>
 <span class="sp"></span>
 <button class="ib ic hide" id="bRefresh" aria-label="تحديث" title="تحديث">↻</button>
-<button class="ib ic" id="bLang" aria-label="English" title="English / عربي">EN</button>
+<button class="ib ic hide" id="bLang" aria-label="English" title="English / عربي">EN</button>
 <button class="ib ic" id="bTheme" aria-label="وضع النهار" title="نهار / ليل">☀</button>
 <button class="ib" id="bHelp">إزاي أستخدمه</button>
 <button class="ib hide" id="bOut">خروج</button>
@@ -218,7 +221,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
 let tok=null,me=null,data=null,open=new Set(),view='list',filt='need',agentF='',per='day',selName='',pf='',sureRel={};
 try{tok=localStorage.getItem('mtcrm_t')}catch(e){}
-let LANG='ar';try{LANG=localStorage.getItem('mtcrm_lang')==='en'?'en':'ar'}catch(e){}
+let LANG='ar';try{localStorage.removeItem('mtcrm_lang')}catch(e){}
 const en=()=>LANG==='en';
 const SLE={'جديد':'New','اتصلت':'Called','معاينة':'Viewing','تفاوض':'Negotiating','اتقفلت':'Closed','مش مناسب':'Not suitable'};
 const SL=x=>en()?(SLE[x]||x):x;
@@ -293,6 +296,7 @@ const isRent=l=>/إيجار|ايجار|للايجار|شهري/.test((l.title||'
 const partyPill=l=>l.party==='مباشر'?'<span class="pl dir">مباشر</span>':l.party==='بروكر'?'<span class="pl brk">بروكر</span>':'<span class="pl unk">مباشر/بروكر؟</span>';
 const readyTxt=l=>l.ready==='جاهز'?(l.party==='بروكر'?'اتأكد: بروكر موافق كل واحد بعميله':'اتأكد: مشتري مباشر'):l.ready==='مش جاهز'?'مش جاهز':'لسه ما اتأكدش';
 const readyPill=l=>!isReq(l)?'':'<span class="pl '+(l.ready==='جاهز'?'ok':l.ready==='مش جاهز'?'no':'unk')+'">'+readyTxt(l)+'</span>';
+const areaPill=l=>isReq(l)?(l.area&&String(l.area).trim()?'<span class="pl area">📍 '+esc(l.area)+'</span>':'<span class="pl noarea">📍 المنطقة مش محددة</span>'):'';
 const kindPill=l=>isReq(l)?(isRent(l)?'<span class="pl rent">إيجار</span>':'<span class="pl rent">شرا</span>'):'<span class="pl">عرض</span>';
 const closed=l=>l.status==='اتقفلت'||l.status==='مش مناسب';
 const phones=s=>String(s||'').match(/01\d{9}/g)||[];
@@ -349,12 +353,12 @@ function dueTxt(l){
 function callBtns(p){return `<a class="cb" href="tel:${p}">📞 ${p}</a> <a class="cb" href="${wa(p)}">واتساب</a>`}
 function leadHTML(l){
  const si=ST.indexOf(l.status),[dc,dt]=dueTxt(l),isOpen=open.has(l.n);
- if(pooled(l)&&!me.admin)return `<article class="lead pool" data-n="${l.n}"><div class="lh" style="cursor:default"><div class="num">${l.n}</div><div style="flex:1"><div class="row">${kindPill(l)} ${partyPill(l)} ${readyPill(l)}</div><div class="tt">${esc(l.title)}</div><div class="mt">${[l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="due ${dc}" style="margin-top:4px">${esc(dt)}</div></div></div>${l.ready==='جاهز'?`<button class="claim" data-claim="${l.n}">اسحب</button>`:`<div class="mt" style="margin:0 12px 12px">مستني تأكيد سليم، يتسحب بعد ما يتأكد</div>`}</article>`;
+ if(pooled(l)&&!me.admin)return `<article class="lead pool" data-n="${l.n}"><div class="lh" style="cursor:default"><div class="num">${l.n}</div><div style="flex:1"><div class="row">${areaPill(l)} ${kindPill(l)} ${partyPill(l)} ${readyPill(l)}</div><div class="tt">${esc(l.title)}</div><div class="mt">${[l.budget].filter(Boolean).map(esc).join(' · ')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="due ${dc}" style="margin-top:4px">${esc(dt)}</div></div></div>${l.ready==='جاهز'?`<button class="claim" data-claim="${l.n}">اسحب</button>`:`<div class="mt" style="margin:0 12px 12px">مستني تأكيد سليم، يتسحب بعد ما يتأكد</div>`}</article>`;
  const cls='st'+si+(late(l)?' late':l.status==='اتقفلت'?' won':l.status==='مش مناسب'?' dead':'');
  let h=`<article class="lead ${cls}" data-n="${l.n}"><button class="lh" data-tog="${l.n}" aria-expanded="${isOpen}"><div class="num">${l.n}</div><div style="flex:1">
-<div class="row" style="justify-content:space-between"><span class="row"><span class="pill s${si}">${esc(l.status)}</span>${partyPill(l)}${readyPill(l)}${isReq(l)?kindPill(l):''}</span><span class="due ${dc}">${esc(dt)}</span></div>
+<div class="row" style="justify-content:space-between"><span class="row"><span class="pill s${si}">${esc(l.status)}</span>${areaPill(l)}${partyPill(l)}${readyPill(l)}${isReq(l)?kindPill(l):''}</span><span class="due ${dc}">${esc(dt)}</span></div>
 <div class="tt">${l.dup_of?'<b style="color:var(--red)">مكرر من #'+l.dup_of+'</b> ':''}${l.kind==='عرض'?'عرض: ':''}${esc(l.title)}</div>
-<div class="mt">${[l.code,l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${(l.matches||[]).length?' · <b style="color:var(--gold2)">'+(l.matches||[]).length+' وحدة مناسبة'+((l.matches||[]).some(m=>m.added_at&&now()-T(m.added_at)<2*864e5)?' (فيه جديد)':'')+'</b>':''}${me.admin&&isReq(l)?' · <b style="color:var(--gold2)">'+(l.claimed_by?'مع '+esc(agName(l.claimed_by)):'في العام')+(l.release_req_at?' · طالب يرجّعه':'')+'</b>':me.admin?' · <b style="color:var(--gold2)">'+esc(agName(l.agent_key))+((l.shared_with||[]).length?' + '+(l.shared_with||[]).map(agName).map(esc).join(' + '):'')+'</b>':(l.agent_key!==me.key?' · <b style="color:var(--gold2)">مشترك مع '+esc(agName(l.agent_key))+'</b>':((l.shared_with||[]).length?' · <b style="color:var(--gold2)">مشترك مع '+(l.shared_with||[]).map(agName).map(esc).join(' و')+'</b>':''))}</div></div></button>`;
+<div class="mt">${[l.code,isReq(l)?null:l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${(l.matches||[]).length?' · <b style="color:var(--gold2)">'+(l.matches||[]).length+' وحدة مناسبة'+((l.matches||[]).some(m=>m.added_at&&now()-T(m.added_at)<2*864e5)?' (فيه جديد)':'')+'</b>':''}${me.admin&&isReq(l)?' · <b style="color:var(--gold2)">'+(l.claimed_by?'مع '+esc(agName(l.claimed_by)):'في العام')+(l.release_req_at?' · طالب يرجّعه':'')+'</b>':me.admin?' · <b style="color:var(--gold2)">'+esc(agName(l.agent_key))+((l.shared_with||[]).length?' + '+(l.shared_with||[]).map(agName).map(esc).join(' + '):'')+'</b>':(l.agent_key!==me.key?' · <b style="color:var(--gold2)">مشترك مع '+esc(agName(l.agent_key))+'</b>':((l.shared_with||[]).length?' · <b style="color:var(--gold2)">مشترك مع '+(l.shared_with||[]).map(agName).map(esc).join(' و')+'</b>':''))}</div></div></button>`;
  if(isOpen){
   const ph=phones(l.owner);
   const ms=(l.matches||[]).slice().sort((a,b)=>(T(b.added_at)||0)-(T(a.added_at)||0)).map(m=>{const p=phones(m.phone),pr=String(m.price||''),i=pr.indexOf(' أو '),cash=m.cash||(i>0&&/كاش/.test(pr)?pr.slice(0,i):pr),inst=m.installment||(i>0&&/كاش/.test(pr)?pr.slice(i+4):''),isNew=m.added_at&&now()-T(m.added_at)<2*864e5;
