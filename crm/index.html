@@ -65,7 +65,7 @@ html,body{overflow-x:hidden}.tt,.m,.mt,.box{overflow-wrap:anywhere}.pl.area{back
 .pl{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;background:#3b4a66}.pl.dir{background:#0f4a3a}.pl.brk{background:#5a3d0c}.pl.ok{background:#1f6b3a}.pl.no{background:#7a2232}.pl.unk{background:#3b4a66}.pl.rent{background:#2a3f7a}
 .lead.pool{--sc:var(--gold2)}.claim{display:block;width:calc(100% - 24px);margin:0 12px 12px;min-height:48px;border:0;border-radius:12px;background:var(--gg);color:#0b1a33;font-weight:800;font-size:16px}
 .feed li{padding:6px 0;border-top:1px solid #1d3868;font-size:13px}.feed li:first-child{border:0}.feed{list-style:none;margin:0;padding:0}
-.chips{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 10px}.chips button{flex:none;min-height:34px;padding:2px 12px;border-radius:999px;border:1px solid #5b4a26;background:#0b234d;color:var(--ink);font-size:13px;font-weight:700}.chips button.on{background:var(--gold);color:#0b1a33}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;min-height:34px;padding:2px 12px;border-radius:999px;border:1px solid #5b4a26;background:#0b234d;color:var(--ink);font-size:13px;font-weight:700}.chips button.on{background:var(--gold);color:#0b1a33}
 .pill{border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;background:#13305f;color:#d6dbe6}
 .s1{background:rgba(106,168,255,.14);color:var(--blue)}.s2{background:rgba(240,210,122,.14);color:var(--gold2)}.s3{background:rgba(232,145,58,.15);color:var(--org)}.s4{background:var(--gg);color:#0b1a33}.s5{background:#0e2a58;color:var(--mut)}
 .due{font-size:13px;font-weight:800;color:var(--green)}.due.bad{color:var(--red)}
@@ -381,7 +381,7 @@ ${me.admin?`<div class="box"><h4>حوّل الطلب لحد تاني</h4><div cl
 function myLeads(){let a=data.leads;if(me.admin&&agentF)a=a.filter(l=>sees(l,agentF));return a}
 function renderList(){
  const a=myLeads(),pool=a.filter(pooled),mine=a.filter(l=>isReq(l)&&l.claimed_by&&!closed(l));
- const c={pool:pool.length,mine:mine.length,late:a.filter(late).length,done:a.filter(l=>closed(l)&&(isReq(l)?!!l.claimed_by:true)).length,offers:a.filter(l=>!isReq(l)).length,all:a.length};
+ const c={pool:pool.length,mine:mine.length,late:a.filter(l=>isReq(l)&&late(l)).length,done:a.filter(l=>closed(l)&&(isReq(l)?!!l.claimed_by:true)).length,offers:a.filter(l=>!isReq(l)).length,all:a.length};
  $('tam').innerHTML=me.admin?'':tamaraAgent();
  $('kpis').innerHTML=`<div class="kp"><b>${c.pool}</b><span>متاح للسحب</span></div><div class="kp"><b style="color:var(--gold)">${c.mine}</b><span>${me.admin?'مسحوب':'طلباتي'}</span></div><div class="kp"><b style="color:var(--red)">${c.late}</b><span>فات يوم من غير متابعة</span></div>`;
  const F=me.admin?[['pool','العام'],['mine','مسحوب'],['late','فات يوم'],['done','مقفول'],['offers','عروض'],['all','الكل']]:[['pool','متاح للسحب'],['mine','طلباتي'],['late','محتاج متابعة'],['done','مقفول']];
@@ -390,7 +390,7 @@ function renderList(){
  const PF=[['','الكل'],['مباشر','مباشر'],['بروكر','بروكر'],['buy','شرا'],['rent','إيجار'],['ready','اتأكد'],['unk','لسه ما اتأكدش']];
  $('pchips').innerHTML=PF.map(([k,t])=>`<button class="${pf===k?'on':''}" data-pf="${k}">${t}</button>`).join('');
  const q=$('q').value.trim();
- const inF=l=>filt==='all'||(filt==='pool'&&pooled(l))||(filt==='mine'&&isReq(l)&&l.claimed_by&&!closed(l))||(filt==='late'&&late(l))||(filt==='done'&&closed(l)&&(!isReq(l)||l.claimed_by))||(filt==='offers'&&!isReq(l));
+ const inF=l=>filt==='all'||(filt==='pool'&&pooled(l))||(filt==='mine'&&isReq(l)&&l.claimed_by&&!closed(l))||(filt==='late'&&isReq(l)&&late(l))||(filt==='done'&&closed(l)&&(!isReq(l)||l.claimed_by))||(filt==='offers'&&!isReq(l));
  const inP=l=>!pf||(pf==='مباشر'||pf==='بروكر'?l.party===pf:pf==='buy'?isReq(l)&&!isRent(l):pf==='rent'?isReq(l)&&isRent(l):pf==='ready'?l.ready==='جاهز':pf==='unk'?isReq(l)&&!l.ready:true);
  let v=(q?a.slice():a.filter(inF)).filter(inP);
  if(q){const qd=q.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''),qn=qd.replace(/^(00)?20(?=1)/,'0');
