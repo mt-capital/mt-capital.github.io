@@ -128,8 +128,10 @@ footer{color:var(--mut);text-align:center;font-size:13px;margin-top:8px}
 <footer>عقارات كيميت</footer>
 </div>
 <script>
-function cp(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t)}return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);try{document.execCommand('copy')?ok():no()}catch(e){no(e)}document.body.removeChild(a)})}
-document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.textContent;b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy).textContent.trim();cp(t).then(function(){b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(function(){b.textContent=l;b.classList.remove('ok')},1800)},function(){b.textContent='علّم على الكلام وانسخه';setTimeout(function(){b.textContent=l},2500)})})});
+function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
+function cp(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fb(t))throw 0})}return fb(t)?Promise.resolve():Promise.reject()}
+function sel(el){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.textContent;b.addEventListener('click',function(){var el=document.getElementById(b.dataset.copy),t=el.textContent.trim();cp(t).then(function(){b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(function(){b.textContent=l;b.classList.remove('ok')},1800)},function(){sel(el);b.textContent='الكلام متعلّم، اضغط نسخ';setTimeout(function(){b.textContent=l},3000)})})});
 </script>
 </body>
 </html>
