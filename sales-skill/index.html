@@ -126,7 +126,7 @@ const need=l=>{const s=String(l.title||'').replace(/^\s*مطلوب\s*(للشرا
 const areaOf=l=>noPh(l.area||'');
 const pName=l=>{const n=String(l.owner||'').replace(/(\+?2)?01\d{9}/g,'').replace(/[^\u0600-\u06FFa-zA-Z\s]/g,' ').replace(/\s+/g,' ').trim();return n&&n.length<=25&&!/مالك|بروكر|عميل|رقم/.test(n)?n.split(' ')[0]:''};
 function waText(l){const nm=pName(l),ar=areaOf(l),nd=need(l),inA=ar&&nd.includes(ar.replace(/^ال/,''));
- return `مساء الخير${nm?' يا '+nm:''}، معاك ${me.name} من عقارات كيميت. بخصوص طلبك لـ${nd}${ar&&!inA?' في '+ar:''}، ${l.party==='بروكر'?'لسه العميل بيدور؟':'لسه بتدور؟'}`}
+ return `مساء الخير${nm?' يا '+nm:''}، معاك ${me.admin?'فريق':String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim()+' من'} عقارات كيميت. بخصوص طلبك لـ${nd}${ar&&!inA?' في '+ar:''}، ${l.party==='بروكر'?'لسه العميل بيدور؟':'لسه بتدور؟'}`}
 function postText(l,v){const ar=areaOf(l),nd=need(l),bu=noPh(l.budget)||'[الميزانية]',ct=me.phone?'واتساب '+me.phone+' أو على الخاص':'على الخاص';
  const inA=ar&&nd.includes(ar.replace(/^ال/,'')),loc=ar&&!inA?' في '+ar:'',A=ar||'[المنطقة]';
  const V=[`مطلوب ${nd}${loc}\nالميزانية: ${bu}\nعندك وحدة مناسبة؟ كلمني ${ct}، وقولي انت المالك ولا بروكر.`,
@@ -138,7 +138,7 @@ async function load(){
  if(!tok){show('vLogin');return}
  try{const [d,m]=await Promise.all([rpc('crm_data',{p_token:tok}),rpc('crm_me',{p_token:tok})]);
   if(d.error||m.error){show('vLogin');return}
-  data=d;me=m;$('who').textContent='أهلاً '+me.name;render();show('vApp')}catch(e){$('vLoad').textContent='مفيش نت، جرّب تاني';show('vLoad')}}
+  data=d;me=m;$('who').textContent='أهلاً '+String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim();render();show('vApp')}catch(e){$('vLoad').textContent='مفيش نت، جرّب تاني';show('vLoad')}}
 function matchesHTML(l){const ms=(l.matches||[]).slice().sort((a,b)=>(T(b.added_at)||0)-(T(a.added_at)||0));
  return ms.length?ms.map(m=>{const p=phones(m.phone);return `<div class="m">${m.src==='مباشر'?'<span class="pl dir">مالك</span> ':m.src==='بروكر'?'<span class="pl brk">بروكر</span> ':''}${m.code?'<b>'+esc(m.code)+'</b> ':''}${esc(m.title)}${m.price?'<div class="mt">💰 '+esc(m.price)+'</div>':''}<div class="row" style="margin-top:4px">${p.map(x=>`<a class="btn sm" href="tel:${x}">📞 ${x}</a><a class="btn sm" href="https://wa.me/2${x}" target="_blank" rel="noopener">واتساب</a>`).join('')}${/^https:\/\//.test(m.link||'')?`<a class="btn sm" href="${esc(m.link)}" target="_blank" rel="noopener">${/aqaratkemet/.test(m.link)?'صفحة الوحدة':'البوست'}</a>`:''}</div></div>`}).join(''):'<div class="mt">مفيش وحدات على الطلب ده لسه.</div>'}
 function mineHTML(l){const isO=open.has(l.n),lt=Date.now()-T(l.touch_at||l.claimed_at||l.sent_at)>864e5,ph=phones(l.owner),canPost=l.party!=='بروكر'||l.ready==='جاهز',v=pv[l.n]||0;
