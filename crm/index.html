@@ -168,6 +168,7 @@ html[data-theme=light] header .ib{background:#0b234d;color:#f7f3ea;border-color:
 <button class="ib ic hide" id="bLang" aria-label="English" title="English / عربي">EN</button>
 <button class="ib ic" id="bTheme" aria-label="وضع النهار" title="نهار / ليل">☀</button>
 <button class="ib" id="bHelp">إزاي أستخدمه</button>
+<button class="ib ic hide" id="bPin" aria-label="غيّر الرقم السري" title="غيّر الرقم السري">🔑</button>
 <button class="ib hide" id="bOut">خروج</button>
 </header>
 <main>
@@ -181,6 +182,8 @@ html[data-theme=light] header .ib{background:#0b234d;color:#f7f3ea;border-color:
 <input class="pin" id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••" aria-label="الرقم السري">
 <button class="big" id="bLogin">دخول</button>
 <div class="err" id="lErr"></div>
+<button class="lnk" id="bForgot" type="button">نسيت الرقم السري؟</button>
+<div id="fBox" class="hide"></div>
 </section>
 <section id="vApp" class="hide">
 <div class="tabs" id="adminTabs"></div>
@@ -308,7 +311,7 @@ const kindPill=l=>isReq(l)?(isRent(l)?'<span class="pl rent">إيجار</span>':
 const closed=l=>l.status==='اتقفلت'||l.status==='مش مناسب';
 const phones=s=>String(s||'').match(/01\d{9}/g)||[];
 const wa=p=>'https://wa.me/2'+p;
-function show(v){for(const id of['vLogin','vApp','vHelp'])$(id).classList.toggle('hide',id!==v);const inApp=v!=='vLogin'&&!!tok;$('bOut').classList.toggle('hide',!tok);$('bRefresh').classList.toggle('hide',!tok)}
+function show(v){for(const id of['vLogin','vApp','vHelp'])$(id).classList.toggle('hide',id!==v);const inApp=v!=='vLogin'&&!!tok;$('bOut').classList.toggle('hide',!tok);$('bPin').classList.toggle('hide',!tok);$('bRefresh').classList.toggle('hide',!tok)}
 async function loadNames(){
  try{const a=await rpc('crm_agent_names');$('names').innerHTML=a.map(x=>`<button class="nm${x.key===selName?' on':''}" data-k="${esc(x.key)}">${esc(x.name)}</button>`).join('')}
  catch(e){$('names').innerHTML='<div class="err" style="grid-column:1/-1">مفيش نت. جرّب تاني.</div>'}
@@ -714,7 +717,7 @@ const css=`.cfab{position:fixed;bottom:16px;inset-inline-start:14px;z-index:20;b
 .cpan .cl{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .cpan .cm{max-width:85%;padding:8px 11px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6}.cpan .cm.s{align-self:flex-start;background:#13305f}.cpan .cm.c{align-self:flex-end;background:#2a2410;border:1px solid #5b4a26}.cpan .cm small{display:block;color:var(--mut,#a6b0c4);font-size:11px;margin-top:2px}
 .cpan .cf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#1d3868)}.cpan textarea{flex:1;resize:none;min-height:46px;max-height:120px;background:#021230;border:1px solid var(--line,#1d3868);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink,#f7f3ea)}
-.cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:40px;flex:1;font:inherit;font-size:15px}.cpan .cpk{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line,#1d3868)}.cpan .cpk label{font-weight:700;font-size:13px;color:var(--mut,#a6b0c4);white-space:nowrap}.cpan .cm.a{border-color:#d9aa62;background:#3a2c0c}.cnb{position:fixed;bottom:74px;inset-inline-start:14px;z-index:20;background:#06193d;color:var(--ink,#f7f3ea);border:1px solid var(--gold,#d9aa62);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.5)}`;
+.cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:40px;flex:1;font:inherit;font-size:15px}.cpan .cpk{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line,#1d3868)}.cpan .cpk label{font-weight:700;font-size:13px;color:var(--mut,#a6b0c4);white-space:nowrap}.cpan .cm.a{border-color:#d9aa62;background:#3a2c0c}.cnb{position:fixed;bottom:74px;inset-inline-start:14px;z-index:20;background:#06193d;color:var(--ink,#f7f3ea);border:1px solid var(--gold,#d9aa62);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.5)}.crs{position:fixed;top:8px;inset-inline:8px;max-width:520px;margin:0 auto;z-index:30;display:flex;flex-direction:column;gap:6px}.crs.hide{display:none}.crs .ri{display:flex;gap:6px;align-items:center;background:#3a2c0c;border:1px solid #d9aa62;border-radius:14px;padding:8px 10px;color:#f7f3ea;box-shadow:0 8px 20px rgba(0,0,0,.6)}.crs .ri div{flex:1}.crs small{display:block;color:#e9dcc0;font-size:12px;line-height:1.5}.crs button{border:0;border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-weight:800;background:linear-gradient(135deg,#f3d38a,#b07d3e);color:#0b1a33}.crs button.no{background:#21345a;color:#f7f3ea}.lnk{display:block;margin:10px auto 0;background:none;border:0;color:var(--gold,#d9aa62);text-decoration:underline;font:inherit;font-weight:700;min-height:40px;cursor:pointer}#fBox{margin-top:12px;padding:12px;border:1px solid var(--line,#1d3868);border-radius:14px;text-align:center}#fBox.hide{display:none}#fBox .pin{margin-top:8px}.cpm{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}.cpm.hide{display:none}.cpb{background:#06193d;border:1px solid var(--gold,#d9aa62);border-radius:16px;padding:16px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:center;color:var(--ink,#f7f3ea)}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const fab=document.createElement('button');fab.className='cfab hide';fab.type='button';fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>';document.body.appendChild(fab);
 const pan=document.createElement('div');pan.className='cpan hide';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','شات مع Data admin');
@@ -777,7 +780,7 @@ async function ping(){if(!tok)return;try{const r=await rpc('crm_chat_ping',{p_to
  if(pv){if(c.d>pv.d)alertMsg(r.d_last.author==='admin'?'محمود':'Data admin',r.d_last.body,'d');
   if(c.dm>pv.dm&&r.dm_last.unread)alertMsg(r.dm_last.name+(r.dm_last.bc?' 📢 رسالة للكل':''),r.dm_last.body,'m:'+r.dm_last.from);
   if(c.st>pv.st)alertMsg(r.st_last.name+' ← Data admin',r.st_last.body,'d:'+r.st_last.agent)}
- pv=c;opts();badge()}catch(e){}}
+ rsBanner(r.resets||null);pv=c;opts();badge()}catch(e){}}
 function loop(){tk++;const vis=!document.hidden;if(tok&&ready&&(vis||tk%10===0)){ping();if(vis&&!pan.classList.contains('hide'))loadChat()}setTimeout(loop,1000)}
 const nb=document.createElement('button');nb.type='button';nb.className='cnb hide';nb.textContent='🔔 فعّل التنبيهات';document.body.appendChild(nb);
 function nbShow(){nb.classList.toggle('hide',!('Notification' in window)||Notification.permission!=='default'||!ready)}
@@ -790,6 +793,38 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&read
 document.getElementById('cS').addEventListener('click',async()=>{const t=document.getElementById('cT'),b=t.value.trim();if(!b)return;const s=document.getElementById('cS');s.disabled=true;const v=cur;
  try{let r;if(v==='d')r=await rpc('crm_chat_send',{p_token:tok,p_body:b});else if(v.startsWith('d:'))r=await rpc('crm_chat_send',{p_token:tok,p_body:b,p_agent:v.slice(2)});else if(v==='m:*')r=await rpc('crm_dm_broadcast',{p_token:tok,p_body:b});else if(v.startsWith('m:'))r=await rpc('crm_dm_send',{p_token:tok,p_to:v.slice(2),p_body:b});else r={error:'x'};
   if(r.ok){t.value='';sig='';await loadChat()}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false});
+/* admin approvals for forgotten passwords */
+const rb=document.createElement('div');rb.className='crs hide';document.body.appendChild(rb);let rsMax=-1;
+function rsBanner(list){if(!list){rb.classList.add('hide');return}
+ const mx=list.reduce((m,x)=>Math.max(m,x.id),0);if(rsMax>=0&&mx>rsMax){const n=list[list.length-1];alertMsg('🔑 طلب تغيير رقم سري',n.name+' طالب يغيّر '+(n.kind==='site'?'كلمة السر بتاعته على الموقع':'الرقم السري بتاع الـCRM'),'rs')}rsMax=Math.max(rsMax,mx);
+ const h=list.map(x=>`<div class="ri"><div><b>🔑 ${esc(x.name)}</b><small>${x.kind==='site'?'عضو على الموقع، عايز كلمة سر جديدة':'عايز رقم سري جديد للـCRM'}. وافق بس لو متأكد إنه هو اللي طلب.</small></div><button type="button" data-rs="${x.id}" data-ok="1">وافق</button><button type="button" class="no" data-rs="${x.id}" data-ok="0">رفض</button></div>`).join('');
+ if(rb.__h!==h){rb.__h=h;rb.innerHTML=h}rb.classList.toggle('hide',!list.length)}
+rb.addEventListener('click',async e=>{const b=e.target.closest('[data-rs]');if(!b)return;b.disabled=true;
+ try{const r=await rpc('crm_reset_decide',{p_token:tok,p_id:+b.dataset.rs,p_ok:b.dataset.ok==='1'});toast(r.ok?(b.dataset.ok==='1'?'وافقت، يقدر يكتب رقم جديد دلوقتي':'رفضت الطلب'):'الطلب خلص أو اتلغى')}catch(e){toast('مفيش نت')}ping()});
+/* forgot PIN on the login screen */
+const RS='mtcrm_rs';const rsGet=()=>{try{return JSON.parse(localStorage.getItem(RS)||'null')}catch(e){return null}},rsSet=v=>{try{v?localStorage.setItem(RS,JSON.stringify(v)):localStorage.removeItem(RS)}catch(e){}};
+let rsT=null;const fB=h=>{const b=$('fBox');if(!b)return;b.innerHTML=h;b.classList.toggle('hide',!h)};
+if($('bForgot'))$('bForgot').addEventListener('click',async()=>{if(!selName){$('lErr').textContent='اختار اسمك الأول، وبعدين دوس «نسيت الرقم السري؟»';return}$('lErr').textContent='';
+ let r;try{r=await rpc('crm_reset_request',{p_agent:selName})}catch(e){r={error:'net'}}
+ if(!r.ok){$('lErr').textContent=r.error==='limit'?'طلبت كتير الساعة دي، استنى شوية':'الطلب ماتبعتش، جرّب تاني';return}
+ rsSet({req:r.req,name:r.name});rsWait()});
+async function rsWait(){const s=rsGet();clearTimeout(rsT);if(!s||tok){fB('');return}let st='pending';try{st=(await rpc('crm_reset_status',{p_req:s.req})).status||'pending'}catch(e){}
+ if(st==='pending'){fB(`<b>طلبك وصل لمحمود ✅</b><div class="mt">أول ما يوافق، هتكتب رقم سري جديد هنا على نفس الموبايل. سيب الصفحة مفتوحة.</div><button class="lnk" id="rsX" type="button">إلغاء الطلب</button>`);rsT=setTimeout(rsWait,3000)}
+ else if(st==='approved'){if(!$('rs1'))fB(`<b>محمود وافق ✅ اكتب رقم سري جديد (6 أرقام)</b><input class="pin" id="rs1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="الرقم الجديد" aria-label="الرقم السري الجديد"><input class="pin" id="rs2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="اكتبه تاني" aria-label="اكتب الرقم السري تاني"><button class="big" id="rsGo" type="button">احفظ وادخل</button><div class="err" id="rsE"></div>`)}
+ else{rsSet(null);fB(`<div class="err">${st==='rejected'?'محمود رفض الطلب. كلّمه لو محتاج.':'الطلب خلص وقته. دوس «نسيت الرقم السري؟» تاني.'}</div>`)}}
+if($('fBox'))$('fBox').addEventListener('click',async e=>{if(e.target.id==='rsX'){rsSet(null);clearTimeout(rsT);fB('');return}if(e.target.id!=='rsGo')return;
+ const a=$('rs1').value.replace(/\D/g,''),b=$('rs2').value.replace(/\D/g,''),E=$('rsE');if(a.length!==6){E.textContent='الرقم السري 6 أرقام';return}if(a!==b){E.textContent='الرقمين مش زي بعض';return}
+ const s=rsGet();let r;try{r=await rpc('crm_reset_set',{p_req:s&&s.req,p_new:a})}catch(x){r={error:'net'}}
+ if(r.token){rsSet(null);fB('');tok=r.token;try{localStorage.setItem('mtcrm_t',tok)}catch(x){};await load(true);toast('الرقم السري اتغيّر ✅')}
+ else E.textContent=r.error==='weak'?'الرقم ده سهل قوي، اختار غيره':r.error==='format'?'الرقم السري 6 أرقام':r.error==='net'?'مفيش نت، جرّب تاني':'الطلب خلص وقته، اطلب تاني'});
+setTimeout(rsWait,600);
+/* change PIN while logged in */
+const pm=document.createElement('div');pm.className='cpm hide';pm.innerHTML=`<div class="cpb" role="dialog" aria-label="غيّر الرقم السري"><b>غيّر الرقم السري</b><input class="pin" id="cp1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="الرقم الجديد (6 أرقام)" aria-label="الرقم الجديد"><input class="pin" id="cp2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" placeholder="اكتبه تاني" aria-label="اكتبه تاني"><button class="big" id="cpGo" type="button">احفظ</button><button class="lnk" id="cpX" type="button">إلغاء</button><div class="err" id="cpE"></div></div>`;document.body.appendChild(pm);
+if($('bPin'))$('bPin').addEventListener('click',()=>{$('cp1').value='';$('cp2').value='';$('cpE').textContent='';pm.classList.remove('hide');$('cp1').focus()});
+$('cpX').addEventListener('click',()=>pm.classList.add('hide'));
+$('cpGo').addEventListener('click',async()=>{const a=$('cp1').value.replace(/\D/g,''),b=$('cp2').value.replace(/\D/g,''),E=$('cpE');if(a.length!==6){E.textContent='الرقم السري 6 أرقام';return}if(a!==b){E.textContent='الرقمين مش زي بعض';return}
+ let r;try{r=await rpc('crm_set_pin',{p_token:tok,p_new:a})}catch(x){r={error:'net'}}
+ if(r.ok){pm.classList.add('hide');$('cp1').value='';$('cp2').value='';toast('الرقم السري اتغيّر ✅')}else E.textContent=r.error==='weak'?'الرقم ده سهل قوي، اختار غيره':r.error==='same'?'ده نفس الرقم القديم':r.error==='net'?'مفيش نت، جرّب تاني':'ماتحفظش، جرّب تاني'});
 window.__chatStart=async function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');head();await bg();await ping();ready=true;nbShow();let q=null;try{q=new URLSearchParams(location.search).get('chat')}catch(e){}if(q){try{history.replaceState(null,'',location.pathname)}catch(e){}openChat(q)}loop()};
 })();
 
