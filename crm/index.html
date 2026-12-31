@@ -59,7 +59,9 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 .tt{font-weight:700;line-height:1.45;margin-top:4px}
 .mt{color:var(--mut);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-html,body{overflow-x:hidden}.tt,.m,.mt,.box{overflow-wrap:anywhere}.pl.area{background:#24405f}.pl.noarea{background:#6b3b14}
+html,body{overflow-x:hidden}.tt,.m,.mt,.box{overflow-wrap:anywhere}.pl.area{background:#24405f}.pl.add{background:#3d2a5c}
+.addb{display:block;width:100%;margin:0 0 10px;background:var(--gg);color:#0b1a33;border:0;border-radius:14px;min-height:50px;font-weight:800;font-size:17px}
+.addf{background:var(--card);border:1px solid var(--goldd);border-radius:16px;padding:12px;margin-bottom:12px}.addf label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}.addf label i{font-style:normal;color:var(--mut);font-weight:600}.addf input{width:100%;background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.addf input:focus{border-color:var(--gold)}.addf .pp{display:flex;gap:8px}.addf .pp button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card2);font-weight:800}.addf .pp button.on{border-color:var(--gold);color:var(--gold2);background:#13305f}.addf .acts{display:flex;gap:8px;margin-top:12px}.addf .acts button{flex:1;min-height:48px;border-radius:12px;font-weight:800;border:1px solid var(--line);background:#0b1a33}.addf .acts .go2{background:var(--gg);color:#0b1a33;border:0}.addf .dupw{background:rgba(232,145,58,.14);border:1px solid var(--org);border-radius:12px;padding:10px;margin-top:10px;font-size:14px}.addf .dupw .acts{margin-top:8px}.pl.noarea{background:#6b3b14}
 @media(max-width:420px){main{padding:10px 8px 40px}.lh{gap:8px;padding:12px 10px}.kp{padding:8px}.kp b{font-size:22px}.kp span{font-size:11px}.cb{padding:4px 10px;font-size:13px}.claim{font-size:15px;min-height:46px}.pl{font-size:11px;padding:2px 8px}.ab{min-height:50px;font-size:15px}}
 @media(min-width:900px){main{max-width:900px}}
 .pl{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;background:#3b4a66}.pl.dir{background:#0f4a3a}.pl.brk{background:#5a3d0c}.pl.ok{background:#1f6b3a}.pl.no{background:#7a2232}.pl.unk{background:#3b4a66}.pl.rent{background:#2a3f7a}
@@ -186,6 +188,8 @@ html[data-theme=light] header .ib{background:#0b234d;color:#f7f3ea;border-color:
 <div class="kpis" id="kpis"></div>
 <div class="tabs" id="filters"></div>
 <div class="chips" id="pchips"></div>
+<button class="addb" id="bAdd" data-addopen="1">+ طلب جديد</button>
+<div id="addBox" class="hide"></div>
 <input class="search" id="q" type="search" placeholder="دوّر برقم التليفون أو رقم الطلب أو المنطقة" aria-label="بحث">
 <div id="list"></div>
 </div>
@@ -297,6 +301,7 @@ const partyPill=l=>l.party==='مباشر'?'<span class="pl dir">مباشر</span
 const readyTxt=l=>l.ready==='جاهز'?(l.party==='بروكر'?'اتأكد: بروكر موافق كل واحد بعميله':'اتأكد: مشتري مباشر'):l.ready==='مش جاهز'?'مش جاهز':'لسه ما اتأكدش';
 const readyPill=l=>!isReq(l)?'':'<span class="pl '+(l.ready==='جاهز'?'ok':l.ready==='مش جاهز'?'no':'unk')+'">'+readyTxt(l)+'</span>';
 const areaPill=l=>isReq(l)?(l.area&&String(l.area).trim()?'<span class="pl area">📍 '+esc(l.area)+'</span>':'<span class="pl noarea">📍 المنطقة مش محددة</span>'):'';
+const addPill=l=>l.added_by?'<span class="pl add">'+(me&&l.added_by===me.key?'انت اللي ضفته':'ضافه '+esc(NMx(l.added_name||agName(l.added_by))))+'</span>':'';
 const kindPill=l=>isReq(l)?(isRent(l)?'<span class="pl rent">إيجار</span>':'<span class="pl rent">شرا</span>'):'<span class="pl">عرض</span>';
 const closed=l=>l.status==='اتقفلت'||l.status==='مش مناسب';
 const phones=s=>String(s||'').match(/01\d{9}/g)||[];
@@ -353,10 +358,10 @@ function dueTxt(l){
 function callBtns(p){return `<a class="cb" href="tel:${p}">📞 ${p}</a> <a class="cb" href="${wa(p)}">واتساب</a>`}
 function leadHTML(l){
  const si=ST.indexOf(l.status),[dc,dt]=dueTxt(l),isOpen=open.has(l.n);
- if(pooled(l)&&!me.admin)return `<article class="lead pool" data-n="${l.n}"><div class="lh" style="cursor:default"><div class="num">${l.n}</div><div style="flex:1"><div class="row">${areaPill(l)} ${kindPill(l)} ${partyPill(l)} ${readyPill(l)}</div><div class="tt">${esc(l.title)}</div><div class="mt">${[l.budget].filter(Boolean).map(esc).join(' · ')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="due ${dc}" style="margin-top:4px">${esc(dt)}</div></div></div>${l.ready==='جاهز'?`<button class="claim" data-claim="${l.n}">اسحب</button>`:`<div class="mt" style="margin:0 12px 12px">مستني تأكيد سليم، يتسحب بعد ما يتأكد</div>`}</article>`;
+ if(pooled(l)&&!me.admin)return `<article class="lead pool" data-n="${l.n}"><div class="lh" style="cursor:default"><div class="num">${l.n}</div><div style="flex:1"><div class="row">${areaPill(l)} ${kindPill(l)} ${partyPill(l)} ${readyPill(l)} ${addPill(l)}</div><div class="tt">${esc(l.title)}</div><div class="mt">${[l.budget].filter(Boolean).map(esc).join(' · ')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="due ${dc}" style="margin-top:4px">${esc(dt)}</div></div></div>${l.ready==='جاهز'?`<button class="claim" data-claim="${l.n}">اسحب</button>`:`<div class="mt" style="margin:0 12px 12px">مستني تأكيد سليم، يتسحب بعد ما يتأكد</div>`}</article>`;
  const cls='st'+si+(late(l)?' late':l.status==='اتقفلت'?' won':l.status==='مش مناسب'?' dead':'');
  let h=`<article class="lead ${cls}" data-n="${l.n}"><button class="lh" data-tog="${l.n}" aria-expanded="${isOpen}"><div class="num">${l.n}</div><div style="flex:1">
-<div class="row" style="justify-content:space-between"><span class="row"><span class="pill s${si}">${esc(l.status)}</span>${areaPill(l)}${partyPill(l)}${readyPill(l)}${isReq(l)?kindPill(l):''}</span><span class="due ${dc}">${esc(dt)}</span></div>
+<div class="row" style="justify-content:space-between"><span class="row"><span class="pill s${si}">${esc(l.status)}</span>${areaPill(l)}${partyPill(l)}${readyPill(l)}${isReq(l)?kindPill(l):''}${addPill(l)}</span><span class="due ${dc}">${esc(dt)}</span></div>
 <div class="tt">${l.dup_of?'<b style="color:var(--red)">مكرر من #'+l.dup_of+'</b> ':''}${l.kind==='عرض'?'عرض: ':''}${esc(l.title)}</div>
 <div class="mt">${[l.code,isReq(l)?null:l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${(l.matches||[]).length?' · <b style="color:var(--gold2)">'+(l.matches||[]).length+' وحدة مناسبة'+((l.matches||[]).some(m=>m.added_at&&now()-T(m.added_at)<2*864e5)?' (فيه جديد)':'')+'</b>':''}${me.admin&&isReq(l)?' · <b style="color:var(--gold2)">'+(l.claimed_by?'مع '+esc(agName(l.claimed_by)):'في العام')+(l.release_req_at?' · طالب يرجّعه':'')+'</b>':me.admin?' · <b style="color:var(--gold2)">'+esc(agName(l.agent_key))+((l.shared_with||[]).length?' + '+(l.shared_with||[]).map(agName).map(esc).join(' + '):'')+'</b>':(l.agent_key!==me.key?' · <b style="color:var(--gold2)">مشترك مع '+esc(agName(l.agent_key))+'</b>':((l.shared_with||[]).length?' · <b style="color:var(--gold2)">مشترك مع '+(l.shared_with||[]).map(agName).map(esc).join(' و')+'</b>':''))}</div></div></button>`;
  if(isOpen){
@@ -517,8 +522,40 @@ function render(){
  $('vList').classList.toggle('hide',view!=='list');$('vFu').classList.toggle('hide',view!=='fu');$('vTeam').classList.toggle('hide',view!=='team');$('vRep').classList.toggle('hide',view!=='rep');$('vLinks').classList.toggle('hide',view!=='links');
  if(view==='list')renderList();else if(view==='fu')renderFu();else if(view==='team')renderTeam();else if(view==='links')renderLinks();else renderRep();
 }
+
+const AREAS=['6 أكتوبر','الشيخ زايد','حدائق أكتوبر','نيو جيزة','أكتوبر الجديدة'];
+let addParty='';
+function addForm(){addParty='';$('addBox').innerHTML=`<div class="addf"><b>طلب جديد</b><div class="mt">بيتسجل في العام، ومحدش يقدر يسحبه غير لما سليم يأكده.</div>
+<label for="aA">المنطقة</label><input id="aA" list="aAL" maxlength="120" placeholder="مثلاً: الشيخ زايد"><datalist id="aAL">${AREAS.map(a=>`<option value="${a}">`).join('')}</datalist>
+<label for="aT">المطلوب</label><input id="aT" maxlength="300" placeholder="مثلاً: شقة 3 غرف متشطبة، دور متكرر">
+<label for="aB">الميزانية</label><input id="aB" maxlength="80" placeholder="مثلاً: 3 مليون كاش، أو مقدم ونص مليون">
+<label for="aP">رقم صاحب الطلب</label><input id="aP" type="tel" inputmode="tel" maxlength="20" dir="ltr" placeholder="01xxxxxxxxx">
+<label for="aL">لينك البوست <i>(لو موجود)</i></label><input id="aL" type="url" inputmode="url" maxlength="500" dir="ltr" placeholder="https://">
+<label>صاحب الطلب</label><div class="pp"><button data-addparty="مباشر">مشتري مباشر</button><button data-addparty="بروكر">بروكر</button></div>
+<div class="err" id="aErr"></div><div id="aDup"></div>
+<div class="acts"><button class="go2" data-addsave="1">سجّل الطلب</button><button data-addclose="1">إلغاء</button></div></div>`}
+async function addSave(force,btn){
+ const v=id=>$(id).value.trim(),err=$('aErr');err.textContent='';
+ const b={area:v('aA'),title:v('aT'),budget:v('aB'),phone:v('aP'),post:v('aL'),party:addParty,force:!!force};
+ if(!b.area||!b.title||!b.budget){err.textContent='اكتب المنطقة والمطلوب والميزانية';return}
+ if(!/01\d{9}/.test(b.phone.replace(/\D/g,''))){err.textContent='الرقم لازم يبقى 11 رقم ويبدأ بـ 01';return}
+ if(b.post&&!/^https?:\/\//i.test(b.post)){err.textContent='اللينك لازم يبدأ بـ https://';return}
+ if(!b.party){err.textContent='اختار مشتري مباشر ولا بروكر';return}
+ if(btn){btn.disabled=true;btn.textContent='بيسجّل…'}
+ try{const r=await rpc('crm_team_add_lead',{p_token:tok,p:b});
+  if(r.ok){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');toast('اتسجل طلب #'+r.n+' في العام، مستني تأكيد سليم');await load();return}
+  if(r.error==='dup'){const vis=data.leads.some(l=>l.n===r.n);$('aDup').innerHTML=`<div class="dupw">الرقم ده متسجل قبل كده في طلب <b>#${r.n}</b>: ${esc(String(r.title||'').slice(0,80))}${r.area?' ('+esc(r.area)+')':''}${r.taken?'، وفيه حد شغال عليه':''}.<div class="acts">${vis?`<button data-goto="${r.n}">افتح الطلب</button>`:''}<button data-addforce="1">سجّله برضه، ده طلب تاني</button></div></div>`;return}
+  err.textContent={missing:'اكتب المنطقة والمطلوب والميزانية',bad_phone:'الرقم لازم يبقى 11 رقم ويبدأ بـ 01',party:'اختار مشتري مباشر ولا بروكر',bad_link:'اللينك لازم يبدأ بـ https://',too_long:'فيه خانة طويلة أوي، اختصرها',limit:'وصلت لأقصى عدد طلبات النهارده',auth:'اخرج وادخل تاني'}[r.error]||'ماتسجلش، جرّب تاني';
+ }catch(e){err.textContent='مفيش نت، جرّب تاني'}
+ finally{if(btn&&document.body.contains(btn)){btn.disabled=false;btn.textContent=btn.dataset.addforce?'سجّله برضه، ده طلب تاني':'سجّل الطلب'}}
+}
 document.addEventListener('click',async e=>{
  const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.addopen){addForm();$('addBox').classList.remove('hide');t.classList.add('hide');$('aA').focus();return}
+ if(t.dataset.addclose){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');return}
+ if(t.dataset.addparty){addParty=t.dataset.addparty;t.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));return}
+ if(t.dataset.addsave){addSave(false,t);return}
+ if(t.dataset.addforce){addSave(true,t);return}
  if(t.dataset.v){const v=t.dataset.v;if(v==='late'){view='list';filt='late';agentF=''}else{view=v;if(v==='list')filt='all'}render();scrollTo(0,0);return}
  if(t.dataset.goto){const n=+t.dataset.goto;filt='all';open.add(n);$('q').value='';renderList();const el=document.querySelector(`.lead[data-n="${n}"]`);el&&el.scrollIntoView({block:'start'});return}
  if(t.dataset.f){filt=t.dataset.f;lim=80;renderList();return}
