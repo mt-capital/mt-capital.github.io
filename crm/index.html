@@ -60,6 +60,7 @@ main{max-width:760px;margin:0 auto;padding:14px 12px 40px}
 .mt{color:var(--mut);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 html,body{overflow-x:hidden}.tt,.m,.mt,.box{overflow-wrap:anywhere}.pl.area{background:#24405f}.pl.add{background:#3d2a5c}
+.tdy{background:linear-gradient(180deg,#0e2a58,#06193d);border:1px solid var(--goldd);border-radius:16px;padding:12px;margin-bottom:12px}.tdy h3{margin:0 0 6px;font-size:18px;color:var(--gold2)}.tdy h5{margin:10px 0 4px;font-size:15px;color:var(--gold2)}.tq{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0;flex-wrap:wrap}.tq .x{flex:1;min-width:160px}.tq .b{display:flex;gap:6px;flex-wrap:wrap}.tcnt{display:flex;gap:8px;margin-bottom:4px}.tcnt div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;font-size:12px;color:var(--mut)}.tcnt b{display:block;font-size:18px;color:var(--ink)}.tdone{color:var(--green);font-weight:700}
 .addb{display:block;width:100%;margin:0 0 10px;background:var(--gg);color:#0b1a33;border:0;border-radius:14px;min-height:50px;font-weight:800;font-size:17px}
 .addf{background:var(--card);border:1px solid var(--goldd);border-radius:16px;padding:12px;margin-bottom:12px}.addf label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}.addf label i{font-style:normal;color:var(--mut);font-weight:600}.addf input{width:100%;background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.addf input:focus{border-color:var(--gold)}.addf .pp{display:flex;gap:8px}.addf .pp button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card2);font-weight:800}.addf .pp button.on{border-color:var(--gold);color:var(--gold2);background:#13305f}.addf .acts{display:flex;gap:8px;margin-top:12px}.addf .acts button{flex:1;min-height:48px;border-radius:12px;font-weight:800;border:1px solid var(--line);background:#0b1a33}.addf .acts .go2{background:var(--gg);color:#0b1a33;border:0}.addf .dupw{background:rgba(232,145,58,.14);border:1px solid var(--org);border-radius:12px;padding:10px;margin-top:10px;font-size:14px}.addf .dupw .acts{margin-top:8px}.pl.noarea{background:#6b3b14}
 @media(max-width:420px){main{padding:10px 8px 40px}.lh{gap:8px;padding:12px 10px}.kp{padding:8px}.kp b{font-size:22px}.kp span{font-size:11px}.cb{padding:4px 10px;font-size:13px}.claim{font-size:15px;min-height:46px}.pl{font-size:11px;padding:2px 8px}.ab{min-height:50px;font-size:15px}}
@@ -184,6 +185,7 @@ html[data-theme=light] header .ib{background:#0b234d;color:#f7f3ea;border-color:
 <section id="vApp" class="hide">
 <div class="tabs" id="adminTabs"></div>
 <div id="vList">
+<div id="today"></div>
 <div id="tam"></div>
 <div class="kpis" id="kpis"></div>
 <div class="tabs" id="filters"></div>
@@ -332,6 +334,7 @@ async function load(first){
   if(r.error){tok=null;try{localStorage.removeItem('mtcrm_t')}catch(e){};show('vLogin');loadNames();return}
   data=r;me=r.me;$('who').textContent=me.admin?(en()?'Hi Mahmoud · whole team':'أهلاً محمود · كل الفريق'):(en()?'Hi '+NMx(me.name):'أهلاً '+me.name);
   if(first){view=me.admin?'fu':'list';filt=me.admin?'pool':(r.leads.some(l=>l.kind!=='عرض'&&l.claimed_by===me.key&&l.status!=='اتقفلت'&&l.status!=='مش مناسب')?'mine':'pool')}
+  if(!me.admin&&MEPH===null){MEPH='';rpc('crm_me',{p_token:tok}).then(x=>{if(x&&x.phone){MEPH=x.phone;if(view==='list')renderList()}}).catch(()=>{})}
   show('vApp');render();if(window.__chatStart&&!window.__chatOn){window.__chatOn=1;window.__chatStart(me.admin)}
  }catch(e){if(data){toast('مفيش نت، المعروض آخر نسخة')}else{show('vLogin');$('lErr').textContent='مفيش نت. جرّب تاني.';loadNames()}}
 }
@@ -388,6 +391,7 @@ function renderList(){
  const a=myLeads(),pool=a.filter(pooled),mine=a.filter(l=>isReq(l)&&l.claimed_by&&!closed(l));
  const c={pool:pool.length,mine:mine.length,late:a.filter(l=>isReq(l)&&late(l)).length,done:a.filter(l=>closed(l)&&(isReq(l)?!!l.claimed_by:true)).length,offers:a.filter(l=>!isReq(l)).length,all:a.length};
  $('tam').innerHTML=me.admin?'':tamaraAgent();
+ $('today').innerHTML=me.admin?'':todayHTML();
  $('kpis').innerHTML=`<div class="kp"><b>${c.pool}</b><span>متاح للسحب</span></div><div class="kp"><b style="color:var(--gold)">${c.mine}</b><span>${me.admin?'مسحوب':'طلباتي'}</span></div><div class="kp"><b style="color:var(--red)">${c.late}</b><span>فات يوم من غير متابعة</span></div>`;
  const F=me.admin?[['pool','العام'],['mine','مسحوب'],['late','فات يوم'],['done','مقفول'],['offers','عروض'],['all','الكل']]:[['pool','متاح للسحب'],['mine','طلباتي'],['late','محتاج متابعة'],['done','مقفول']];
  let ag='';if(me.admin)ag=`<button class="tab${agentF===''?' on':''}" data-ag="">كل الفريق</button>`+data.agents.map(x=>`<button class="tab${agentF===x.key?' on':''}" data-ag="${esc(x.key)}">${esc(NMx(x.name))}</button>`).join('');
@@ -642,6 +646,58 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:
 $('bLang').addEventListener('click',()=>{LANG=en()?'ar':'en';try{localStorage.setItem('mtcrm_lang',LANG)}catch(e){}if(LANG==='ar'){location.reload();return}applyPrefs();if(data)render();if(tok&&data){$('who').textContent=me.admin?'Hi Mahmoud · whole team':'Hi '+NMx(me.name)}trNode(document.body)});
 $('bTheme').addEventListener('click',()=>{const h=document.documentElement,lt=h.dataset.theme!=='light';if(lt)h.dataset.theme='light';else delete h.dataset.theme;try{localStorage.setItem('mtcrm_theme',lt?'light':'dark')}catch(e){}applyPrefs()});
 applyPrefs();trNode(document.body);
+/* شغل النهارده */
+let MEPH=null,TPV={};
+const tday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+const tcday=x=>new Date(x).toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+const tlist=k=>{try{return JSON.parse(localStorage.getItem(k+tday())||'[]')}catch(e){return[]}};
+const tsave=(k,v)=>{try{localStorage.setItem(k+tday(),JSON.stringify(v))}catch(e){}};
+const tgrp=()=>{try{return +(localStorage.getItem('ss_grp_'+tday())||0)}catch(e){return 0}};
+const tNoPh=x=>String(x||'').replace(/(\+?2)?01\d[\d\s-]{7,12}/g,'').replace(/\s{2,}/g,' ').trim();
+const tFu=l=>(l.log||[]).some(a=>a.via==='app'&&a.agent===l.claimed_by&&a.note!=='سحب الطلب'&&tcday(a.at)===tday());
+const tTalked=l=>(l.log||[]).some(a=>a.via==='app'&&a.agent===l.claimed_by&&a.note!=='سحب الطلب');
+const tDoy=()=>{const d=new Date(tday()+'T00:00:00Z');return Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5)};
+const tNeed=l=>tNoPh(String(l.title||'').replace(/^\s*مطلوب\s*(للشراء|للشرا|شراء)?\s*:?\s*/,''))||'وحدة';
+const tName=l=>{const n=String(l.owner||'').replace(/(\+?2)?01\d{9}/g,'').replace(/[^\u0600-\u06FFa-zA-Z\s]/g,' ').replace(/\s+/g,' ').trim();return n&&n.length<=25&&!/مالك|بروكر|عميل|رقم/.test(n)?n.split(' ')[0]:''};
+function tWa(l){const nm=tName(l),ar=tNoPh(l.area),nd=tNeed(l),inA=ar&&nd.includes(ar.replace(/^ال/,''));
+ if(tTalked(l))return `مساء الخير${nm?' يا '+nm:''}، ${l.party==='بروكر'?'العميل لسه بيدور على '+nd+'، ولا حصل جديد؟':'لسه بتدور على '+nd+'، ولا حصل جديد؟'}`;
+ return `مساء الخير${nm?' يا '+nm:''}، معاك ${String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim()} من عقارات كيميت. بخصوص طلبك لـ${nd}${ar&&!inA?' في '+ar:''}، ${l.party==='بروكر'?'لسه العميل بيدور؟':'لسه بتدور؟'}`}
+function tPost(l,v){const ar=tNoPh(l.area),nd=tNeed(l),bu=tNoPh(l.budget)||'[الميزانية]',ct=MEPH?'واتساب '+MEPH+' أو على الخاص':'على الخاص',inA=ar&&nd.includes(ar.replace(/^ال/,'')),loc=ar&&!inA?' في '+ar:'',A=ar||'[المنطقة]';
+ const V=[`مطلوب ${nd}${loc}\nالميزانية: ${bu}\nعندك وحدة مناسبة؟ كلمني ${ct}، وقولي انت المالك ولا بروكر.`,
+  `عندي عميل جاد بيدور على ${nd}${loc}، في حدود ${bu}.\nاللي عنده وحدة مناسبة يبعتلي ${ct}.\nالملاك والبروكرز أهلاً بيكم.`,
+  `مطلوب للشرا 🔑\n${nd}\n📍 ${A}\n💰 ${bu}\nتواصل ${ct}، واكتب المالك ولا بروكر.`];
+ return V[v%V.length]}
+function todayHTML(){
+ const L=data.leads.filter(l=>isReq(l)&&!l.dup_of),mine=L.filter(l=>l.claimed_by===me.key&&!closed(l)),pool=L.filter(l=>pooled(l)&&l.ready==='جاهز');
+ const due=mine.filter(l=>!tFu(l)),posts=mine.filter(l=>l.party!=='بروكر'||l.ready==='جاهز'),
+  newU=mine.flatMap(l=>(l.matches||[]).filter(m=>m.added_at&&now()-T(m.added_at)<864e5).map(m=>[l,m])),
+  myA=mine.map(l=>String(l.area||'')).join(' '),sug=pool.slice().sort((a,b)=>(myA.includes(String(b.area||'').split(/[–-]/).pop().trim())?1:0)-(myA.includes(String(a.area||'').split(/[–-]/).pop().trim())?1:0)).slice(0,3);
+ const row=(t,sub,btns)=>`<div class="tq"><div class="x"><div class="tt" style="font-size:15px">${t}</div>${sub?`<div class="mt">${sub}</div>`:''}</div><div class="b">${btns}</div></div>`;
+ let seen=false;try{seen=!!localStorage.getItem('mtcrm_guide1')}catch(e){}
+ let h=seen?'':`<div class="tdy" style="border-color:var(--gold)"><h3>أهلاً ${esc(String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim())}، ده الـCRM بتاعك</h3><ol style="margin:4px 0 8px;padding-inline-start:20px;line-height:1.9">
+<li>«شغل النهارده» تحت ده: اللي محتاج تعمله النهارده، ورسايل الواتساب والبوستات جاهزة.</li>
+<li>من «متاح للسحب» دوس «اسحب» على طلب مؤكد، ويبقى بتاعك لوحدك.</li>
+<li>سجّل متابعة كل يوم على كل طلب معاك.</li>
+<li>لقيت طلب جديد؟ «+ طلب جديد». جاتلك وحدة؟ افتح الطلب ودوس «ضيف وحدة».</li>
+<li>عندك سؤال؟ دوس «💬 Data admin» تحت، وهيرد عليك خلال ساعة تقريباً.</li></ol><button class="cb" data-tguide="1" style="background:var(--gold);color:#0b1a33">فهمت</button></div>`;
+ h+=`<div class="tdy"><h3>شغل النهارده</h3><div class="tcnt"><div><b>${tlist('ss_wa_').length}/10</b>أرقام واتساب جديدة</div><div><b>${tgrp()}/10</b>جروبات</div></div>`;
+ h+=`<h5>1. كلّم أصحاب طلباتك (${due.length})</h5>`+(due.length?due.map(l=>row('#'+l.n+' '+esc(String(l.title).slice(0,60)),(l.area?'📍 '+esc(l.area)+' · ':'')+(tTalked(l)?'متابعة':'أول مكالمة'),`${phones(l.owner).length?`<button class="cb" data-twa="${l.n}">واتساب جاهز</button>`:''}<button class="cb" data-goto="${l.n}">افتح</button>`)).join(''):'<div class="tdone">✓ كل طلباتك اتسجل عليها متابعة النهارده</div>');
+ h+=`<h5>2. بوست بحث للجروبات وإنستجرام (${posts.length})</h5>`+(posts.length?posts.map(l=>{if(TPV[l.n]===undefined)TPV[l.n]=(tDoy()+l.n)%3;return row('#'+l.n+' '+esc(String(l.title).slice(0,60)),'بوست النهارده جاهز من بيانات الطلب',`<button class="cb" data-tcopy="${l.n}">انسخ البوست</button><button class="cb" data-tnext="${l.n}">نسخة تانية</button>`)+`<div class="post" id="tp${l.n}" style="white-space:pre-wrap;background:#0b1a33;border:1px dashed var(--goldd);border-radius:10px;padding:8px;font-size:14px">${esc(tPost(l,TPV[l.n]))}</div>`}).join('')+`<div class="row" style="margin-top:8px"><a class="cb" href="https://www.facebook.com/groups/feed/" target="_blank" rel="noopener">جروبات فيسبوك</a><a class="cb" href="https://www.instagram.com/" target="_blank" rel="noopener">إنستجرام</a></div><div class="mt" style="margin-top:4px">بالكتير 10 جروبات في اليوم، ونسخة مختلفة في كل جروب.</div>`:'<div class="mt">مفيش طلب ينفع ينزله بوست دلوقتي.</div>');
+ h+=`<h5>3. وحدات جديدة على طلباتك (${newU.length})</h5>`+(newU.length?newU.map(([l,m])=>row(esc(String(m.title).slice(0,60)),'للطلب #'+l.n+(m.src==='مباشر'?' · مالك':m.src==='بروكر'?' · بروكر':''),`<button class="cb" data-goto="${l.n}">افتح</button>`)).join(''):'<div class="mt">مفيش وحدات جديدة من امبارح.</div>');
+ h+=`<h5>4. طلبات مؤكدة تقدر تسحبها (${pool.length})</h5>`+(sug.length?sug.map(l=>row('#'+l.n+' '+esc(String(l.title).slice(0,60)),(l.area?'📍 '+esc(l.area)+' · ':'')+esc(l.budget||''),`<button class="cb" data-claim="${l.n}">اسحب</button>`)).join(''):'<div class="mt">مفيش طلبات مؤكدة فاضية دلوقتي.</div>');
+ return h+'</div>'}
+function tCopy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(()=>tFb(t));return tFb(t)?Promise.resolve():Promise.reject()}
+function tFb(t){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);if(!ok)throw 0;return true}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!data)return;const d=t.dataset;
+ if(d.twa){const l=data.leads.find(x=>x.n===+d.twa),p=phones(l.owner)[0];if(!p)return;const a=tlist('ss_wa_');
+  if(!a.includes(p)){if(a.length>=10){toast('وصلت 10 أرقام جديدة النهارده. كمّل بكرة علشان الرقم ما يتقفلش');return}a.push(p);tsave('ss_wa_',a)}
+  window.open(wa(p)+'?text='+encodeURIComponent(tWa(l)),'_blank');$('today').innerHTML=todayHTML();return}
+ if(d.tguide){try{localStorage.setItem('mtcrm_guide1','1')}catch(e){}$('today').innerHTML=todayHTML();return}
+ if(d.tnext){const n=+d.tnext;TPV[n]=(TPV[n]||0)+1;const el=$('tp'+n);el&&(el.textContent=tPost(data.leads.find(x=>x.n===n),TPV[n]));return}
+ if(d.tcopy){const n=+d.tcopy,el=$('tp'+n);if(!el)return;const g=tgrp();if(g>=10)toast('وصلت 10 جروبات النهارده. كمّل بكرة');else{try{localStorage.setItem('ss_grp_'+tday(),String(g+1))}catch(e){}}
+  tCopy(el.textContent).then(()=>{t.textContent='اتنسخ ✓';setTimeout(()=>{$('today').innerHTML=todayHTML()},1200)},()=>toast('علّم على البوست وانسخه'));return}
+});
+
 (async()=>{
  let k=null;try{k=new URLSearchParams(location.search).get('k')}catch(e){}
  if(k){try{history.replaceState(null,'',location.pathname)}catch(e){}
@@ -683,6 +739,7 @@ document.getElementById('cS').addEventListener('click',async()=>{const t=documen
  try{const r=await rpc('crm_chat_send',{p_token:tok,p_body:b});if(r.ok){t.value='';await loadChat()}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false});
 window.__chatStart=function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');loadChat();setInterval(()=>{if(pan.classList.contains('hide'))loadChat()},300000)};
 })();
+
 
  load(true);
 })();
