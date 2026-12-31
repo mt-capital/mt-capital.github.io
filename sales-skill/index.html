@@ -258,9 +258,9 @@ const css=`.cfab{position:fixed;bottom:16px;inset-inline-start:14px;z-index:20;b
 .cpan .cf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#1d3868)}.cpan textarea{flex:1;resize:none;min-height:46px;max-height:120px;background:#021230;border:1px solid var(--line,#1d3868);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink,#f7f3ea)}
 .cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:38px;max-width:150px}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const fab=document.createElement('button');fab.className='cfab hide';fab.type='button';fab.innerHTML='💬 Data admin';document.body.appendChild(fab);
+const fab=document.createElement('button');fab.className='cfab hide';fab.type='button';fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>';document.body.appendChild(fab);
 const pan=document.createElement('div');pan.className='cpan hide';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','شات مع Data admin');
-pan.innerHTML=`<div class="ch"><b>Data admin<small>بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل</small></b><select id="cAg" class="hide" aria-label="الموظف"></select><button class="cx" type="button" id="cX" aria-label="قفل">✕</button></div><div class="cl" id="cL"></div><div class="cf" id="cF"><textarea id="cT" maxlength="1000" placeholder="اكتب سؤالك أو اللي محتاجه"></textarea><button class="cs" type="button" id="cS">ابعت</button></div>`;
+pan.innerHTML=`<div class="ch"><b><span translate="no" class="notranslate" dir="ltr">Data admin</span><small>بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل</small></b><select id="cAg" class="hide" aria-label="الموظف"></select><button class="cx" type="button" id="cX" aria-label="قفل">✕</button></div><div class="cl" id="cL"></div><div class="cf" id="cF"><textarea id="cT" maxlength="1000" placeholder="اكتب سؤالك أو اللي محتاجه"></textarea><button class="cs" type="button" id="cS">ابعت</button></div>`;
 document.body.appendChild(pan);
 let ag=null,poll=null,lastSeen=+(localStorage.getItem('mtchat_seen')||0);
 const fmtT=x=>new Date(x).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
@@ -269,11 +269,11 @@ async function loadChat(){if(!tok)return;try{const r=await rpc('crm_chat_list',{
  if(isAd&&r.threads){sel.classList.remove('hide');const cur=r.agent;sel.innerHTML=`<option value="">محادثتي</option>`+r.threads.map(t=>`<option value="${esc(t.agent)}"${t.agent===cur?' selected':''}>${esc(t.name)}${t.waiting?' ('+t.waiting+')':''}</option>`).join('')}
  const own=!ag;document.getElementById('cF').classList.toggle('hide',!own);
  const L=document.getElementById('cL');const ms=r.messages||[];
- L.innerHTML=ms.length?ms.map(m=>`<div class="cm ${m.author==='claude'?'c':'s'}">${esc(m.body)}<small>${m.author==='claude'?'Data admin':'انت'} · ${fmtT(m.at)}${m.author==='staff'&&!m.answered?' · مستني رد':''}</small></div>`).join(''):'<div style="color:var(--mut,#a6b0c4);text-align:center;margin-top:20px">اكتب سؤالك عن طلباتك أو الشغل، وData admin هيرد عليك هنا.</div>';
+ L.innerHTML=ms.length?ms.map(m=>`<div class="cm ${m.author==='claude'?'c':'s'}">${esc(m.body)}<small>${m.author==='claude'?'<span translate="no" class="notranslate" dir="ltr">Data admin</span>':'انت'} · ${fmtT(m.at)}${m.author==='staff'&&!m.answered?' · مستني رد':''}</small></div>`).join(''):'<div style="color:var(--mut,#a6b0c4);text-align:center;margin-top:20px">اكتب سؤالك عن طلباتك أو الشغل، و<span translate="no" class="notranslate" dir="ltr">Data admin</span> هيرد عليك هنا.</div>';
  L.scrollTop=L.scrollHeight;
  if(own){const mx=Math.max(0,...ms.filter(m=>m.author==='claude').map(m=>m.id));if(!pan.classList.contains('hide')&&mx>lastSeen){lastSeen=mx;try{localStorage.setItem('mtchat_seen',String(mx))}catch(e){}}badge(ms)}
 }catch(e){}}
-function badge(ms){const n=ms.filter(m=>m.author==='claude'&&m.id>lastSeen).length;fab.innerHTML='💬 Data admin'+(n?`<i>${n}</i>`:'')}
+function badge(ms){const n=ms.filter(m=>m.author==='claude'&&m.id>lastSeen).length;fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>'+(n?`<i>${n}</i>`:'')}
 fab.addEventListener('click',()=>{pan.classList.remove('hide');fab.classList.add('hide');loadChat();clearInterval(poll);poll=setInterval(loadChat,60000)});
 document.getElementById('cX').addEventListener('click',()=>{pan.classList.add('hide');fab.classList.remove('hide');clearInterval(poll);loadChat()});
 document.getElementById('cAg').addEventListener('change',e=>{ag=e.target.value||null;loadChat()});
