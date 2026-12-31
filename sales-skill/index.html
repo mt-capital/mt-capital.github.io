@@ -45,6 +45,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111c33;border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;z-index:9;max-width:92vw;text-align:center}
 .hide{display:none!important}
 .empty{color:var(--mut);text-align:center;padding:14px}
+.tq{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}.tq:first-of-type{border-top:0}.tq .x{flex:1;min-width:0}.tq h5{margin:0;font-size:15px;color:var(--gold2)}.done{color:var(--green);font-weight:700}
 @media(max-width:420px){.wrap{padding:8px 7px 32px}.btn{font-size:14px;padding:4px 10px}header h1{font-size:21px}}
 </style>
 </head>
@@ -56,16 +57,18 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <div id="vLoad" class="empty">بيحمّل…</div>
 
 <div id="vApp" class="hide">
-<div class="cnt"><div><b id="cMine">0</b>طلباتي</div><div><b id="cWa">0/10</b>واتساب النهارده</div><div><b id="cLate">0</b>محتاج متابعة</div></div>
+<div class="cnt"><div><b id="cMine">0</b>طلباتي</div><div><b id="cWa">0/10</b>أرقام واتساب جديدة</div><div><b id="cGrp">0/10</b>جروبات النهارده</div></div>
+<div class="sec">شغل النهارده</div>
+<div id="today"></div>
 
-<div class="sec">1. طلباتي</div>
+<div class="sec">طلباتي</div>
 <div class="mt" style="margin-bottom:8px">دوس على الطلب: سجّل متابعة، كلم صاحبه، اعمل بوست بحث، أو ضيف وحدة.</div>
 <div id="mine"></div>
 
-<div class="sec">2. طلبات مؤكدة في العام</div>
+<div class="sec">طلبات مؤكدة في العام</div>
 <div id="pool"></div>
 
-<div class="sec">3. دوّر على طلبات جديدة</div>
+<div class="sec">دوّر على طلبات جديدة</div>
 <div class="card">
 <div class="mt">دوس على المنطقة، هيفتح بحث فيسبوك على بوستات «مطلوب شقة» فيها.</div>
 <div class="row" id="fbs" style="margin-top:8px"></div>
@@ -73,7 +76,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:14px;p
 <div id="addBox" class="hide"></div>
 </div>
 
-<div class="sec">4. برومبتات وقواعد</div>
+<div class="sec">برومبتات وقواعد</div>
 <details><summary>برومبت يدور على طلبات (Gemini أو ChatGPT)</summary>
 <div class="pre" id="p1">دوّر على فيسبوك وماركت بليس وجوجل على بوستات «مطلوب» لشراء شقة أو فيلا أو أرض أو محل، اتنشرت في آخر 24 ساعة، في المناطق دي بس: 6 أكتوبر، الشيخ زايد، حدائق أكتوبر، نيو جيزة، أكتوبر الجديدة.
 
@@ -119,6 +122,12 @@ async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{a
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),2600)}
 function show(id){['vLogin','vLoad','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
 const day=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+function grpList(){try{return +(localStorage.getItem('ss_grp_'+day())||0)}catch(e){return 0}}
+function grpAdd(){try{localStorage.setItem('ss_grp_'+day(),String(grpList()+1))}catch(e){}}
+const cday=x=>new Date(x).toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+const fuToday=l=>(l.log||[]).some(a=>a.via==='app'&&a.agent===l.claimed_by&&a.note!=='سحب الطلب'&&cday(a.at)===day());
+const talked=l=>(l.log||[]).some(a=>a.via==='app'&&a.agent===l.claimed_by&&a.note!=='سحب الطلب');
+const doy=()=>{const d=new Date(day()+'T00:00:00Z');return Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5)};
 function waList(){try{return JSON.parse(localStorage.getItem('ss_wa_'+day())||'[]')}catch(e){return[]}}
 function waSave(a){try{localStorage.setItem('ss_wa_'+day(),JSON.stringify(a))}catch(e){}}
 const ago=x=>{const h=(Date.now()-T(x))/36e5;return h<1?'أقل من ساعة':h<48?Math.round(h)+' ساعة':Math.round(h/24)+' يوم'};
@@ -126,6 +135,8 @@ const need=l=>{const s=String(l.title||'').replace(/^\s*مطلوب\s*(للشرا
 const areaOf=l=>noPh(l.area||'');
 const pName=l=>{const n=String(l.owner||'').replace(/(\+?2)?01\d{9}/g,'').replace(/[^\u0600-\u06FFa-zA-Z\s]/g,' ').replace(/\s+/g,' ').trim();return n&&n.length<=25&&!/مالك|بروكر|عميل|رقم/.test(n)?n.split(' ')[0]:''};
 function waText(l){const nm=pName(l),ar=areaOf(l),nd=need(l),inA=ar&&nd.includes(ar.replace(/^ال/,''));
+ const who=me.admin?'فريق عقارات كيميت':String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim()+' من عقارات كيميت';
+ if(talked(l))return `مساء الخير${nm?' يا '+nm:''}، ${l.party==='بروكر'?'العميل لسه بيدور على '+nd+'، ولا حصل جديد؟':'لسه بتدور على '+nd+'، ولا حصل جديد؟'}`;
  return `مساء الخير${nm?' يا '+nm:''}، معاك ${me.admin?'فريق':String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim()+' من'} عقارات كيميت. بخصوص طلبك لـ${nd}${ar&&!inA?' في '+ar:''}، ${l.party==='بروكر'?'لسه العميل بيدور؟':'لسه بتدور؟'}`}
 function postText(l,v){const ar=areaOf(l),nd=need(l),bu=noPh(l.budget)||'[الميزانية]',ct=me.phone?'واتساب '+me.phone+' أو على الخاص':'على الخاص';
  const inA=ar&&nd.includes(ar.replace(/^ال/,'')),loc=ar&&!inA?' في '+ar:'',A=ar||'[المنطقة]';
@@ -141,7 +152,7 @@ async function load(){
   data=d;me=m;$('who').textContent='أهلاً '+String(me.name).replace(/\s*\(.*?\)\s*/g,' ').trim();render();show('vApp')}catch(e){$('vLoad').textContent='مفيش نت، جرّب تاني';show('vLoad')}}
 function matchesHTML(l){const ms=(l.matches||[]).slice().sort((a,b)=>(T(b.added_at)||0)-(T(a.added_at)||0));
  return ms.length?ms.map(m=>{const p=phones(m.phone);return `<div class="m">${m.src==='مباشر'?'<span class="pl dir">مالك</span> ':m.src==='بروكر'?'<span class="pl brk">بروكر</span> ':''}${m.code?'<b>'+esc(m.code)+'</b> ':''}${esc(m.title)}${m.price?'<div class="mt">💰 '+esc(m.price)+'</div>':''}<div class="row" style="margin-top:4px">${p.map(x=>`<a class="btn sm" href="tel:${x}">📞 ${x}</a><a class="btn sm" href="https://wa.me/2${x}" target="_blank" rel="noopener">واتساب</a>`).join('')}${/^https:\/\//.test(m.link||'')?`<a class="btn sm" href="${esc(m.link)}" target="_blank" rel="noopener">${/aqaratkemet/.test(m.link)?'صفحة الوحدة':'البوست'}</a>`:''}</div></div>`}).join(''):'<div class="mt">مفيش وحدات على الطلب ده لسه.</div>'}
-function mineHTML(l){const isO=open.has(l.n),lt=Date.now()-T(l.touch_at||l.claimed_at||l.sent_at)>864e5,ph=phones(l.owner),canPost=l.party!=='بروكر'||l.ready==='جاهز',v=pv[l.n]||0;
+function mineHTML(l){const isO=open.has(l.n),_v=pv[l.n]===undefined?(pv[l.n]=(doy()+l.n)%3):0,lt=Date.now()-T(l.touch_at||l.claimed_at||l.sent_at)>864e5,ph=phones(l.owner),canPost=l.party!=='بروكر'||l.ready==='جاهز',v=pv[l.n]||0;
  let h=`<article class="lead${lt?' late':''}"><button class="lh" data-tog="${l.n}"><div class="row"><b>#${l.n}</b>${l.area?'<span class="pl area">📍 '+esc(l.area)+'</span>':''}${l.party==='بروكر'?'<span class="pl brk">بروكر</span>':l.party==='مباشر'?'<span class="pl dir">مباشر</span>':''}${lt?'<span class="pl red">فات يوم من غير متابعة</span>':''}</div><div class="tt">${esc(l.title)}</div><div class="mt">${esc(l.budget||'')}${(l.matches||[]).length?' · '+(l.matches||[]).length+' وحدة مناسبة':''} · آخر متابعة من ${ago(l.touch_at||l.claimed_at||l.sent_at)}</div></button>`;
  if(isO)h+=`<div class="body">
 <div class="box"><h4>سجّل متابعة النهارده</h4><div class="row">${['اشترى','كنسل','أجّل','لسه بيدور'].map(x=>`<button class="btn sm" data-fu="${x}" data-n="${l.n}">${x}</button>`).join('')}</div></div>
@@ -156,7 +167,17 @@ function render(){
  const mine=L.filter(l=>l.claimed_by===me.key&&!closed(l)).sort((a,b)=>T(a.touch_at||a.claimed_at)-T(b.touch_at||b.claimed_at));
  const pool=L.filter(l=>!l.claimed_by&&!closed(l)&&l.ready==='جاهز').sort((a,b)=>b.n-a.n);
  const wait=L.filter(l=>!l.claimed_by&&!closed(l)&&l.ready!=='جاهز').length;
- $('cMine').textContent=mine.length;$('cWa').textContent=waList().length+'/10';$('cLate').textContent=mine.filter(l=>Date.now()-T(l.touch_at||l.claimed_at||l.sent_at)>864e5).length;
+ $('cMine').textContent=mine.length;$('cWa').textContent=waList().length+'/10';$('cGrp').textContent=grpList()+'/10';
+ const due=mine.filter(l=>!fuToday(l)),posts=mine.filter(l=>l.party!=='بروكر'||l.ready==='جاهز'),
+  newU=mine.flatMap(l=>(l.matches||[]).filter(m=>m.added_at&&Date.now()-T(m.added_at)<864e5).map(m=>[l,m])),
+  myAreas=mine.map(l=>String(l.area||'')).join(' '),sug=pool.slice().sort((a,b)=>(myAreas.includes(String(b.area||'').split(/[–-]/).pop().trim())?1:0)-(myAreas.includes(String(a.area||'').split(/[–-]/).pop().trim())?1:0)).slice(0,3);
+ const row=(t,sub,btn)=>`<div class="tq"><div class="x"><div class="tt" style="font-size:15px">${t}</div>${sub?`<div class="mt">${sub}</div>`:''}</div>${btn}</div>`;
+ let th='';
+ th+=`<div class="card"><h5 style="margin:0 0 4px;color:var(--gold2)">1. كلّم أصحاب طلباتك (${due.length})</h5>${due.length?due.map(l=>row('#'+l.n+' '+esc(String(l.title).slice(0,60)),(l.area?'📍 '+esc(l.area)+' · ':'')+(talked(l)?'متابعة':'أول مكالمة')+' · الرسالة جاهزة',`<button class="btn sm gold" data-go="${l.n}">افتح</button>`)).join(''):'<div class="done">✓ كل طلباتك اتسجل عليها متابعة النهارده</div>'}</div>`;
+ th+=`<div class="card"><h5 style="margin:0 0 4px;color:var(--gold2)">2. انزل بوست بحث (${posts.length})</h5>${posts.length?posts.map(l=>row('#'+l.n+' '+esc(String(l.title).slice(0,60)),'بوست النهارده جاهز، ومختلف عن امبارح',`<button class="btn sm gold" data-go="${l.n}">افتح</button>`)).join(''):'<div class="mt">مفيش طلب ينفع ينزله بوست دلوقتي.</div>'}<div class="mt" style="margin-top:4px">بالكتير 10 جروبات في اليوم، ونسخة مختلفة في كل جروب.</div></div>`;
+ th+=`<div class="card"><h5 style="margin:0 0 4px;color:var(--gold2)">3. وحدات جديدة على طلباتك (${newU.length})</h5>${newU.length?newU.map(([l,m])=>row(esc(String(m.title).slice(0,60)),'للطلب #'+l.n+(m.src==='مباشر'?' · مالك':m.src==='بروكر'?' · بروكر':''),`<button class="btn sm" data-go="${l.n}">افتح</button>`)).join(''):'<div class="mt">مفيش وحدات جديدة من امبارح.</div>'}</div>`;
+ th+=`<div class="card"><h5 style="margin:0 0 4px;color:var(--gold2)">4. طلبات مؤكدة تقدر تسحبها (${pool.length})</h5>${sug.length?sug.map(l=>row('#'+l.n+' '+esc(String(l.title).slice(0,60)),(l.area?'📍 '+esc(l.area)+' · ':'')+esc(l.budget||''),`<button class="btn sm gold" data-claim="${l.n}">اسحب</button>`)).join(''):'<div class="mt">مفيش طلبات مؤكدة فاضية دلوقتي.</div>'}</div>`;
+ $('today').innerHTML=th;
  $('mine').innerHTML=mine.length?mine.map(mineHTML).join(''):'<div class="empty">مفيش طلبات معاك. اسحب طلب مؤكد من تحت.</div>';
  $('pool').innerHTML=(pool.length?pool.map(poolHTML).join(''):'<div class="empty">مفيش طلبات مؤكدة فاضية دلوقتي.</div>')+(wait?`<div class="mt" style="text-align:center">و${wait} طلب مستني تأكيد سليم، تقدر تشوفهم في الـCRM.</div>`:'');
 }
@@ -208,7 +229,8 @@ async function amSave(n,btn){const q=k=>document.querySelector(`[data-${k}="${n}
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.tog){const n=+d.tog;open.has(n)?open.delete(n):open.add(n);render();return}
  if(d.copy){copyEl($(d.copy),t);return}
- if(d.copypost){copyEl($('post'+d.copypost),t);return}
+ if(d.copypost){const g=grpList();if(g>=10)toast('وصلت 10 جروبات النهارده. كمّل بكرة');else{grpAdd();$('cGrp').textContent=(g+1)+'/10'}copyEl($('post'+d.copypost),t);return}
+ if(d.go){const n=+d.go;open.add(n);render();const el=document.querySelector(`[data-tog="${n}"]`);el&&el.scrollIntoView({block:'start',behavior:'smooth'});return}
  if(d.nextpost){const n=+d.nextpost;pv[n]=(pv[n]||0)+1;$('post'+n).textContent=postText(data.leads.find(x=>x.n===n),pv[n]);return}
  if(d.wa){const l=data.leads.find(x=>x.n===+d.wa),p=phones(l.owner)[0];if(!p)return;const a=waList();
   if(!a.includes(p)){if(a.length>=10){toast('وصلت 10 أرقام جديدة النهارده. كمّل بكرة علشان الرقم ما يتقفلش');return}a.push(p);waSave(a);$('cWa').textContent=a.length+'/10'}
