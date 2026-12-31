@@ -719,101 +719,157 @@ const css=`.cfab{position:fixed;bottom:16px;inset-inline-start:14px;z-index:20;b
 .cpan .cf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#1d3868)}.cpan textarea{flex:1;resize:none;min-height:46px;max-height:120px;background:#021230;border:1px solid var(--line,#1d3868);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink,#f7f3ea)}
 .cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:40px;flex:1;font:inherit;font-size:15px}.cpan .cpk{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line,#1d3868)}.cpan .cpk label{font-weight:700;font-size:13px;color:var(--mut,#a6b0c4);white-space:nowrap}.cpan .cm.a{border-color:#d9aa62;background:#3a2c0c}.cnb{position:fixed;bottom:74px;inset-inline-start:14px;z-index:20;background:#06193d;color:var(--ink,#f7f3ea);border:1px solid var(--gold,#d9aa62);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.5)}.crs{position:fixed;top:8px;inset-inline:8px;max-width:520px;margin:0 auto;z-index:30;display:flex;flex-direction:column;gap:6px}.crs.hide{display:none}.crs .ri{display:flex;gap:6px;align-items:center;background:#3a2c0c;border:1px solid #d9aa62;border-radius:14px;padding:8px 10px;color:#f7f3ea;box-shadow:0 8px 20px rgba(0,0,0,.6)}.crs .ri div{flex:1}.crs small{display:block;color:#e9dcc0;font-size:12px;line-height:1.5}.crs button{border:0;border-radius:10px;min-height:40px;padding:0 12px;font:inherit;font-weight:800;background:linear-gradient(135deg,#f3d38a,#b07d3e);color:#0b1a33}.crs button.no{background:#21345a;color:#f7f3ea}.lnk{display:block;margin:10px auto 0;background:none;border:0;color:var(--gold,#d9aa62);text-decoration:underline;font:inherit;font-weight:700;min-height:40px;cursor:pointer}#fBox{margin-top:12px;padding:12px;border:1px solid var(--line,#1d3868);border-radius:14px;text-align:center}#fBox.hide{display:none}#fBox .pin{margin-top:8px}.cpm{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}.cpm.hide{display:none}.cwb{padding:8px 12px;border-bottom:1px solid var(--line,#1d3868);font-size:13px;display:flex;flex-direction:column;gap:6px;max-height:40%;overflow:auto}.cwb.hide{display:none}.cwb .wa2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cwb select{flex:1;min-height:38px}.cwb button{border:0;border-radius:10px;min-height:38px;padding:0 12px;font:inherit;font-weight:800;background:linear-gradient(135deg,#f3d38a,#b07d3e);color:#0b1a33}.cwb button.no{background:#21345a;color:#f7f3ea}.cwb a{color:var(--gold,#d9aa62)}.cpan .cm.y{align-self:center;background:transparent;border:1px dashed var(--line,#1d3868);font-size:13px;color:var(--mut,#a6b0c4);max-width:95%}.cpb{background:#06193d;border:1px solid var(--gold,#d9aa62);border-radius:16px;padding:16px;max-width:380px;width:100%;display:flex;flex-direction:column;gap:8px;text-align:center;color:var(--ink,#f7f3ea)}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const fab=document.createElement('button');fab.className='cfab hide';fab.type='button';fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>';document.body.appendChild(fab);
-const pan=document.createElement('div');pan.className='cpan hide';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','شات مع Data admin');
-pan.innerHTML=`<div class="ch"><b id="cTi"></b><button class="cx" type="button" id="cX" aria-label="قفل">✕</button></div><div class="cpk"><label for="cAg">بتكلم مين؟</label><select id="cAg" aria-label="بتكلم مين"><option value="d">🤖 Data admin</option></select></div><div class="cwb hide" id="cW"></div><div class="cl" id="cL"></div><div class="cf" id="cF"><textarea id="cT" maxlength="1000" placeholder="اكتب سؤالك أو اللي محتاجه"></textarea><button class="cs" type="button" id="cS">ابعت</button></div>`;
-document.body.appendChild(pan);
+const css2=`.cfab2{position:fixed;bottom:14px;right:14px;z-index:22;width:58px;height:58px;border-radius:50%;border:0;background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;font-size:26px;box-shadow:0 6px 18px rgba(0,0,0,.5)}.cfab2 i{position:absolute;top:-4px;left:-4px;font-style:normal;background:#c0392b;color:#fff;border-radius:999px;padding:0 6px;font-size:12px;min-width:20px;line-height:20px;font-weight:800}
+.cdock{position:fixed;bottom:0;right:84px;z-index:21;display:flex;flex-direction:row;align-items:flex-end;gap:10px;pointer-events:none;direction:rtl}
+.cw{pointer-events:auto;width:320px;height:min(470px,78vh);background:#06193d;border:1px solid var(--gold,#d9aa62);border-bottom:0;border-radius:14px 14px 0 0;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.6)}.cw.min{height:auto;width:240px}.cw.min>:not(.cwh){display:none!important}
+.cwh{display:flex;align-items:center;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line,#1d3868);background:#0a2550;border-radius:14px 14px 0 0}
+.cwt{flex:1;min-width:0;text-align:start;background:none;border:0;color:var(--ink,#f7f3ea);font:inherit;font-weight:800;font-size:14px;padding:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cwt small{display:block;color:var(--mut,#a6b0c4);font-weight:600;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.cx2{background:none;border:0;color:var(--ink,#f7f3ea);min-width:36px;min-height:36px;border-radius:8px;font-size:15px}.cx2:hover{background:#13305f}
+.cwu{font-style:normal;background:#c0392b;color:#fff;border-radius:999px;padding:0 6px;font-size:12px;font-weight:800}
+.cw .cl{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.cw .cm{max-width:88%;padding:7px 10px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px;line-height:1.55}.cw .cm.s{align-self:flex-start;background:#13305f}.cw .cm.c{align-self:flex-end;background:#2a2410;border:1px solid #5b4a26}.cw .cm.a{border-color:#d9aa62;background:#3a2c0c}.cw .cm small{display:block;color:var(--mut,#a6b0c4);font-size:11px;margin-top:2px}
+.cw .cf{display:flex;gap:6px;padding:6px;border-top:1px solid var(--line,#1d3868)}.cw textarea{flex:1;resize:none;min-height:42px;max-height:110px;background:#021230;border:1px solid var(--line,#1d3868);border-radius:12px;padding:7px 9px;font:inherit;font-size:16px;color:var(--ink,#f7f3ea)}
+.cw .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:62px;font-weight:800}
+.cwb2{border-bottom:1px solid var(--line,#1d3868);font-size:13px}.cwb2 summary{padding:7px 10px;cursor:pointer;font-weight:700;color:var(--gold,#d9aa62)}.cwbi{padding:0 10px 8px;display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto}
+.cwbi .wa2{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cwbi select,.cwbi input{flex:1;min-width:0;min-height:38px;background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;font:inherit;font-size:15px;padding:0 8px}
+.cwbi button{border:0;border-radius:10px;min-height:38px;padding:0 10px;font:inherit;font-weight:800;background:linear-gradient(135deg,#f3d38a,#b07d3e);color:#0b1a33}.cwbi button.no{background:#21345a;color:#f7f3ea}.cwbi a{color:var(--gold,#d9aa62)}
+.cheads{display:none}
+.clst{position:fixed;bottom:82px;right:14px;z-index:23;width:min(340px,calc(100vw - 28px));max-height:70vh;overflow-y:auto;background:#06193d;border:1px solid var(--gold,#d9aa62);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.7);padding:4px 6px 8px}
+.clst .lh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px;font-weight:800}.clst h4{margin:8px 8px 2px;font-size:12px;color:var(--mut,#a6b0c4)}
+.clst .cr{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:none;border:0;border-radius:10px;padding:8px 10px;color:var(--ink,#f7f3ea);font:inherit;font-size:15px;min-height:46px}.clst .cr:hover,.clst .cr:focus{background:#13305f}
+.clst .cr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clst .cr small{display:block;color:var(--mut,#a6b0c4);font-size:12px;overflow:hidden;text-overflow:ellipsis}.clst .cr i{font-style:normal;background:#c0392b;color:#fff;border-radius:999px;padding:0 7px;font-size:12px;font-weight:800}
+@media (max-width:699px){.cdock{right:0;left:0;gap:0}.cw{width:100%;height:min(84vh,640px);border-radius:16px 16px 0 0}.cw:not(.act),.cdock.hid .cw{display:none}
+.cheads{display:flex;gap:6px;overflow-x:auto;padding:6px 8px;border-bottom:1px solid var(--line,#1d3868)}.cheads button{flex:none;background:#13305f;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:999px;min-height:36px;padding:0 12px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap}.cheads button.on{border-color:var(--gold,#d9aa62)}.cheads i{font-style:normal;background:#c0392b;color:#fff;border-radius:999px;padding:0 5px;font-size:11px}}`;
+const st2=document.createElement('style');st2.textContent=css2;document.head.appendChild(st2);
+const fab=document.createElement('button');fab.className='cfab2 hide';fab.type='button';fab.setAttribute('aria-label','المحادثات');fab.innerHTML='💬';document.body.appendChild(fab);
+const dock=document.createElement('div');dock.className='cdock';document.body.appendChild(dock);
+const lst=document.createElement('div');lst.className='clst hide';lst.setAttribute('role','dialog');lst.setAttribute('aria-label','بتكلم مين؟');document.body.appendChild(lst);
 const DA='<span translate="no" class="notranslate" dir="ltr">Data admin</span>';
-let web=[],onl=[],wNow=null,pv=null,dmTotal=0,actx=null,tk=0,ready=false;const baseT=document.title;
-let cur='d',poll=null,busy=false,again=false,sig='',people=[],pairs=[],threads=null,myKey=null,dCount=0,tick=0,lastSeen=+(localStorage.getItem('mtchat_seen')||0);
-const sel=document.getElementById('cAg'),L=document.getElementById('cL');
+let web=[],onl=[],pv=null,dmTotal=0,actx=null,tk=0,ready=false,wU=0;const baseT=document.title;
+let people=[],pairs=[],threads=null,myKey=null,dCount=0,lastSeen=+(localStorage.getItem('mtchat_seen')||0);
+let wins=[],act=null,mobHid=false,lstOpen=false,hrs=true;
+const mq=window.matchMedia('(max-width:699px)'),isMob=()=>mq.matches,maxW=()=>isMob()?8:Math.max(1,Math.floor((innerWidth-100)/330));
+const okKey=k=>typeof k==='string'&&/^(d|m:[^|]+|w:\d+|d:[^|]+|p:[^|]+\|[^|]+)$/.test(k);
 const fmtT=x=>new Date(x).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 const nm=k=>{const p=people.find(x=>x.key===k);if(p)return p.name;const t=(threads||[]).find(x=>x.agent===k);if(t)return t.name;for(const q of pairs){if(q.a===k)return q.an;if(q.b===k)return q.bn}return k};
-function opts(){const isAd=window.__chatAdmin;
- let h=`<option value="d">🤖 Data admin${isAd?' (محادثتي)':''}${dCount?' ('+dCount+' جديد)':''}</option>`+(isAd?'<option value="m:*">📢 رسالة للكل</option>':'');
- if(people.length)h+='<optgroup label="الفريق (رسايل خاصة)">'+people.map(p=>`<option value="m:${esc(p.key)}">${p.admin?'👤':'💬'} ${esc(p.name)}${p.unread?' ('+p.unread+' جديد)':''}</option>`).join('')+'</optgroup>';
- if(web.length)h+='<optgroup label="🌐 شات الموقع">'+web.map(c=>`<option value="w:${c.id}">🌐 ${esc(c.code||'')} ${c.name?esc(c.name):''}${c.summary?' – '+esc(c.summary.slice(0,40)):''}${isAd?(c.assigned?' ← '+esc(c.aname||''):' (مستني حد أونلاين)'):''}${c.unread?' ('+c.unread+' جديد)':''}</option>`).join('')+'</optgroup>';
- if(isAd&&threads&&threads.length)h+='<optgroup label="شات كل موظف مع Data admin">'+threads.map(t=>`<option value="d:${esc(t.agent)}">${esc(t.name)} ↔ Data admin${t.waiting?' ('+t.waiting+' مستني)':''}</option>`).join('')+'</optgroup>';
- if(isAd&&pairs.length)h+='<optgroup label="بين الفريق (قراءة بس)">'+pairs.map(q=>`<option value="p:${esc(q.a)}|${esc(q.b)}">${esc(q.an)} ↔ ${esc(q.bn)}</option>`).join('')+'</optgroup>';
- if(h!==sel.__h&&document.activeElement!==sel){sel.__h=h;sel.innerHTML=h;sel.value=cur;if(sel.value!==cur){cur='d';sel.value='d';sig=''}}}
-function head(){if(!cur.startsWith('w:')){const wb=document.getElementById('cW');if(wb)wb.classList.add('hide')}const v=cur,T=document.getElementById('cTi'),F=document.getElementById('cF'),ta=document.getElementById('cT');let t,s,ph='';
- if(v==='d'){t=DA;s='بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل';ph='اكتب سؤالك أو اللي محتاجه'}
- else if(v.startsWith('d:')){t=esc(nm(v.slice(2)))+' ↔ '+DA;s='اللي تكتبه هنا يوصله باسم محمود';ph='اكتب لـ'+nm(v.slice(2))}
- else if(v.startsWith('w:')){const c=web.find(x=>x.id==v.slice(2))||{};t='🌐 '+esc(c.code||'')+' '+(c.name?esc(c.name):'زائر من الموقع');s='بيكلمك من شات الموقع، ردك بيوصله على طول';ph='اكتب ردك للزائر'}
- else if(v==='m:*'){t='📢 رسالة للكل';s='بتوصل لكل الفريق باسم «محمود»، وكل واحد يرد عليك خاص';ph='اكتب رسالة لكل الفريق'}
- else if(v.startsWith('m:')){t=esc(nm(v.slice(2)));s='رسايل خاصة بينك وبين '+esc(nm(v.slice(2)));ph='اكتب رسالة لـ'+nm(v.slice(2))}
- else{const [a,b]=v.slice(2).split('|');t=esc(nm(a))+' ↔ '+esc(nm(b));s='قراءة بس'}
- T.innerHTML=t+'<small>'+s+'</small>';F.classList.toggle('hide',v.startsWith('p:'));if(ph&&ta.placeholder!==ph)ta.placeholder=ph}
-function draw(list,key,empty){if(key===sig)return;const atEnd=!sig||L.scrollHeight-L.scrollTop-L.clientHeight<80;sig=key;
+function unreadOf(k){if(k==='d')return dCount;if(k.startsWith('m:')){const p=people.find(x=>x.key===k.slice(2));return p?p.unread||0:0}if(k.startsWith('w:')){const c=web.find(x=>x.id==k.slice(2));return c?c.unread||0:0}if(k.startsWith('d:')){const t=(threads||[]).find(x=>x.agent===k.slice(2));return t?t.waiting||0:0}return 0}
+function info(v){const isAd=window.__chatAdmin;
+ if(v==='d')return{t:DA+(isAd?' (محادثتي)':''),s:'بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل',ph:'اكتب سؤالك أو اللي محتاجه',plain:'Data admin'};
+ if(v.startsWith('d:')){const n=nm(v.slice(2));return{t:esc(n)+' ↔ '+DA,s:'اللي تكتبه هنا يوصله باسم محمود',ph:'اكتب لـ'+n,plain:n+' ↔ Data admin'}}
+ if(v.startsWith('w:')){const c=web.find(x=>x.id==v.slice(2))||{};const n=(c.code||'')+' '+(c.name||'زائر من الموقع');return{t:'🌐 '+esc(n),s:isAd&&c.assigned?'مع '+esc(c.aname||''):'بيكلمك من شات الموقع، ردك بيوصله على طول',ph:'اكتب ردك للزائر',plain:'🌐 '+n}}
+ if(v==='m:*')return{t:'📢 رسالة للكل',s:'بتوصل لكل الفريق باسم «محمود»',ph:'اكتب رسالة لكل الفريق',plain:'📢 رسالة للكل'};
+ if(v.startsWith('m:')){const n=nm(v.slice(2));return{t:esc(n),s:'رسايل خاصة بينك وبين '+esc(n),ph:'اكتب رسالة لـ'+n,plain:n}}
+ const [a,b]=v.slice(2).split('|');return{t:esc(nm(a))+' ↔ '+esc(nm(b)),s:'قراءة بس',ro:true,plain:nm(a)+' ↔ '+nm(b)}}
+function rowH(k,icon,label,extra){const u=unreadOf(k);return `<button type="button" class="cr" data-k="${esc(k)}"><b>${icon}</b><span>${label}${extra?'<small>'+extra+'</small>':''}</span>${u?'<i>'+u+'</i>':''}</button>`}
+function renderList(){if(!lstOpen)return;const isAd=window.__chatAdmin;
+ let h=`<div class="lh"><span>بتكلم مين؟</span><button type="button" class="cx2" data-x="1" aria-label="اقفل">✕</button></div>`+rowH('d','🤖',DA+(isAd?' (محادثتي)':''),'بيرد على أسئلة الشغل')+(isAd?rowH('m:*','📢','رسالة للكل','لكل الفريق مرة واحدة'):'');
+ if(web.length)h+='<h4>🌐 شات الموقع</h4>'+web.map(c=>rowH('w:'+c.id,'🌐',esc((c.code||'')+' '+(c.name||'زائر')),[c.summary?esc(c.summary.slice(0,50)):'',isAd?(c.assigned?'← '+esc(c.aname||''):'مستني حد أونلاين'):''].filter(Boolean).join(' · '))).join('');
+ if(people.length)h+='<h4>الفريق (رسايل خاصة)</h4>'+people.map(p=>rowH('m:'+p.key,p.admin?'👤':'💬',esc(p.name))).join('');
+ if(isAd&&threads&&threads.length)h+='<h4>شات كل موظف مع Data admin</h4>'+threads.map(t=>rowH('d:'+t.agent,'🤖',esc(t.name)+' ↔ '+DA)).join('');
+ if(isAd&&pairs.length)h+='<h4>بين الفريق (قراءة بس)</h4>'+pairs.map(q=>rowH('p:'+q.a+'|'+q.b,'👁',esc(q.an)+' ↔ '+esc(q.bn))).join('');
+ if(lst.__h!==h){lst.__h=h;lst.innerHTML=h}}
+function showList(on){lstOpen=on;lst.classList.toggle('hide',!on);if(on){renderList();bg()}}
+function mkWin(k){const el=document.createElement('div');el.className='cw';el.dataset.k=k;el.setAttribute('role','dialog');
+ el.innerHTML=`<div class="cwh"><button type="button" class="cwt"></button><i class="cwu hide"></i><button type="button" class="cx2 cwm" aria-label="صغّر">▁</button><button type="button" class="cx2 cwc" aria-label="اقفل الشباك">✕</button></div><div class="cheads"></div><details class="cwb2 hide"><summary></summary><div class="cwbi"></div></details><div class="cl"></div><div class="cf"><textarea maxlength="1000"></textarea><button class="cs" type="button">ابعت</button></div>`;
+ const w={k,el,L:el.querySelector('.cl'),ta:el.querySelector('textarea'),bar:el.querySelector('.cwb2'),bi:el.querySelector('.cwbi'),sm:el.querySelector('summary'),sig:'',min:false,busy:false,again:false,wNow:null};
+ el.querySelector('.cwt').addEventListener('click',()=>{if(isMob())return;w.min=!w.min;layout();if(!w.min){w.sig='';loadWin(w)}});
+ el.querySelector('.cwm').addEventListener('click',()=>{if(isMob())mobHid=true;else w.min=true;layout()});
+ el.querySelector('.cwc').addEventListener('click',()=>closeWin(k));
+ el.querySelector('.cs').addEventListener('click',()=>send(w));
+ w.ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!isMob()&&window.matchMedia('(pointer:fine)').matches){e.preventDefault();send(w)}});
+ el.querySelector('.cheads').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.list){showList(true);return}openWin(b.dataset.k)});
+ w.bi.addEventListener('click',e=>barAct(w,e));
+ return w}
+function layout(){const m=isMob();
+ wins.forEach((w,i)=>{if(dock.children[i]!==w.el)dock.insertBefore(w.el,dock.children[i]||null)});
+ if(!wins.find(x=>x.k===act))act=wins[0]?wins[0].k:null;
+ wins.forEach(w=>{w.el.classList.toggle('act',w.k===act);w.el.classList.toggle('min',!m&&w.min);paint(w)});
+ dock.classList.toggle('hid',m&&mobHid);fab.classList.toggle('hide',!ready||(m&&!!act&&!mobHid));heads();badge()}
+function paint(w){const f=info(w.k),h=f.t+'<small>'+f.s+'</small>',T=w.el.querySelector('.cwt');if(T.__h!==h){T.__h=h;T.innerHTML=h}
+ const u=unreadOf(w.k),U=w.el.querySelector('.cwu');U.textContent=u;U.classList.toggle('hide',!(u&&w.min&&!isMob()));
+ w.el.querySelector('.cf').classList.toggle('hide',!!f.ro);if(f.ph&&w.ta.placeholder!==f.ph)w.ta.placeholder=f.ph;w.el.setAttribute('aria-label',f.plain)}
+function heads(){if(!isMob())return;const w=wins.find(x=>x.k===act);if(!w)return;
+ const h=wins.map(x=>{const u=x.k===act?0:unreadOf(x.k);return `<button type="button" data-k="${esc(x.k)}" class="${x.k===act?'on':''}">${esc(info(x.k).plain.slice(0,20))}${u?' <i>'+u+'</i>':''}</button>`}).join('')+'<button type="button" data-list="1">☰ كل المحادثات</button>';
+ const H=w.el.querySelector('.cheads');if(H.__h!==h){H.__h=h;H.innerHTML=h}}
+function shownWins(){return isMob()?(mobHid?[]:wins.filter(w=>w.k===act)):wins.filter(w=>!w.min)}
+function isShown(k){return shownWins().some(w=>w.k===k)}
+function openWin(k,bgOpen){if(!okKey(k))return;let w=wins.find(x=>x.k===k);
+ if(bgOpen){if(w||wins.length>=maxW())return;w=mkWin(k);w.min=true;wins.push(w);if(isMob()&&wins.length===1)mobHid=true;layout();return}
+ if(!w){w=mkWin(k);wins.unshift(w);while(wins.length>maxW()){const o=wins.pop();o.el.remove()}}else wins=[w,...wins.filter(x=>x!==w)];
+ w.min=false;act=k;mobHid=false;showList(false);layout();w.sig='';loadWin(w);if(!isMob())setTimeout(()=>{try{w.ta.focus()}catch(e){}},60)}
+function closeWin(k){const w=wins.find(x=>x.k===k);if(!w)return;w.el.remove();wins=wins.filter(x=>x!==w);if(act===k)act=wins[0]?wins[0].k:null;layout();bg()}
+function draw(w,list,key,empty){if(key===w.sig)return;const L=w.L,atEnd=!w.sig||L.scrollHeight-L.scrollTop-L.clientHeight<80;w.sig=key;
  L.innerHTML=list.length?list.map(m=>`<div class="cm ${m.sys?'y':m.mine?'s':'c'}${m.adm?' a':''}">${esc(m.body)}<small>${m.label} · ${fmtT(m.at)}${m.note?' · '+m.note:''}</small></div>`).join(''):`<div style="color:var(--mut,#a6b0c4);text-align:center;margin-top:20px">${empty}</div>`;
  if(atEnd)L.scrollTop=L.scrollHeight}
-async function webLoad(){try{const r=await rpc('crm_web_list',{p_token:tok});if(!r.error){web=r.chats||[];onl=r.online||[]}}catch(e){}}
+async function webLoad(){try{const r=await rpc('crm_web_list',{p_token:tok});if(!r.error){web=r.chats||[];onl=r.online||[];hrs=r.hours!==false}}catch(e){}}
 function setPeople(r){if(r.me)myKey=r.me;if(r.people)people=r.people;if(r.pairs)pairs=r.pairs}
 function countD(ms){return (ms||[]).filter(m=>m.author!=='staff'&&m.id>lastSeen).length}
-let wU=0;function badge(){const n=wU+dCount+(people.length?people.reduce((s,p)=>s+(p.unread||0),0):dmTotal);fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>'+(n?`<i>${n}</i>`:'');const t=(n?'('+n+') ':'')+baseT;if(document.title!==t)document.title=t}
-async function loadChat(){if(!tok)return;if(busy){again=true;return}busy=true;const v=cur;try{
+function badge(){const n=wU+dCount+(people.length?people.reduce((s,p)=>s+(p.unread||0),0):dmTotal);fab.innerHTML='💬'+(n?`<i>${n}</i>`:'');const t=(n?'('+n+') ':'')+baseT;if(document.title!==t)document.title=t}
+async function loadWin(w){if(!tok)return;if(w.busy){w.again=true;return}w.busy=true;const v=w.k;try{
  if(v.startsWith('w:')){
-  const r=await rpc('crm_web_msgs_get',{p_token:tok,p_chat:+v.slice(2)});if(v!==cur)return;if(r.error){cur='d';sig='';return}
-  if(tick++%3===0||!web.length)await webLoad();wNow=r.chat;wBar();
-  const ms=r.messages||[];head();
-  draw(ms.map(m=>m.author==='card'?{body:'اتبعت للزائر زرار «التفاصيل» اللي بيفتح واتساب الشركة',at:m.at,sys:true,label:'كارت التفاصيل',note:''}:({body:m.body,at:m.at,sys:m.author==='system',mine:m.author==='staff'&&m.agent===myKey,adm:m.author==='staff'&&m.agent!==myKey,
-   label:m.author==='visitor'?(r.chat.name?esc(r.chat.name):'الزائر'):m.author==='system'?'🤖 النظام':(m.agent===myKey?'انت':esc(nm(m.agent))),note:''})),v+JSON.stringify(ms.map(m=>m.id)),'مفيش رسايل لسه.');
+  const r=await rpc('crm_web_msgs_get',{p_token:tok,p_chat:+v.slice(2)});if(r.error){toast('المحادثة دي اتقفلت أو اتحوّلت لحد تاني');closeWin(v);await webLoad();renderList();return}
+  if(!web.find(x=>x.id==v.slice(2)))await webLoad();w.wNow=r.chat;wBar(w);
+  const ms=r.messages||[];
+  draw(w,ms.map(m=>m.author==='card'?{body:'اتبعت للزائر زرار «التفاصيل»، بيفتح واتساب المسؤول عن المحادثة (ولو محمود، واتساب الشركة)',at:m.at,sys:true,label:'كارت التفاصيل',note:''}:({body:m.body,at:m.at,sys:m.author==='system',mine:m.author==='staff'&&m.agent===myKey,adm:m.author==='staff'&&m.agent!==myKey,
+   label:m.author==='visitor'?(r.chat.name?esc(r.chat.name):'الزائر'):m.author==='system'?'🤖 النظام':(m.agent===myKey?'انت':esc(nm(m.agent))),note:''})),JSON.stringify(ms.map(m=>m.id)),'مفيش رسايل لسه.');
  }else if(v.startsWith('m:')||v.startsWith('p:')){
-  const r=await rpc('crm_dm_list',v[0]==='m'?{p_token:tok,p_with:v.slice(2)}:{p_token:tok,p_pair:v.slice(2)});if(r.error||v!==cur)return;setPeople(r);
-  const ms=r.messages||[];const pa=v[0]==='p'?v.slice(2).split('|'):null;
-  head();draw(ms.map(m=>({body:m.body,at:m.at,mine:pa?m.from===pa[1]:m.from===myKey,adm:!!m.bc,label:pa?esc(nm(m.from)):(m.from===myKey?'انت':esc(nm(m.from))),note:v==='m:*'?'اتقرت عند '+m.reads+' من '+m.total:[m.bc?'📢 للكل':'',!pa&&m.from===myKey&&m.read?'اتقرت':''].filter(Boolean).join(' · ')})),v+JSON.stringify(ms.map(m=>[m.id,m.read,m.reads])),v==='m:*'?'مفيش رسايل للكل لسه.':pa?'مفيش رسايل بينهم':'ابدأ الكلام هنا، الرسايل بينك وبين '+esc(nm(v.slice(2)))+' بس.');
+  const r=await rpc('crm_dm_list',v[0]==='m'?{p_token:tok,p_with:v.slice(2)}:{p_token:tok,p_pair:v.slice(2)});if(r.error)return;setPeople(r);
+  const ms=r.messages||[],pa=v[0]==='p'?v.slice(2).split('|'):null;
+  draw(w,ms.map(m=>({body:m.body,at:m.at,mine:pa?m.from===pa[1]:m.from===myKey,adm:!!m.bc,label:pa?esc(nm(m.from)):(m.from===myKey?'انت':esc(nm(m.from))),note:v==='m:*'?'اتقرت عند '+m.reads+' من '+m.total:[m.bc?'📢 للكل':'',!pa&&m.from===myKey&&m.read?'اتقرت':''].filter(Boolean).join(' · ')})),JSON.stringify(ms.map(m=>[m.id,m.read,m.reads])),v==='m:*'?'مفيش رسايل للكل لسه.':pa?'مفيش رسايل بينهم':'ابدأ الكلام هنا، الرسايل بينك وبين '+esc(nm(v.slice(2)))+' بس.');
+  const p=people.find(x=>x.key===v.slice(2));if(p)p.unread=0;
  }else{
-  if(!people.length){const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2)}
   const own=v==='d',ak=own?null:v.slice(2);
-  const r=await rpc('crm_chat_list',{p_token:tok,p_agent:ak});if(r.error||v!==cur)return;if(r.threads)threads=r.threads;
-  const ms=r.messages||[];const isAd=window.__chatAdmin;
-  if(own){if(!pan.classList.contains('hide')){const mx=Math.max(0,...ms.filter(m=>m.author!=='staff').map(m=>m.id));if(mx>lastSeen){lastSeen=mx;try{localStorage.setItem('mtchat_seen',String(mx))}catch(e){}}}dCount=countD(ms)}
-  head();draw(ms.map(m=>({body:m.body,at:m.at,adm:m.author==='admin',mine:own?m.author==='staff':m.author==='admin',
-   label:m.author==='claude'?DA:m.author==='admin'?(isAd?'محمود (انت)':'محمود'):(own?'انت':esc(nm(ak))),
-   note:m.author==='staff'&&!m.answered?'مستني رد':''})),v+JSON.stringify(ms.map(m=>[m.id,m.answered])),
+  const r=await rpc('crm_chat_list',{p_token:tok,p_agent:ak});if(r.error)return;if(r.threads)threads=r.threads;
+  const ms=r.messages||[],isAd=window.__chatAdmin;
+  if(own){if(!document.hidden&&isShown('d')){const mx=Math.max(0,...ms.filter(m=>m.author!=='staff').map(m=>m.id));if(mx>lastSeen){lastSeen=mx;try{localStorage.setItem('mtchat_seen',String(mx))}catch(e){}}}dCount=countD(ms)}
+  draw(w,ms.map(m=>({body:m.body,at:m.at,adm:m.author==='admin',mine:own?m.author==='staff':m.author==='admin',
+   label:m.author==='claude'?DA:m.author==='admin'?(isAd?'محمود (انت)':'محمود'):(own?'انت':esc(nm(ak))),note:m.author==='staff'&&!m.answered?'مستني رد':''})),JSON.stringify(ms.map(m=>[m.id,m.answered])),
    own?'اكتب سؤالك عن طلباتك أو الشغل، و'+DA+' هيرد عليك هنا.':'مفيش رسايل في الشات ده لسه.');
  }
- opts();badge();
-}catch(e){}finally{busy=false;if(again){again=false;if(!pan.classList.contains('hide'))loadChat()}}}
-async function bg(){if(!tok||busy)return;try{await webLoad();const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2);const c=await rpc('crm_chat_list',{p_token:tok});if(!c.error){if(c.threads)threads=c.threads;dCount=countD(c.messages)}opts();badge()}catch(e){}}
+ paint(w);heads();badge();
+}catch(e){}finally{w.busy=false;if(w.again){w.again=false;if(isShown(v)&&wins.includes(w))loadWin(w)}}}
+async function bg(){if(!tok)return;try{await webLoad();const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2);const c=await rpc('crm_chat_list',{p_token:tok});if(!c.error){if(c.threads)threads=c.threads;dCount=countD(c.messages)}renderList();layout()}catch(e){}}
 function beep(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;[[880,0],[1320,.14]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
 document.addEventListener('pointerdown',()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}},{passive:true});
 async function notify(title,body,target){if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag:'mtcrm-'+target,renotify:true,icon:'icon-192.png',badge:'icon-192.png',data:{target}};
  try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,o);return}}catch(e){}
  try{const n=new Notification(title,o);n.onclick=()=>{window.focus();openChat(target);n.close()}}catch(e){}}
-function alertMsg(title,body,target){if(!document.hidden&&!pan.classList.contains('hide')&&cur===target)return;beep();notify(title,body,target)}
-async function openChat(t){pan.classList.remove('hide');fab.classList.add('hide');await bg();sel.__h='';cur=t;opts();cur=sel.value||'d';sig='';L.innerHTML='';head();loadChat()}
+function alertMsg(title,body,target){if(!document.hidden&&isShown(target))return;beep();notify(title,body,target);openWin(target,true)}
+function openChat(t){if(okKey(t))openWin(t)}
 async function ping(){if(!tok)return;try{const r=await rpc('crm_chat_ping',{p_token:tok,p_seen:lastSeen});if(r.error)return;
  dCount=r.d_unread||0;const u={};(r.dm||[]).forEach(x=>u[x.from]=x.n);dmTotal=(r.dm||[]).reduce((a,x)=>a+x.n,0);people.forEach(p=>p.unread=u[p.key]||0);
  wU=r.w_unread||0;const c={d:r.d_last?r.d_last.id:0,dm:r.dm_last?r.dm_last.id:0,st:r.st_last?r.st_last.id:0,w:r.w_last?r.w_last.id:0};
  if(pv){if(c.d>pv.d)alertMsg(r.d_last.author==='admin'?'محمود':'Data admin',r.d_last.body,'d');
   if(c.dm>pv.dm&&r.dm_last.unread)alertMsg(r.dm_last.name+(r.dm_last.bc?' 📢 رسالة للكل':''),r.dm_last.body,'m:'+r.dm_last.from);
-  if(c.w>pv.w){alertMsg(r.w_last.new?'🌐 زائر جديد من الموقع':'🌐 رسالة من زائر الموقع',r.w_last.body.replace(/^ملخص من المساعد الذكي: /,''),'w:'+r.w_last.chat);webLoad().then(()=>{opts()})}
+  if(c.w>pv.w){await webLoad();alertMsg(r.w_last.new?'🌐 زائر جديد من الموقع':'🌐 رسالة من زائر الموقع',r.w_last.body.replace(/^ملخص من المساعد الذكي: /,''),'w:'+r.w_last.chat)}
   if(c.st>pv.st)alertMsg(r.st_last.name+' ← Data admin',r.st_last.body,'d:'+r.st_last.agent)}
- rsBanner(r.resets||null);pv=c;opts();badge()}catch(e){}}
-function loop(){tk++;const vis=!document.hidden;if(tok&&ready&&(vis||tk%10===0)){ping();if(vis&&!pan.classList.contains('hide'))loadChat()}setTimeout(loop,1000)}
+ rsBanner(r.resets||null);pv=c;renderList();layout()}catch(e){}}
+function loop(){tk++;const vis=!document.hidden;if(tok&&ready&&(vis||tk%10===0)){ping();if(vis){shownWins().forEach((w,i)=>{if(i===0||tk%2===0)loadWin(w)});if(tk%3===0&&(lstOpen||wins.some(w=>w.k.startsWith('w:'))))webLoad().then(()=>{renderList();layout()});if(lstOpen&&tk%15===0)bg()}}setTimeout(loop,1000)}
 const nb=document.createElement('button');nb.type='button';nb.className='cnb hide';nb.textContent='🔔 فعّل التنبيهات';document.body.appendChild(nb);
 function nbShow(){nb.classList.toggle('hide',!('Notification' in window)||Notification.permission!=='default'||!ready)}
 nb.addEventListener('click',async()=>{try{await Notification.requestPermission()}catch(e){}beep();nbShow();if(Notification.permission==='granted')toast('التنبيهات اتفعّلت')});
 if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.mtOpen)openChat(e.data.mtOpen)});
-fab.addEventListener('click',()=>{pan.classList.remove('hide');fab.classList.add('hide');sig='';loadChat()});
-document.getElementById('cX').addEventListener('click',()=>{pan.classList.add('hide');fab.classList.remove('hide');bg()});
-sel.addEventListener('change',()=>{cur=sel.value||'d';sig='';L.innerHTML='';head();loadChat()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&ready){ping();if(!pan.classList.contains('hide'))loadChat()}});
-document.getElementById('cS').addEventListener('click',async()=>{const t=document.getElementById('cT'),b=t.value.trim();if(!b)return;const s=document.getElementById('cS');s.disabled=true;const v=cur;
+fab.addEventListener('click',()=>{if(isMob()&&wins.length&&mobHid){mobHid=false;layout();const w=wins.find(x=>x.k===act);if(w){w.sig='';loadWin(w)}return}showList(!lstOpen)});
+lst.addEventListener('click',e=>{if(e.target.closest('[data-x]')){showList(false);return}const b=e.target.closest('[data-k]');if(b)openWin(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lstOpen)showList(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&ready){ping();shownWins().forEach(w=>loadWin(w))}});
+if(mq.addEventListener)mq.addEventListener('change',()=>{mobHid=false;layout()});
+window.addEventListener('resize',()=>{if(isMob())return;while(wins.length>maxW()){const o=wins.pop();o.el.remove()}layout()});
+async function send(w){const t=w.ta,b=t.value.trim();if(!b)return;const s=w.el.querySelector('.cs');s.disabled=true;const v=w.k;
  try{let r;if(v==='d')r=await rpc('crm_chat_send',{p_token:tok,p_body:b});else if(v.startsWith('d:'))r=await rpc('crm_chat_send',{p_token:tok,p_body:b,p_agent:v.slice(2)});else if(v.startsWith('w:'))r=await rpc('crm_web_send',{p_token:tok,p_chat:+v.slice(2),p_body:b});else if(v==='m:*')r=await rpc('crm_dm_broadcast',{p_token:tok,p_body:b});else if(v.startsWith('m:'))r=await rpc('crm_dm_send',{p_token:tok,p_to:v.slice(2),p_body:b});else r={error:'x'};
-  if(r.ok){t.value='';sig='';await loadChat()}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false});
-function wBar(){const B=document.getElementById('cW'),c=wNow;if(!c){B.classList.add('hide');return}const isAd=window.__chatAdmin;
+  if(r.ok){t.value='';w.sig='';await loadWin(w)}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false}
+function wBar(w){const c=w.wNow;if(!c){w.bar.classList.add('hide');return}const isAd=window.__chatAdmin;
+ const sm='ℹ️ '+(c.code||'')+' · بيانات الزائر والأزرار';if(w.sm.textContent!==sm)w.sm.textContent=sm;
  const on=onl.filter(x=>x.online).map(x=>esc(x.name)).join('، ')||'مفيش حد';
- let h=`<div class="wi"><b>كود المحادثة:</b> ${esc(c.code||'')}<br>${c.summary?'<b>طلبه:</b> '+esc(c.summary)+'<br>':''}${c.phone?'<b>رقمه:</b> <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a> ':''}${c.lead?'<b>في الطلبات رقم</b> '+c.lead:''}</div>`;
- if(isAd)h+=`<div class="wa2"><span>🟢 أونلاين: ${on}</span></div><div class="wa2"><label for="cWa">المسؤول:</label><select id="cWa">${onl.map(x=>`<option value="${esc(x.key)}"${x.key===c.assigned?' selected':''}>${x.online?'🟢':'⚪'} ${esc(x.name)}</option>`).join('')}${c.assigned?'':'<option value="" selected>مستني حد أونلاين</option>'}</select><button type="button" id="cWgo">حوّل</button></div>`;
- h+=`<div class="wa2"><button type="button" id="cWcard">ابعت زرار التفاصيل</button><button type="button" id="cWx" class="no">اقفل المحادثة</button></div><div class="wa2"><input id="cWph" inputmode="tel" placeholder="رقم الواتساب بتاعه" aria-label="رقم الواتساب بتاعه" value="${esc(c.phone||'')}"><button type="button" id="cWsv">احفظ الرقم</button></div>`;
- if(B.__h!==h&&!B.contains(document.activeElement)){B.__h=h;B.innerHTML=h}B.classList.remove('hide')}
-document.getElementById('cW').addEventListener('click',async e=>{const v=cur;if(!v.startsWith('w:'))return;
- if(e.target.id==='cWgo'){const k=document.getElementById('cWa').value;if(!k)return;const r=await rpc('crm_web_assign',{p_token:tok,p_chat:+v.slice(2),p_agent:k}).catch(()=>({}));toast(r.ok?'اتحوّلت':'ماتحوّلتش، جرّب تاني');sig='';await webLoad();loadChat()}
- if(e.target.id==='cWcard'){const r=await rpc('crm_web_wacard',{p_token:tok,p_chat:+v.slice(2)}).catch(()=>({}));toast(r.ok?'زرار التفاصيل اتبعت للزائر':'مااتبعتش، جرّب تاني');sig='';loadChat()}
- if(e.target.id==='cWsv'){const r=await rpc('crm_web_setphone',{p_token:tok,p_chat:+v.slice(2),p_phone:document.getElementById('cWph').value}).catch(()=>({}));toast(r.ok?'الرقم اتحفظ على الطلب':r.error==='phone'?'اكتب رقم موبايل مصري صحيح':'ماتحفظش');document.activeElement.blur();sig='';loadChat()}
- if(e.target.id==='cWx'){if(!confirm('تقفل المحادثة دي؟'))return;const r=await rpc('crm_web_close',{p_token:tok,p_chat:+v.slice(2)}).catch(()=>({}));toast(r.ok?'المحادثة اتقفلت':'ماتقفلتش');await webLoad();cur='d';sel.__h='';opts();sig='';head();loadChat()}});
+ let h=(hrs?'':'<div>⏰ دلوقتي بره مواعيد الشغل. الزائر عرف إنكم بتردوا من 10 الصبح (الجمعة من 4 العصر).</div>')+`<div><b>كود المحادثة:</b> ${esc(c.code||'')}<br>${c.summary?'<b>طلبه:</b> '+esc(c.summary)+'<br>':''}${c.phone?'<b>رقمه:</b> <a href="tel:'+esc(c.phone)+'">'+esc(c.phone)+'</a> ':''}${c.lead?'<b>في الطلبات رقم</b> '+c.lead:''}</div>`;
+ if(isAd)h+=`<div class="wa2"><span>🟢 أونلاين: ${on}</span></div><div class="wa2"><label>المسؤول:</label><select class="wsel" aria-label="المسؤول">${onl.map(x=>`<option value="${esc(x.key)}"${x.key===c.assigned?' selected':''}>${x.online?'🟢':'⚪'} ${esc(x.name)}</option>`).join('')}${c.assigned?'':'<option value="" selected>مستني حد أونلاين</option>'}</select><button type="button" data-a="go">حوّل</button></div>`;
+ h+=`<div class="wa2"><button type="button" data-a="card">ابعت زرار التفاصيل</button><button type="button" data-a="x" class="no">اقفل المحادثة</button></div><div class="wa2"><input class="wph" inputmode="tel" placeholder="رقم الواتساب بتاعه" aria-label="رقم الواتساب بتاعه" value="${esc(c.phone||'')}"><button type="button" data-a="sv">احفظ الرقم</button></div>`;
+ if(w.bi.__h!==h&&!w.bi.contains(document.activeElement)){w.bi.__h=h;w.bi.innerHTML=h}w.bar.classList.remove('hide')}
+async function barAct(w,e){const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+w.k.slice(2);
+ if(a==='go'){const k=w.bi.querySelector('.wsel').value;if(!k)return;const r=await rpc('crm_web_assign',{p_token:tok,p_chat:id,p_agent:k}).catch(()=>({}));toast(r.ok?'اتحوّلت':'ماتحوّلتش، جرّب تاني');w.sig='';await webLoad();loadWin(w)}
+ if(a==='card'){const r=await rpc('crm_web_wacard',{p_token:tok,p_chat:id}).catch(()=>({}));toast(r.ok?'زرار التفاصيل اتبعت للزائر':'مااتبعتش، جرّب تاني');w.sig='';loadWin(w)}
+ if(a==='sv'){const r=await rpc('crm_web_setphone',{p_token:tok,p_chat:id,p_phone:w.bi.querySelector('.wph').value}).catch(()=>({}));toast(r.ok?'الرقم اتحفظ على الطلب':r.error==='phone'?'اكتب رقم موبايل مصري صحيح':'ماتحفظش');document.activeElement.blur();w.sig='';loadWin(w)}
+ if(a==='x'){if(!confirm('تقفل المحادثة دي؟'))return;const r=await rpc('crm_web_close',{p_token:tok,p_chat:id}).catch(()=>({}));toast(r.ok?'المحادثة اتقفلت':'ماتقفلتش');await webLoad();closeWin(w.k)}}
 /* admin approvals for forgotten passwords */
 const rb=document.createElement('div');rb.className='crs hide';document.body.appendChild(rb);let rsMax=-1;
 function rsBanner(list){if(!list){rb.classList.add('hide');return}
@@ -846,7 +902,7 @@ $('cpX').addEventListener('click',()=>pm.classList.add('hide'));
 $('cpGo').addEventListener('click',async()=>{const a=$('cp1').value.replace(/\D/g,''),b=$('cp2').value.replace(/\D/g,''),E=$('cpE');if(a.length!==6){E.textContent='الرقم السري 6 أرقام';return}if(a!==b){E.textContent='الرقمين مش زي بعض';return}
  let r;try{r=await rpc('crm_set_pin',{p_token:tok,p_new:a})}catch(x){r={error:'net'}}
  if(r.ok){pm.classList.add('hide');$('cp1').value='';$('cp2').value='';toast('الرقم السري اتغيّر ✅')}else E.textContent=r.error==='weak'?'الرقم ده سهل قوي، اختار غيره':r.error==='same'?'ده نفس الرقم القديم':r.error==='net'?'مفيش نت، جرّب تاني':'ماتحفظش، جرّب تاني'});
-window.__chatStart=async function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');head();await bg();await ping();ready=true;nbShow();let q=null;try{q=new URLSearchParams(location.search).get('chat')}catch(e){}if(q){try{history.replaceState(null,'',location.pathname)}catch(e){}openChat(q)}loop()};
+window.__chatStart=async function(isAdmin){window.__chatAdmin=!!isAdmin;await bg();await ping();ready=true;layout();nbShow();let q=null;try{q=new URLSearchParams(location.search).get('chat')}catch(e){}if(q){try{history.replaceState(null,'',location.pathname)}catch(e){}openChat(q)}loop()};
 })();
 
 
