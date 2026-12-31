@@ -8,151 +8,224 @@
 <title>Sales Skill | عقارات كيميت</title>
 <link rel="icon" href="/crm/icon-192.png">
 <style>
-:root{--bg:#021330;--card:#0a2149;--card2:#0e2a58;--ink:#f7f3ea;--mut:#a6b0c4;--line:#1d3868;--gold:#d9aa62;--gold2:#f3d38a;--goldd:#b07d3e;--red:#ff6b5b;--green:#3fd18a;--gg:linear-gradient(135deg,#f3d38a 0%,#d9aa62 45%,#b07d3e 100%)}
+:root{--bg:#021330;--card:#0a2149;--card2:#0e2a58;--ink:#f7f3ea;--mut:#a6b0c4;--line:#1d3868;--gold:#d9aa62;--gold2:#f3d38a;--goldd:#b07d3e;--red:#ff6b5b;--green:#3fd18a;--org:#e8913a;--gg:linear-gradient(135deg,#f3d38a 0%,#d9aa62 45%,#b07d3e 100%)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Cairo",Tahoma,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:radial-gradient(120% 50% at 50% -10%,#0b2a5e 0%,rgba(2,19,48,0) 60%),var(--bg);min-height:100vh}
-a{color:var(--gold2)}
-.wrap{max-width:760px;margin:0 auto;padding:12px 12px 40px}
-header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
-header img{width:44px;height:44px;border-radius:10px}
-header h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Georgia,"Times New Roman",serif;letter-spacing:.5px}
-header p{margin:2px 0 0;color:var(--mut);font-size:14px}
-.card{background:linear-gradient(180deg,var(--card),#06193d);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
-.card h2{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:8px}
-.num{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:50%;background:var(--gg);color:#0b1a33;font-weight:800;font-size:16px}
-ol,ul{margin:6px 0;padding-inline-start:22px}
-li{margin:3px 0}
-.box{background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0 6px;white-space:pre-wrap;word-wrap:break-word;font-size:15px;line-height:1.75}
-.lbl{font-weight:700;color:var(--gold2);margin-top:10px;font-size:15px}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:6px 16px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line);background:#0b1a33;color:var(--ink);cursor:pointer;flex:1 1 auto}
-.btn.gold{background:var(--gg);color:#0b1a33;border:0}
-.btn.ok{background:var(--green);color:#04210f;border:0}
-.warn{background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.45);color:#ffd2cc;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:15px}
-.tip{color:var(--mut);font-size:14px;margin-top:4px}
-.rules li{margin:6px 0}
-footer{color:var(--mut);text-align:center;font-size:13px;margin-top:8px}
-@media (max-width:420px){.wrap{padding:10px 8px 32px}.card{padding:12px 10px;border-radius:16px}header h1{font-size:22px}.btn{font-size:15px;padding:6px 10px}.box{font-size:14.5px}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Cairo",Tahoma,"Segoe UI",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:var(--gold2)}button,input{font:inherit;color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:10px 10px 40px}
+header{display:flex;align-items:center;gap:10px;padding:4px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+header img{width:42px;height:42px;border-radius:10px}
+header h1{margin:0;font-size:23px;line-height:1.1;font-weight:800;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:Georgia,serif}
+header p{margin:2px 0 0;color:var(--mut);font-size:14px}header .sp{flex:1}
+.sec{margin:16px 0 8px;font-size:18px;font-weight:800;color:var(--gold2)}
+.card{background:linear-gradient(180deg,var(--card),#06193d);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.lead.late{border-color:var(--red)}
+.lh{display:block;width:100%;text-align:start;background:none;border:0;padding:12px;cursor:pointer}
+.tt{font-weight:800;font-size:16px;overflow-wrap:anywhere}.mt{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pl{border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;color:#fff;background:#3b4a66}.pl.dir{background:#0f4a3a}.pl.brk{background:#5a3d0c}.pl.area{background:#24405f}.pl.red{background:#7a2232}
+.body{padding:0 12px 12px;border-top:1px solid var(--line)}
+.box{background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.box h4{margin:0 0 6px;font-size:15px;color:var(--gold2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:#0b1a33;color:var(--ink);cursor:pointer;flex:1 1 auto}
+.btn.gold{background:var(--gg);color:#0b1a33;border:0}.btn.ok{background:var(--green);color:#04210f;border:0}.btn.sm{min-height:38px;font-size:14px;flex:0 1 auto}
+.btn:disabled{opacity:.6}
+.post{white-space:pre-wrap;background:#0b1a33;border:1px dashed var(--goldd);border-radius:10px;padding:10px;margin:6px 0;font-size:15px}
+.m{border-top:1px solid var(--line);padding:8px 0}.m:first-of-type{border-top:0}
+.warn{background:rgba(255,107,91,.12);border:1px solid rgba(255,107,91,.45);color:#ffd2cc;border-radius:12px;padding:8px 12px;font-size:14px;margin-top:8px}
+.note{background:rgba(232,145,58,.14);border:1px solid var(--org);border-radius:12px;padding:10px;font-size:14px;margin-top:8px}
+.cnt{display:flex;gap:8px;margin-bottom:6px}.cnt div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--mut)}.cnt b{display:block;font-size:20px;color:var(--ink)}
+.addf label{display:block;font-weight:700;font-size:14px;margin:8px 0 4px}.addf label i{font-style:normal;color:var(--mut);font-weight:600}
+.addf input{width:100%;background:#021230;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}.addf input:focus{border-color:var(--gold);outline:0}
+.pp{display:flex;gap:8px}.pp button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card2);font-weight:800}.pp button.on{border-color:var(--gold);color:var(--gold2);background:#13305f}
+.err{color:var(--red);font-weight:700;min-height:22px;font-size:14px;margin-top:6px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}summary{font-weight:800;cursor:pointer}
+.pre{white-space:pre-wrap;background:#021230;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#111c33;border:1px solid var(--gold);border-radius:12px;padding:10px 16px;font-weight:700;z-index:9;max-width:92vw;text-align:center}
+.hide{display:none!important}
+.empty{color:var(--mut);text-align:center;padding:14px}
+@media(max-width:420px){.wrap{padding:8px 7px 32px}.btn{font-size:14px;padding:4px 10px}header h1{font-size:21px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
-<img src="/crm/logo-mark.webp" alt="عقارات كيميت" width="44" height="44">
-<div><h1>Sales Skill</h1><p>مساعد السيلز اليومي: 4 خطوات كل يوم</p></div>
-</header>
+<header><img src="/crm/logo-mark.webp" alt="" width="42" height="42"><div><h1>Sales Skill</h1><p id="who">مساعد السيلز اليومي</p></div><span class="sp"></span><a class="btn sm" href="/crm/">الـCRM</a></header>
 
-<section class="card">
-<h2><span class="num">1</span> الـCRM</h2>
-<ol>
-<li>افتح الـCRM وادخل على «العام».</li>
-<li>اسحب طلب مؤكد (اللي عليه زرار «اسحب»). الطلب اللي لسه مستني تأكيد سليم ما بيتسحبش.</li>
-<li>على كل طلب معاك سجّل متابعة النهارده: اشترى، كنسل، أجّل، أو لسه بيدور.</li>
-<li>الطلب اللي فات عليه يوم من غير متابعة بيتعلّم بالأحمر.</li>
-<li>لقيت طلب جديد؟ سجّله من زرار «+ طلب جديد» في الـCRM.</li>
-</ol>
-<div class="lbl">نموذج المتابعة (انسخه واكتبه في الطلب)</div>
-<div class="box" id="t1">كلمته النهارده: [اللي حصل]
-الخطوة الجاية: [هعمل إيه] يوم [اليوم]</div>
-<div class="row">
-<a class="btn gold" href="https://aqaratkemet.com/crm/">افتح الـCRM</a>
-<button class="btn" data-copy="t1">انسخ</button>
+<div id="vLogin" class="card hide"><b>ادخل الأول على الـCRM</b><div class="mt" style="margin:6px 0 10px">افتح اللينك الخاص بيك اللي جالك على واتساب، أو ادخل بالرقم السري، وبعدين ارجع للصفحة دي.</div><a class="btn gold" href="/crm/">ادخل على الـCRM</a></div>
+<div id="vLoad" class="empty">بيحمّل…</div>
+
+<div id="vApp" class="hide">
+<div class="cnt"><div><b id="cMine">0</b>طلباتي</div><div><b id="cWa">0/10</b>واتساب النهارده</div><div><b id="cLate">0</b>محتاج متابعة</div></div>
+
+<div class="sec">1. طلباتي</div>
+<div class="mt" style="margin-bottom:8px">دوس على الطلب: سجّل متابعة، كلم صاحبه، اعمل بوست بحث، أو ضيف وحدة.</div>
+<div id="mine"></div>
+
+<div class="sec">2. طلبات مؤكدة في العام</div>
+<div id="pool"></div>
+
+<div class="sec">3. دوّر على طلبات جديدة</div>
+<div class="card">
+<div class="mt">دوس على المنطقة، هيفتح بحث فيسبوك على بوستات «مطلوب شقة» فيها.</div>
+<div class="row" id="fbs" style="margin-top:8px"></div>
+<div class="row" style="margin-top:10px"><button class="btn gold" id="bAdd">+ سجّل طلب جديد لقيته</button></div>
+<div id="addBox" class="hide"></div>
 </div>
-</section>
 
-<section class="card">
-<h2><span class="num">2</span> طلبات جديدة</h2>
-<p style="margin:0">انسخ البرومبت ده والصقه في Gemini أو Instinct أو ChatGPT.</p>
-<div class="box" id="t2">دوّر على فيسبوك وماركت بليس وجوجل على بوستات «مطلوب» لشراء شقة أو فيلا أو أرض أو محل، اتنشرت في آخر 24 ساعة، في المناطق دي بس: 6 أكتوبر، الشيخ زايد، حدائق أكتوبر، نيو جيزة، أكتوبر الجديدة.
+<div class="sec">4. برومبتات وقواعد</div>
+<details><summary>برومبت يدور على طلبات (Gemini أو ChatGPT)</summary>
+<div class="pre" id="p1">دوّر على فيسبوك وماركت بليس وجوجل على بوستات «مطلوب» لشراء شقة أو فيلا أو أرض أو محل، اتنشرت في آخر 24 ساعة، في المناطق دي بس: 6 أكتوبر، الشيخ زايد، حدائق أكتوبر، نيو جيزة، أكتوبر الجديدة.
 
-لكل بوست رجّعلي:
-- المنطقة
-- نوع الوحدة
-- الميزانية، وكاش ولا تقسيط
-- رقم التليفون لو مكتوب
-- لينك البوست
-- صاحبه مشتري مباشر ولا بروكر، وليه شايف كده
+لكل بوست رجّعلي: المنطقة، نوع الوحدة، الميزانية وكاش ولا تقسيط، رقم التليفون لو مكتوب، لينك البوست، وصاحبه مشتري مباشر ولا بروكر وليه شايف كده.
 
-شيل أي بوست بيع أو إيجار، وأي حاجة مكتوب فيها «بدون عمولة»، وأي بوست مالوش لينك. ما تكتبش أي رقم أو لينك مش موجود فعلاً في البوست.
-رتّبهم في جدول، المشتري المباشر الأول.
-وفي الآخر اقترح عليا مكان أو طريقة أحسن ألاقي فيها طلبات زي دي.</div>
-<div class="row">
-<button class="btn gold" data-copy="t2">انسخ البرومبت</button>
-<a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">افتح Gemini</a>
-<a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">افتح ChatGPT</a>
-</div>
-<p class="tip">أي طلب جديد لقيته سجّله في الـCRM من زرار «+ طلب جديد»: المنطقة، والمطلوب، والميزانية، ورقم صاحب الطلب، ولينك البوست، ومباشر ولا بروكر. لو الرقم متسجل قبل كده الـCRM هينبهك. الطلب بيفضل في العام لحد ما سليم يأكده.</p>
-</section>
-
-<section class="card">
-<h2><span class="num">3</span> واتساب</h2>
-<div class="lbl">مشتري مباشر: أول رسالة</div>
-<div class="box" id="t3">مساء الخير يا [الاسم]، معاك [اسمك] من عقارات كيميت. شفت طلبك لـ[نوع الوحدة] في [المنطقة]، لسه بتدور؟</div>
-<div class="row"><button class="btn" data-copy="t3">انسخ</button></div>
-<div class="lbl">مشتري مباشر: لما يرد</div>
-<div class="box" id="t4">تمام، علشان أبعتلك المناسب بس: الميزانية قد إيه، وكاش ولا تقسيط، ومحتاج تستلم إمتى؟
-ولو حصل جديد، اشتريت أو كنسلت أو أجّلت، ياريت تعرّفني علشان أحدّث طلبك عندنا.</div>
-<div class="row"><button class="btn" data-copy="t4">انسخ</button></div>
-<div class="lbl">بروكر</div>
-<div class="box" id="t5">مساء الخير يا [الاسم]، معاك [اسمك] من عقارات كيميت. شفت طلبك لـ[نوع الوحدة] في [المنطقة]، تحب نشتغل عليه سايد باي سايد، كل واحد بعميله؟</div>
-<div class="row"><button class="btn" data-copy="t5">انسخ</button></div>
-<div class="row"><a class="btn gold" href="https://web.whatsapp.com/" target="_blank" rel="noopener">افتح واتساب ويب</a></div>
-<p class="tip">على الموبايل ابعت من تطبيق واتساب نفسه. غيّر الكلام اللي بين القوسين قبل ما تبعت.</p>
-<div class="warn">بالكتير 10 أرقام جديدة في اليوم، موزعين على اليوم. كل رسالة فيها اسم الشخص وتبدأ بسؤال واحد. ما تبعتش نفس الرسالة بالظبط لكذا حد ورا بعض، علشان واتساب ممكن يقفل الرقم.</div>
-</section>
-
-<section class="card">
-<h2><span class="num">4</span> بوستات بحث للطلبات</h2>
-<p style="margin:0">خد طلب مؤكد من طلباتك على الـCRM، واعمل بيه بوست «مطلوب» يدور على وحدة مناسبة لصاحبه. طلب البروكر ما ينزلوش بوست غير لما يكون موافق سايد باي سايد.</p>
-<div class="lbl">برومبت البوست (الصقه في ChatGPT)</div>
-<div class="box" id="t6">اكتبلي بوست «مطلوب» قصير بالمصري، أدور بيه على وحدة لعميل:
+شيل أي بوست بيع أو إيجار، وأي حاجة مكتوب فيها «بدون عمولة»، وأي بوست مالوش لينك. ما تكتبش أي رقم أو لينك مش موجود فعلاً في البوست. رتّبهم في جدول، المشتري المباشر الأول. وفي الآخر اقترح عليا مكان أو طريقة أحسن ألاقي فيها طلبات زي دي.</div>
+<div class="row"><button class="btn gold" data-copy="p1">انسخ</button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div>
+</details>
+<details><summary>برومبت بوست بحث بـChatGPT (لو عايز صياغة تانية)</summary>
+<div class="pre" id="p2">اكتبلي بوست «مطلوب» قصير بالمصري، أدور بيه على وحدة لعميل:
 المنطقة: [المنطقة]
 المطلوب: [نوع الوحدة والمساحة أو عدد الغرف]
 الميزانية: [الميزانية، كاش ولا تقسيط]
 التشطيب: [متشطب، نص تشطيب، أي حاجة]
 
-يبدأ بكلمة «مطلوب» وبعدها سطر واحد يشد. من غير اسم العميل ولا رقمه، ومن غير أسماء مطورين. وفي الآخر سطر: «اللي عنده وحدة مناسبة يكلمني على [رقمك] أو على الخاص، ويقولي هو المالك ولا بروكر».
-أقل من 60 كلمة، وادّيني 3 نسخ مختلفة شوية علشان ما أكررش نفس البوست في كل جروب، ونسخة رابعة أقصر تنفع ستوري على إنستجرام.</div>
-<div class="row">
-<button class="btn gold" data-copy="t6">انسخ البرومبت</button>
-<a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">افتح ChatGPT</a>
-</div>
-<div class="lbl">انزله فين</div>
-<ul>
-<li>فيسبوك من حسابك: جروبات العقارات في المنطقة، ومعاها جروبات «من المالك» و«بدون وسيط».</li>
-<li>إنستجرام من حسابك: بوست أو ستوري.</li>
+يبدأ بكلمة «مطلوب» وبعدها سطر واحد يشد. من غير اسم العميل ولا رقمه، ومن غير أسماء مطورين. وفي الآخر: «اللي عنده وحدة مناسبة يكلمني على [رقمك] أو على الخاص، ويقولي هو المالك ولا بروكر». أقل من 60 كلمة، و3 نسخ مختلفة شوية، ونسخة أقصر للستوري.</div>
+<div class="row"><button class="btn gold" data-copy="p2">انسخ</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div>
+</details>
+<details open><summary>القواعد</summary>
+<ul style="margin:8px 0;padding-inline-start:20px">
+<li>واتساب: بالكتير 10 أرقام جديدة في اليوم، موزعين، وكل رسالة فيها اسم الشخص وتبدأ بسؤال واحد.</li>
+<li>البوستات: بالكتير 10 جروبات في اليوم، وما تنزلش نفس البوست في نفس الجروب تاني. انزل كمان في جروبات «من المالك» و«بدون وسيط».</li>
+<li>طلب البروكر ما ينزلوش بوست غير لما يكون موافق سايد باي سايد، وياخد وحدات من المالك بس.</li>
+<li>ما نقبلش أي إعلان مكتوب فيه «بدون عمولة»، وما ننزلش إعلان وحدة على السوشيال من غير صورها الحقيقية.</li>
+<li>كل طلب جديد يتسجل من «سجّل طلب جديد»، ومكتوب عليه مباشر ولا بروكر. وكل وحدة جاتلك تتسجل على الطلب ومكتوب عليها مالك ولا بروكر.</li>
 </ul>
-<div class="row">
-<a class="btn" href="https://www.facebook.com/groups/feed/" target="_blank" rel="noopener">افتح فيسبوك</a>
-<a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">افتح إنستجرام</a>
+</details>
 </div>
-<div class="warn">بالكتير 10 جروبات في اليوم، وما تنزلش نفس البوست في نفس الجروب تاني. وفي كل جروب نسخة مختلفة.</div>
-<div class="lbl">حد رد بوحدة؟ سجّلها على الطلب في الـCRM</div>
-<div class="box" id="t7">وحدة من البوست: [المنطقة، المساحة، السعر]
-صاحبها: [مالك أو بروكر]، رقمه [الرقم]
-لينك: [لو فيه]</div>
-<div class="row"><button class="btn" data-copy="t7">انسخ</button></div>
-<p class="tip">اكتبها في متابعة الطلب. ولو الطلب من بروكر، ناخد وحدات من المالك بس.</p>
-</section>
-
-<section class="card">
-<h2>القواعد</h2>
-<ul class="rules">
-<li>البروكر يترشحله وحدات من المالك مباشرة بس. المشتري المباشر ينفع نرشحله وحدات من بروكر أو من المالك.</li>
-<li>ما نقبلش أي إعلان مكتوب فيه «بدون عمولة».</li>
-<li>ما ننزلش إعلان وحدة على السوشيال من غير صورها الحقيقية.</li>
-<li>كل طلب جديد يتسجل على الـCRM من زرار «+ طلب جديد»، ومكتوب عليه مباشر ولا بروكر.</li>
-<li>أي وحدة جاتلك على طلب تتسجل عليه في الـCRM، ومكتوب عليها مالك ولا بروكر.</li>
-</ul>
-</section>
-<footer>عقارات كيميت</footer>
 </div>
+<div class="toast hide" id="toast" role="status"></div>
 <script>
+const API='https://tblzzsmzrdhrecmitbap.supabase.co/rest/v1/rpc/',KEY='sb_publishable_cZyadnL_emeCDfRwvS0SPg_DRmiD5Fe';
+const AREAS=['6 أكتوبر','الشيخ زايد','حدائق أكتوبر','نيو جيزة','أكتوبر الجديدة'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const phones=s=>String(s||'').match(/01\d{9}/g)||[];
+const noPh=s=>String(s||'').replace(/(\+?2)?01\d[\d\s-]{7,12}/g,'').replace(/\s{2,}/g,' ').trim();
+const T=x=>x?new Date(x).getTime():NaN;
+const closed=l=>l.status==='اتقفلت'||l.status==='مش مناسب';
+let tok=null,me=null,data=null,open=new Set(),pv={},addParty='';
+try{tok=localStorage.getItem('mtcrm_t')}catch(e){}
+async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});if(!r.ok)throw new Error('net');return r.json()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add('hide'),2600)}
+function show(id){['vLogin','vLoad','vApp'].forEach(x=>$(x).classList.toggle('hide',x!==id))}
+const day=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Africa/Cairo'});
+function waList(){try{return JSON.parse(localStorage.getItem('ss_wa_'+day())||'[]')}catch(e){return[]}}
+function waSave(a){try{localStorage.setItem('ss_wa_'+day(),JSON.stringify(a))}catch(e){}}
+const ago=x=>{const h=(Date.now()-T(x))/36e5;return h<1?'أقل من ساعة':h<48?Math.round(h)+' ساعة':Math.round(h/24)+' يوم'};
+const need=l=>{const s=String(l.title||'').replace(/^\s*مطلوب\s*(للشراء|للشرا|شراء)?\s*:?\s*/,'');return noPh(s)||'وحدة'};
+const areaOf=l=>noPh(l.area||'');
+const pName=l=>{const n=String(l.owner||'').replace(/(\+?2)?01\d{9}/g,'').replace(/[^\u0600-\u06FFa-zA-Z\s]/g,' ').replace(/\s+/g,' ').trim();return n&&n.length<=25&&!/مالك|بروكر|عميل|رقم/.test(n)?n.split(' ')[0]:''};
+function waText(l){const nm=pName(l),ar=areaOf(l),nd=need(l),inA=ar&&nd.includes(ar.replace(/^ال/,''));
+ return `مساء الخير${nm?' يا '+nm:''}، معاك ${me.name} من عقارات كيميت. بخصوص طلبك لـ${nd}${ar&&!inA?' في '+ar:''}، ${l.party==='بروكر'?'لسه العميل بيدور؟':'لسه بتدور؟'}`}
+function postText(l,v){const ar=areaOf(l),nd=need(l),bu=noPh(l.budget)||'[الميزانية]',ct=me.phone?'واتساب '+me.phone+' أو على الخاص':'على الخاص';
+ const inA=ar&&nd.includes(ar.replace(/^ال/,'')),loc=ar&&!inA?' في '+ar:'',A=ar||'[المنطقة]';
+ const V=[`مطلوب ${nd}${loc}\nالميزانية: ${bu}\nعندك وحدة مناسبة؟ كلمني ${ct}، وقولي انت المالك ولا بروكر.`,
+  `عندي عميل جاد بيدور على ${nd}${loc}، في حدود ${bu}.\nاللي عنده وحدة مناسبة يبعتلي ${ct}.\nالملاك والبروكرز أهلاً بيكم.`,
+  `مطلوب للشرا 🔑\n${nd}\n📍 ${A}\n💰 ${bu}\nتواصل ${ct}، واكتب المالك ولا بروكر.`,
+  `ستوري: مطلوب ${nd}${loc} 🔑 عندك وحدة؟ ابعتلي`];
+ return V[v%V.length]}
+async function load(){
+ if(!tok){show('vLogin');return}
+ try{const [d,m]=await Promise.all([rpc('crm_data',{p_token:tok}),rpc('crm_me',{p_token:tok})]);
+  if(d.error||m.error){show('vLogin');return}
+  data=d;me=m;$('who').textContent='أهلاً '+me.name;render();show('vApp')}catch(e){$('vLoad').textContent='مفيش نت، جرّب تاني';show('vLoad')}}
+function matchesHTML(l){const ms=(l.matches||[]).slice().sort((a,b)=>(T(b.added_at)||0)-(T(a.added_at)||0));
+ return ms.length?ms.map(m=>{const p=phones(m.phone);return `<div class="m">${m.src==='مباشر'?'<span class="pl dir">مالك</span> ':m.src==='بروكر'?'<span class="pl brk">بروكر</span> ':''}${m.code?'<b>'+esc(m.code)+'</b> ':''}${esc(m.title)}${m.price?'<div class="mt">💰 '+esc(m.price)+'</div>':''}<div class="row" style="margin-top:4px">${p.map(x=>`<a class="btn sm" href="tel:${x}">📞 ${x}</a><a class="btn sm" href="https://wa.me/2${x}" target="_blank" rel="noopener">واتساب</a>`).join('')}${/^https:\/\//.test(m.link||'')?`<a class="btn sm" href="${esc(m.link)}" target="_blank" rel="noopener">${/aqaratkemet/.test(m.link)?'صفحة الوحدة':'البوست'}</a>`:''}</div></div>`}).join(''):'<div class="mt">مفيش وحدات على الطلب ده لسه.</div>'}
+function mineHTML(l){const isO=open.has(l.n),lt=Date.now()-T(l.touch_at||l.claimed_at||l.sent_at)>864e5,ph=phones(l.owner),canPost=l.party!=='بروكر'||l.ready==='جاهز',v=pv[l.n]||0;
+ let h=`<article class="lead${lt?' late':''}"><button class="lh" data-tog="${l.n}"><div class="row"><b>#${l.n}</b>${l.area?'<span class="pl area">📍 '+esc(l.area)+'</span>':''}${l.party==='بروكر'?'<span class="pl brk">بروكر</span>':l.party==='مباشر'?'<span class="pl dir">مباشر</span>':''}${lt?'<span class="pl red">فات يوم من غير متابعة</span>':''}</div><div class="tt">${esc(l.title)}</div><div class="mt">${esc(l.budget||'')}${(l.matches||[]).length?' · '+(l.matches||[]).length+' وحدة مناسبة':''} · آخر متابعة من ${ago(l.touch_at||l.claimed_at||l.sent_at)}</div></button>`;
+ if(isO)h+=`<div class="body">
+<div class="box"><h4>سجّل متابعة النهارده</h4><div class="row">${['اشترى','كنسل','أجّل','لسه بيدور'].map(x=>`<button class="btn sm" data-fu="${x}" data-n="${l.n}">${x}</button>`).join('')}</div></div>
+<div class="box"><h4>صاحب الطلب</h4>${ph.length?`<div class="row">${ph.map(x=>`<a class="btn sm" href="tel:${x}">📞 ${x}</a>`).join('')}<button class="btn gold" data-wa="${l.n}">واتساب برسالة جاهزة</button></div><div class="mt" style="margin-top:4px">«${esc(waText(l))}»</div>`:'<div class="mt">مفيش رقم على الطلب.</div>'}${/^https:\/\//.test(l.post||'')?`<div class="row" style="margin-top:6px"><a class="btn sm" href="${esc(l.post)}" target="_blank" rel="noopener">البوست الأصلي</a></div>`:''}</div>
+<div class="box"><h4>بوست بحث</h4>${canPost?`<div class="post" id="post${l.n}">${esc(postText(l,v))}</div><div class="row"><button class="btn gold" data-copypost="${l.n}">انسخ البوست</button><button class="btn sm" data-nextpost="${l.n}">نسخة تانية</button></div><div class="row" style="margin-top:6px"><a class="btn" href="https://www.facebook.com/groups/feed/" target="_blank" rel="noopener">افتح جروبات فيسبوك</a><a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener">افتح إنستجرام</a></div><div class="mt" style="margin-top:4px">بالكتير 10 جروبات في اليوم، ونسخة مختلفة في كل جروب.</div>`:'<div class="note">الطلب ده من بروكر ولسه ما اتأكدش إنه موافق سايد باي سايد، فما ينزلوش بوست.</div>'}</div>
+<div class="box"><h4>الوحدات المناسبة (${(l.matches||[]).length})</h4>${matchesHTML(l)}<button class="btn sm" style="margin-top:8px" data-amopen="${l.n}">+ ضيف وحدة</button><div id="am${l.n}"></div></div>
+</div>`;
+ return h+'</article>'}
+function poolHTML(l){return `<article class="lead"><div class="lh" style="cursor:default"><div class="row"><b>#${l.n}</b>${l.area?'<span class="pl area">📍 '+esc(l.area)+'</span>':''}${l.party==='بروكر'?'<span class="pl brk">بروكر موافق سايد باي سايد</span>':'<span class="pl dir">مشتري مباشر</span>'}</div><div class="tt">${esc(l.title)}</div><div class="mt">${esc(l.budget||'')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="row" style="margin-top:8px"><button class="btn gold" data-claim="${l.n}">اسحب</button></div></div></article>`}
+function render(){
+ const L=data.leads.filter(l=>l.kind==='طلب'&&!l.dup_of);
+ const mine=L.filter(l=>l.claimed_by===me.key&&!closed(l)).sort((a,b)=>T(a.touch_at||a.claimed_at)-T(b.touch_at||b.claimed_at));
+ const pool=L.filter(l=>!l.claimed_by&&!closed(l)&&l.ready==='جاهز').sort((a,b)=>b.n-a.n);
+ const wait=L.filter(l=>!l.claimed_by&&!closed(l)&&l.ready!=='جاهز').length;
+ $('cMine').textContent=mine.length;$('cWa').textContent=waList().length+'/10';$('cLate').textContent=mine.filter(l=>Date.now()-T(l.touch_at||l.claimed_at||l.sent_at)>864e5).length;
+ $('mine').innerHTML=mine.length?mine.map(mineHTML).join(''):'<div class="empty">مفيش طلبات معاك. اسحب طلب مؤكد من تحت.</div>';
+ $('pool').innerHTML=(pool.length?pool.map(poolHTML).join(''):'<div class="empty">مفيش طلبات مؤكدة فاضية دلوقتي.</div>')+(wait?`<div class="mt" style="text-align:center">و${wait} طلب مستني تأكيد سليم، تقدر تشوفهم في الـCRM.</div>`:'');
+}
+$('fbs').innerHTML=AREAS.map(a=>`<a class="btn sm" href="https://www.facebook.com/search/posts?q=${encodeURIComponent('مطلوب شقة '+a)}" target="_blank" rel="noopener">${a}</a>`).join('');
 function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
-function cp(t){if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).catch(function(){if(!fb(t))throw 0})}return fb(t)?Promise.resolve():Promise.reject()}
-function sel(el){try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
-document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.textContent;b.addEventListener('click',function(){var el=document.getElementById(b.dataset.copy),t=el.textContent.trim();cp(t).then(function(){b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(function(){b.textContent=l;b.classList.remove('ok')},1800)},function(){sel(el);b.textContent='الكلام متعلّم، اضغط نسخ';setTimeout(function(){b.textContent=l},3000)})})});
+function cp(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(()=>{if(!fb(t))throw 0});return fb(t)?Promise.resolve():Promise.reject()}
+function copyEl(el,b){const l=b.textContent;cp(el.textContent.trim()).then(()=>{b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=l;b.classList.remove('ok')},1800)},()=>{try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}b.textContent='الكلام متعلّم، اضغط نسخ';setTimeout(()=>b.textContent=l,3000)})}
+function addForm(){addParty='';$('addBox').innerHTML=`<div class="addf"><div class="mt" style="margin-top:8px">الطلب بيتسجل في العام، ومحدش يسحبه غير لما سليم يأكده.</div>
+<label for="aA">المنطقة</label><input id="aA" list="aAL" maxlength="120" placeholder="مثلاً: الشيخ زايد"><datalist id="aAL">${AREAS.map(a=>`<option value="${a}">`).join('')}</datalist>
+<label for="aT">المطلوب</label><input id="aT" maxlength="300" placeholder="مثلاً: شقة 3 غرف متشطبة">
+<label for="aB">الميزانية</label><input id="aB" maxlength="80" placeholder="مثلاً: 3 مليون كاش">
+<label for="aP">رقم صاحب الطلب</label><input id="aP" type="tel" inputmode="tel" maxlength="20" dir="ltr" placeholder="01xxxxxxxxx">
+<label for="aL">لينك البوست <i>(لو موجود)</i></label><input id="aL" type="url" inputmode="url" maxlength="500" dir="ltr" placeholder="https://">
+<label>صاحب الطلب</label><div class="pp"><button data-addparty="مباشر">مشتري مباشر</button><button data-addparty="بروكر">بروكر</button></div>
+<div class="err" id="aErr"></div><div id="aDup"></div>
+<div class="row" style="margin-top:8px"><button class="btn gold" data-addsave="1">سجّل الطلب</button><button class="btn" data-addclose="1">إلغاء</button></div></div>`}
+async function addSave(force,btn){const v=id=>$(id).value.trim(),err=$('aErr');err.textContent='';
+ const b={area:v('aA'),title:v('aT'),budget:v('aB'),phone:v('aP'),post:v('aL'),party:addParty,force:!!force};
+ if(!b.area||!b.title||!b.budget){err.textContent='اكتب المنطقة والمطلوب والميزانية';return}
+ if(!/01\d{9}/.test(b.phone.replace(/\D/g,''))){err.textContent='الرقم لازم يبقى 11 رقم ويبدأ بـ 01';return}
+ if(b.post&&!/^https?:\/\//i.test(b.post)){err.textContent='اللينك لازم يبدأ بـ https://';return}
+ if(!b.party){err.textContent='اختار مشتري مباشر ولا بروكر';return}
+ const lb=btn.textContent;btn.disabled=true;btn.textContent='بيسجّل…';
+ try{const r=await rpc('crm_team_add_lead',{p_token:tok,p:b});
+  if(r.ok){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');toast('اتسجل طلب #'+r.n+'، مستني تأكيد سليم');await load();return}
+  if(r.error==='dup'){$('aDup').innerHTML=`<div class="note">الرقم ده متسجل قبل كده في طلب <b>#${r.n}</b>: ${esc(String(r.title||'').slice(0,80))}${r.area?' ('+esc(r.area)+')':''}${r.taken?'، وفيه حد شغال عليه':''}.<div class="row" style="margin-top:6px"><button class="btn sm" data-addforce="1">سجّله برضه، ده طلب تاني</button></div></div>`;btn.disabled=false;btn.textContent=lb;return}
+  err.textContent={missing:'اكتب المنطقة والمطلوب والميزانية',bad_phone:'الرقم لازم يبقى 11 رقم ويبدأ بـ 01',party:'اختار مشتري مباشر ولا بروكر',bad_link:'اللينك لازم يبدأ بـ https://',too_long:'فيه خانة طويلة أوي، اختصرها',limit:'وصلت لأقصى عدد طلبات النهارده',auth:'ادخل على الـCRM تاني'}[r.error]||'ماتسجلش، جرّب تاني';
+ }catch(e){err.textContent='مفيش نت، جرّب تاني'}
+ if(document.body.contains(btn)){btn.disabled=false;btn.textContent=lb}}
+function amForm(n){const l=data.leads.find(x=>x.n===n),br=l&&l.party==='بروكر';return `<div class="addf" style="margin-top:8px">${br?'<div class="mt">الطلب من بروكر، فبناخد وحدات من المالك بس.</div>':''}
+<label>الوحدة</label><input data-amt="${n}" maxlength="300" placeholder="مثلاً: شقة 120م أمامي، دور تالت">
+<label>السعر</label><input data-amp="${n}" maxlength="120" placeholder="مثلاً: 3.8 مليون كاش">
+<label>رقم صاحبها</label><input data-amph="${n}" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx">
+<label>لينك <i>(لو فيه)</i></label><input data-aml="${n}" type="url" inputmode="url" dir="ltr" maxlength="500" placeholder="https://">
+<label>صاحبها</label><div class="pp"><button data-amsrc="مالك" data-amn="${n}">مالك</button>${br?'':`<button data-amsrc="بروكر" data-amn="${n}">بروكر</button>`}</div>
+<div class="err" data-ame="${n}"></div><div class="row"><button class="btn gold" data-amsave="${n}">ضيف الوحدة</button><button class="btn" data-amclose="${n}">إلغاء</button></div></div>`}
+async function amSave(n,btn){const q=k=>document.querySelector(`[data-${k}="${n}"]`),err=q('ame');err.textContent='';
+ const s=document.querySelector(`[data-amn="${n}"].on`);const b={title:q('amt').value.trim(),price:q('amp').value.trim(),phone:q('amph').value.trim(),link:q('aml').value.trim(),src:s?s.dataset.amsrc:''};
+ if(!b.title){err.textContent='اكتب الوحدة';return}
+ if(!/01\d{9}/.test(b.phone.replace(/\D/g,''))){err.textContent='الرقم لازم يبقى 11 رقم ويبدأ بـ 01';return}
+ if(b.link&&!/^https:\/\//i.test(b.link)){err.textContent='اللينك لازم يبدأ بـ https://';return}
+ if(!b.src){err.textContent='اختار مالك ولا بروكر';return}
+ btn.disabled=true;btn.textContent='بيضيف…';
+ try{const r=await rpc('crm_team_add_match',{p_token:tok,p_n:n,p:b});
+  if(r.ok){toast('الوحدة اتضافت على الطلب #'+n);await load();return}
+  err.textContent={broker_request_needs_owner_unit:'الطلب من بروكر، فبناخد وحدات من المالك بس',dup:'الوحدة دي متضافة قبل كده',claim_first:'اسحب الطلب الأول',bad_phone:'الرقم لازم يبقى 11 رقم ويبدأ بـ 01',bad_link:'اللينك لازم يبدأ بـ https://',limit:'الطلب عليه وحدات كتير',auth:'ادخل على الـCRM تاني'}[r.error]||'ماتضافتش، جرّب تاني';
+ }catch(e){err.textContent='مفيش نت، جرّب تاني'}
+ if(document.body.contains(btn)){btn.disabled=false;btn.textContent='ضيف الوحدة'}}
+document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.tog){const n=+d.tog;open.has(n)?open.delete(n):open.add(n);render();return}
+ if(d.copy){copyEl($(d.copy),t);return}
+ if(d.copypost){copyEl($('post'+d.copypost),t);return}
+ if(d.nextpost){const n=+d.nextpost;pv[n]=(pv[n]||0)+1;$('post'+n).textContent=postText(data.leads.find(x=>x.n===n),pv[n]);return}
+ if(d.wa){const l=data.leads.find(x=>x.n===+d.wa),p=phones(l.owner)[0];if(!p)return;const a=waList();
+  if(!a.includes(p)){if(a.length>=10){toast('وصلت 10 أرقام جديدة النهارده. كمّل بكرة علشان الرقم ما يتقفلش');return}a.push(p);waSave(a);$('cWa').textContent=a.length+'/10'}
+  window.open('https://wa.me/2'+p+'?text='+encodeURIComponent(waText(l)),'_blank');return}
+ if(d.fu){const n=+d.n;t.disabled=true;try{const r=await rpc('crm_update',{p_token:tok,p_n:n,p_status:null,p_note:'جديد من صاحب الطلب: '+d.fu,p_follow:null});if(r.ok){toast('اتسجل: '+d.fu);await load()}else toast(r.error==='claim_first'||r.error==='not_yours'?'الطلب ده مش معاك':'ماتسجلش، جرّب تاني')}catch(err){toast('مفيش نت')}t.disabled=false;return}
+ if(d.claim){const n=+d.claim;t.disabled=true;t.textContent='بيسحب…';try{const r=await rpc('crm_claim',{p_token:tok,p_n:n});if(r.ok){toast('الطلب بقى بتاعك');open.add(n);await load();scrollTo(0,0)}else{toast(r.error==='taken'?'حد سحبه قبلك':r.error==='admin_only'?'حساب الأدمن ما بيسحبش':r.error==='not_confirmed'?'لسه ما اتأكدش':'ماتسحبش، جرّب تاني');await load()}}catch(err){toast('مفيش نت');t.disabled=false;t.textContent='اسحب'}return}
+ if(t.id==='bAdd'){addForm();$('addBox').classList.remove('hide');t.classList.add('hide');return}
+ if(d.addclose){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');return}
+ if(d.addparty){addParty=d.addparty;t.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));return}
+ if(d.addsave){addSave(false,t);return}
+ if(d.addforce){addSave(true,t);return}
+ if(d.amopen){const n=+d.amopen;$('am'+n).innerHTML=amForm(n);t.classList.add('hide');return}
+ if(d.amclose){const n=+d.amclose;$('am'+n).innerHTML='';const o=document.querySelector(`[data-amopen="${n}"]`);o&&o.classList.remove('hide');return}
+ if(d.amsrc){t.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));return}
+ if(d.amsave){amSave(+d.amsave,t);return}
+});
+load();
 </script>
 </body>
 </html>
