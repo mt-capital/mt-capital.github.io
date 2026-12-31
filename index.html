@@ -662,8 +662,8 @@ const RP=(f,b)=>fetch(RPU+f,{method:'POST',headers:{apikey:PK,Authorization:'Bea
 let LV=null;try{LV=JSON.parse(localStorage.getItem(WK)||'null')}catch(e){}
 const lvSave=()=>{try{LV?localStorage.setItem(WK,JSON.stringify(LV)):localStorage.removeItem(WK)}catch(e){}};
 let lvT=null,lvAsked=false;
-{const s2=document.createElement('style');s2.textContent='.cbP .m.cbS{align-self:center;background:transparent!important;border:1px dashed #c9cde0;color:#5b6280;font-size:12.5px;text-align:center}.cbP .cbN{display:flex;flex-direction:column;gap:6px;background:#f6f7fb;border-radius:14px;padding:10px}.cbP .cbN input{font:600 15px Cairo,sans-serif;padding:9px 10px;border:1px solid #d6d9e6;border-radius:10px}.cbP .cbN button{font:800 14px Cairo,sans-serif;border:0;border-radius:10px;padding:10px;background:#1d2340;color:#fff;cursor:pointer}';document.head.appendChild(s2)}
-function lvBubble(m){const e=document.createElement('div');if(m.author==='visitor'){e.className='m u';e.textContent=m.body}else if(m.author==='system'){e.className='m cbS';e.textContent=m.body}else{e.className='m';e.innerHTML='<b style="display:block;font-size:12px;color:#8a6d2b">'+esc(m.name||'فريق المبيعات')+'</b>'+esc(m.body)}M.appendChild(e);end()}
+{const s2=document.createElement('style');s2.textContent='.cbP .m.cbS{align-self:center;background:transparent!important;border:1px dashed #c9cde0;color:#5b6280;font-size:12.5px;text-align:center}.cbP .cbN{display:flex;flex-direction:column;gap:6px;background:#f6f7fb;border-radius:14px;padding:10px}.cbP .cbN input{font:600 15px Cairo,sans-serif;padding:9px 10px;border:1px solid #d6d9e6;border-radius:10px}.cbP .cbW{font:700 14px Cairo,sans-serif;border:1px solid #d6d9e6;border-radius:20px;padding:7px 16px;background:#fff;color:#1d2340;cursor:pointer}.cbP .cbN button{font:800 14px Cairo,sans-serif;border:0;border-radius:10px;padding:10px;background:#1d2340;color:#fff;cursor:pointer}';document.head.appendChild(s2)}
+function lvBubble(m){const e=document.createElement('div');if(m.author==='card'){e.className='m cbS';e.innerHTML='<button type="button" class="cbW" >التفاصيل</button>';e.querySelector('button').onclick=()=>window.open(W('التفاصيل '+(LV&&LV.code||'')),'_blank')}else if(m.author==='visitor'){e.className='m u';e.textContent=m.body}else if(m.author==='system'){e.className='m cbS';e.textContent=m.body}else{e.className='m';e.innerHTML='<b style="display:block;font-size:12px;color:#8a6d2b">'+esc(m.name||'فريق المبيعات')+'</b>'+esc(m.body)}M.appendChild(e);end()}
 function lvMode(on){I.placeholder=on?'اكتب رسالتك لفريق المبيعات…':'اكتب سؤالك… مثلاً: شقة في زايد بـ 5 مليون'}
 function lvAsk(){say('فريقنا هيرد عليك في أقرب وقت 🙏 لو حابب، سيب اسمك ورقمك وهنكلمك.').then(()=>{if(!LV)return;const f=document.createElement('form');f.className='cbN';f.innerHTML='<input name="n" placeholder="اسمك" autocomplete="name" aria-label="اسمك"><input name="p" inputmode="tel" placeholder="رقم موبايلك" autocomplete="tel" aria-label="رقم موبايلك"><button type="submit">ابعت بياناتي</button>';
  f.onsubmit=async e=>{e.preventDefault();const n=f.n.value.trim(),p=f.p.value.trim();if(!/^(\+?20)?0?1[0125]\d{8}$/.test(p.replace(/[\s-]/g,''))){f.p.focus();f.p.style.borderColor='#d33';return}
@@ -671,7 +671,7 @@ function lvAsk(){say('فريقنا هيرد عليك في أقرب وقت 🙏 �
 async function lvPoll(){clearTimeout(lvT);if(!LV)return;let r;try{r=await RP('web_chat_poll',{p_vtok:LV.tok,p_after:LV.last||0})}catch(e){}
  if(!LV)return;
  if(r&&r.error==='no_chat'){LV=null;lvSave();lvMode(false);say('المحادثة دي خلصت. لو محتاج حاجة تانية أنا هنا 🌷');menu();return}
- if(r&&r.ok){let fresh=false;(r.messages||[]).forEach(m=>{lvBubble(m);if(m.author!=='visitor')fresh=true;LV.last=Math.max(LV.last||0,m.id)});lvSave();
+ if(r&&r.ok){if(r.code)LV.code=r.code;let fresh=false;(r.messages||[]).forEach(m=>{lvBubble(m);if(m.author!=='visitor')fresh=true;LV.last=Math.max(LV.last||0,m.id)});lvSave();
   if(fresh&&!P.classList.contains('on')){tip.querySelector('b').textContent='رسالة جديدة من فريق المبيعات 💬';tip.hidden=false}
   if(!r.replied&&!r.contact&&!lvAsked&&(r.online===0||Date.now()-new Date(r.since).getTime()>180000)){lvAsked=true;lvAsk()}}
  lvT=setTimeout(lvPoll,P.classList.contains('on')&&!document.hidden?1500:8000)}
@@ -682,7 +682,7 @@ async function talk(why){clr();say('تمام 👌 هوصّلك بحد من فر�
  const sum=[why,S&&S.mode?sumT():''].filter(Boolean).join(' – ');
  let r;try{r=await RP('web_chat_start',{p_vtok:tok,p_summary:sum,p_page:location.pathname+location.hash})}catch(e){}
  if(!r||!r.ok){say('حصلت مشكلة في التوصيل 🙏 جرّب تاني كمان شوية.');after();return}
- LV={tok,last:0};lvSave();lvMode(true);await q;
+ LV={tok,last:0,code:r.code};lvSave();lvMode(true);await q;
  if(r.online===0){lvAsked=true;lvAsk()}else say('اكتب رسالتك هنا وهيرد عليك حد من الفريق ✍️');
  opts([['🤖 رجوع للمساعد الذكي',()=>{LV=null;lvSave();clearTimeout(lvT);lvMode(false);menu()}]]);lvPoll()}
 if(LV){LV.last=0;lvMode(true);lvT=setTimeout(lvPoll,1500)}
