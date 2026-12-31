@@ -714,19 +714,20 @@ const css=`.cfab{position:fixed;bottom:16px;inset-inline-start:14px;z-index:20;b
 .cpan .cl{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .cpan .cm{max-width:85%;padding:8px 11px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6}.cpan .cm.s{align-self:flex-start;background:#13305f}.cpan .cm.c{align-self:flex-end;background:#2a2410;border:1px solid #5b4a26}.cpan .cm small{display:block;color:var(--mut,#a6b0c4);font-size:11px;margin-top:2px}
 .cpan .cf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#1d3868)}.cpan textarea{flex:1;resize:none;min-height:46px;max-height:120px;background:#021230;border:1px solid var(--line,#1d3868);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink,#f7f3ea)}
-.cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:40px;flex:1;font:inherit;font-size:15px}.cpan .cpk{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line,#1d3868)}.cpan .cpk label{font-weight:700;font-size:13px;color:var(--mut,#a6b0c4);white-space:nowrap}.cpan .cm.a{border-color:#d9aa62;background:#3a2c0c}`;
+.cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:40px;flex:1;font:inherit;font-size:15px}.cpan .cpk{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line,#1d3868)}.cpan .cpk label{font-weight:700;font-size:13px;color:var(--mut,#a6b0c4);white-space:nowrap}.cpan .cm.a{border-color:#d9aa62;background:#3a2c0c}.cnb{position:fixed;bottom:74px;inset-inline-start:14px;z-index:20;background:#06193d;color:var(--ink,#f7f3ea);border:1px solid var(--gold,#d9aa62);border-radius:999px;min-height:40px;padding:0 14px;font:inherit;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.5)}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const fab=document.createElement('button');fab.className='cfab hide';fab.type='button';fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>';document.body.appendChild(fab);
 const pan=document.createElement('div');pan.className='cpan hide';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','شات مع Data admin');
 pan.innerHTML=`<div class="ch"><b id="cTi"></b><button class="cx" type="button" id="cX" aria-label="قفل">✕</button></div><div class="cpk"><label for="cAg">بتكلم مين؟</label><select id="cAg" aria-label="بتكلم مين"><option value="d">🤖 Data admin</option></select></div><div class="cl" id="cL"></div><div class="cf" id="cF"><textarea id="cT" maxlength="1000" placeholder="اكتب سؤالك أو اللي محتاجه"></textarea><button class="cs" type="button" id="cS">ابعت</button></div>`;
 document.body.appendChild(pan);
 const DA='<span translate="no" class="notranslate" dir="ltr">Data admin</span>';
+let pv=null,dmTotal=0,actx=null,tk=0,ready=false;const baseT=document.title;
 let cur='d',poll=null,busy=false,again=false,sig='',people=[],pairs=[],threads=null,myKey=null,dCount=0,tick=0,lastSeen=+(localStorage.getItem('mtchat_seen')||0);
 const sel=document.getElementById('cAg'),L=document.getElementById('cL');
 const fmtT=x=>new Date(x).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 const nm=k=>{const p=people.find(x=>x.key===k);if(p)return p.name;const t=(threads||[]).find(x=>x.agent===k);if(t)return t.name;for(const q of pairs){if(q.a===k)return q.an;if(q.b===k)return q.bn}return k};
 function opts(){const isAd=window.__chatAdmin;
- let h=`<option value="d">🤖 Data admin${isAd?' (محادثتي)':''}${dCount?' ('+dCount+' جديد)':''}</option>`;
+ let h=`<option value="d">🤖 Data admin${isAd?' (محادثتي)':''}${dCount?' ('+dCount+' جديد)':''}</option>`+(isAd?'<option value="m:*">📢 رسالة للكل</option>':'');
  if(people.length)h+='<optgroup label="الفريق (رسايل خاصة)">'+people.map(p=>`<option value="m:${esc(p.key)}">${p.admin?'👤':'💬'} ${esc(p.name)}${p.unread?' ('+p.unread+' جديد)':''}</option>`).join('')+'</optgroup>';
  if(isAd&&threads&&threads.length)h+='<optgroup label="شات كل موظف مع Data admin">'+threads.map(t=>`<option value="d:${esc(t.agent)}">${esc(t.name)} ↔ Data admin${t.waiting?' ('+t.waiting+' مستني)':''}</option>`).join('')+'</optgroup>';
  if(isAd&&pairs.length)h+='<optgroup label="بين الفريق (قراءة بس)">'+pairs.map(q=>`<option value="p:${esc(q.a)}|${esc(q.b)}">${esc(q.an)} ↔ ${esc(q.bn)}</option>`).join('')+'</optgroup>';
@@ -734,6 +735,7 @@ function opts(){const isAd=window.__chatAdmin;
 function head(){const v=cur,T=document.getElementById('cTi'),F=document.getElementById('cF'),ta=document.getElementById('cT');let t,s,ph='';
  if(v==='d'){t=DA;s='بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل';ph='اكتب سؤالك أو اللي محتاجه'}
  else if(v.startsWith('d:')){t=esc(nm(v.slice(2)))+' ↔ '+DA;s='اللي تكتبه هنا يوصله باسم محمود';ph='اكتب لـ'+nm(v.slice(2))}
+ else if(v==='m:*'){t='📢 رسالة للكل';s='بتوصل لكل الفريق باسم «محمود»، وكل واحد يرد عليك خاص';ph='اكتب رسالة لكل الفريق'}
  else if(v.startsWith('m:')){t=esc(nm(v.slice(2)));s='رسايل خاصة بينك وبين '+esc(nm(v.slice(2)));ph='اكتب رسالة لـ'+nm(v.slice(2))}
  else{const [a,b]=v.slice(2).split('|');t=esc(nm(a))+' ↔ '+esc(nm(b));s='قراءة بس'}
  T.innerHTML=t+'<small>'+s+'</small>';F.classList.toggle('hide',v.startsWith('p:'));if(ph&&ta.placeholder!==ph)ta.placeholder=ph}
@@ -742,15 +744,14 @@ function draw(list,key,empty){if(key===sig)return;const atEnd=!sig||L.scrollHeig
  if(atEnd)L.scrollTop=L.scrollHeight}
 function setPeople(r){if(r.me)myKey=r.me;if(r.people)people=r.people;if(r.pairs)pairs=r.pairs}
 function countD(ms){return (ms||[]).filter(m=>m.author!=='staff'&&m.id>lastSeen).length}
-function badge(){const n=dCount+people.reduce((s,p)=>s+(p.unread||0),0);fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>'+(n?`<i>${n}</i>`:'')}
+function badge(){const n=dCount+(people.length?people.reduce((s,p)=>s+(p.unread||0),0):dmTotal);fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>'+(n?`<i>${n}</i>`:'');const t=(n?'('+n+') ':'')+baseT;if(document.title!==t)document.title=t}
 async function loadChat(){if(!tok)return;if(busy){again=true;return}busy=true;const v=cur;try{
  if(v.startsWith('m:')||v.startsWith('p:')){
   const r=await rpc('crm_dm_list',v[0]==='m'?{p_token:tok,p_with:v.slice(2)}:{p_token:tok,p_pair:v.slice(2)});if(r.error||v!==cur)return;setPeople(r);
-  if(tick++%3===0){const c=await rpc('crm_chat_list',{p_token:tok});if(!c.error){if(c.threads)threads=c.threads;dCount=countD(c.messages)}}
   const ms=r.messages||[];const pa=v[0]==='p'?v.slice(2).split('|'):null;
-  head();draw(ms.map(m=>({body:m.body,at:m.at,mine:pa?m.from===pa[1]:m.from===myKey,label:pa?esc(nm(m.from)):(m.from===myKey?'انت':esc(nm(m.from))),note:!pa&&m.from===myKey&&m.read?'اتقرت':''})),v+JSON.stringify(ms.map(m=>[m.id,m.read])),pa?'مفيش رسايل بينهم':'ابدأ الكلام هنا، الرسايل بينك وبين '+esc(nm(v.slice(2)))+' بس.');
+  head();draw(ms.map(m=>({body:m.body,at:m.at,mine:pa?m.from===pa[1]:m.from===myKey,adm:!!m.bc,label:pa?esc(nm(m.from)):(m.from===myKey?'انت':esc(nm(m.from))),note:v==='m:*'?'اتقرت عند '+m.reads+' من '+m.total:[m.bc?'📢 للكل':'',!pa&&m.from===myKey&&m.read?'اتقرت':''].filter(Boolean).join(' · ')})),v+JSON.stringify(ms.map(m=>[m.id,m.read,m.reads])),v==='m:*'?'مفيش رسايل للكل لسه.':pa?'مفيش رسايل بينهم':'ابدأ الكلام هنا، الرسايل بينك وبين '+esc(nm(v.slice(2)))+' بس.');
  }else{
-  if(!people.length||tick++%3===0){const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2)}
+  if(!people.length){const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2)}
   const own=v==='d',ak=own?null:v.slice(2);
   const r=await rpc('crm_chat_list',{p_token:tok,p_agent:ak});if(r.error||v!==cur)return;if(r.threads)threads=r.threads;
   const ms=r.messages||[];const isAd=window.__chatAdmin;
@@ -763,15 +764,33 @@ async function loadChat(){if(!tok)return;if(busy){again=true;return}busy=true;co
  opts();badge();
 }catch(e){}finally{busy=false;if(again){again=false;if(!pan.classList.contains('hide'))loadChat()}}}
 async function bg(){if(!tok||busy)return;try{const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2);const c=await rpc('crm_chat_list',{p_token:tok});if(!c.error){if(c.threads)threads=c.threads;dCount=countD(c.messages)}opts();badge()}catch(e){}}
-function startPoll(){clearInterval(poll);poll=setInterval(()=>{if(document.hidden)return;if(pan.classList.contains('hide'))return;loadChat()},1000)}
-fab.addEventListener('click',()=>{pan.classList.remove('hide');fab.classList.add('hide');sig='';loadChat();startPoll()});
-document.getElementById('cX').addEventListener('click',()=>{pan.classList.add('hide');fab.classList.remove('hide');clearInterval(poll);bg()});
+function beep(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;[[880,0],[1320,.14]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.18);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
+document.addEventListener('pointerdown',()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}},{passive:true});
+async function notify(title,body,target){if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag:'mtcrm-'+target,renotify:true,icon:'icon-192.png',badge:'icon-192.png',data:{target}};
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg&&reg.showNotification){await reg.showNotification(title,o);return}}catch(e){}
+ try{const n=new Notification(title,o);n.onclick=()=>{window.focus();openChat(target);n.close()}}catch(e){}}
+function alertMsg(title,body,target){if(!document.hidden&&!pan.classList.contains('hide')&&cur===target)return;beep();notify(title,body,target)}
+async function openChat(t){pan.classList.remove('hide');fab.classList.add('hide');await bg();sel.__h='';cur=t;opts();cur=sel.value||'d';sig='';L.innerHTML='';head();loadChat()}
+async function ping(){if(!tok)return;try{const r=await rpc('crm_chat_ping',{p_token:tok,p_seen:lastSeen});if(r.error)return;
+ dCount=r.d_unread||0;const u={};(r.dm||[]).forEach(x=>u[x.from]=x.n);dmTotal=(r.dm||[]).reduce((a,x)=>a+x.n,0);people.forEach(p=>p.unread=u[p.key]||0);
+ const c={d:r.d_last?r.d_last.id:0,dm:r.dm_last?r.dm_last.id:0,st:r.st_last?r.st_last.id:0};
+ if(pv){if(c.d>pv.d)alertMsg(r.d_last.author==='admin'?'محمود':'Data admin',r.d_last.body,'d');
+  if(c.dm>pv.dm&&r.dm_last.unread)alertMsg(r.dm_last.name+(r.dm_last.bc?' 📢 رسالة للكل':''),r.dm_last.body,'m:'+r.dm_last.from);
+  if(c.st>pv.st)alertMsg(r.st_last.name+' ← Data admin',r.st_last.body,'d:'+r.st_last.agent)}
+ pv=c;opts();badge()}catch(e){}}
+function loop(){tk++;const vis=!document.hidden;if(tok&&ready&&(vis||tk%10===0)){ping();if(vis&&!pan.classList.contains('hide'))loadChat()}setTimeout(loop,1000)}
+const nb=document.createElement('button');nb.type='button';nb.className='cnb hide';nb.textContent='🔔 فعّل التنبيهات';document.body.appendChild(nb);
+function nbShow(){nb.classList.toggle('hide',!('Notification' in window)||Notification.permission!=='default'||!ready)}
+nb.addEventListener('click',async()=>{try{await Notification.requestPermission()}catch(e){}beep();nbShow();if(Notification.permission==='granted')toast('التنبيهات اتفعّلت')});
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.mtOpen)openChat(e.data.mtOpen)});
+fab.addEventListener('click',()=>{pan.classList.remove('hide');fab.classList.add('hide');sig='';loadChat()});
+document.getElementById('cX').addEventListener('click',()=>{pan.classList.add('hide');fab.classList.remove('hide');bg()});
 sel.addEventListener('change',()=>{cur=sel.value||'d';sig='';L.innerHTML='';head();loadChat()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&window.__chatOn){if(pan.classList.contains('hide'))bg();else loadChat()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&ready){ping();if(!pan.classList.contains('hide'))loadChat()}});
 document.getElementById('cS').addEventListener('click',async()=>{const t=document.getElementById('cT'),b=t.value.trim();if(!b)return;const s=document.getElementById('cS');s.disabled=true;const v=cur;
- try{let r;if(v==='d')r=await rpc('crm_chat_send',{p_token:tok,p_body:b});else if(v.startsWith('d:'))r=await rpc('crm_chat_send',{p_token:tok,p_body:b,p_agent:v.slice(2)});else if(v.startsWith('m:'))r=await rpc('crm_dm_send',{p_token:tok,p_to:v.slice(2),p_body:b});else r={error:'x'};
+ try{let r;if(v==='d')r=await rpc('crm_chat_send',{p_token:tok,p_body:b});else if(v.startsWith('d:'))r=await rpc('crm_chat_send',{p_token:tok,p_body:b,p_agent:v.slice(2)});else if(v==='m:*')r=await rpc('crm_dm_broadcast',{p_token:tok,p_body:b});else if(v.startsWith('m:'))r=await rpc('crm_dm_send',{p_token:tok,p_to:v.slice(2),p_body:b});else r={error:'x'};
   if(r.ok){t.value='';sig='';await loadChat()}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false});
-window.__chatStart=function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');head();bg();setInterval(()=>{if(pan.classList.contains('hide')&&!document.hidden)bg()},15000)};
+window.__chatStart=async function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');head();await bg();await ping();ready=true;nbShow();let q=null;try{q=new URLSearchParams(location.search).get('chat')}catch(e){}if(q){try{history.replaceState(null,'',location.pathname)}catch(e){}openChat(q)}loop()};
 })();
 
 
