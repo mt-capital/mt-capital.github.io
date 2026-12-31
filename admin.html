@@ -50,7 +50,8 @@ function loginView(msg=''){
   app.innerHTML=`<form class="login" id="lf"><h2 style="margin-top:0">دخول الإدارة</h2>
   <label>اسم المستخدم أو الإيميل</label><input id="u" autocomplete="username" required>
   <label>كلمة السر</label><input id="p" type="password" autocomplete="current-password" required>
-  <div class="err" id="e">${esc(msg)}</div><button class="btn b1">دخول</button></form>`;
+  <div class="err" id="e">${esc(msg)}</div><button class="btn b1">دخول</button><button type="button" class="btn" id="fgt" style="margin-top:8px">نسيت كلمة السر؟</button></form>`;
+  document.getElementById('fgt').onclick=()=>MTforgot();
   document.getElementById('lf').onsubmit=async e=>{e.preventDefault();
     const u=document.getElementById('u').value.trim().toLowerCase(),p=document.getElementById('p').value;
     document.getElementById('e').textContent='...';
@@ -147,4 +148,27 @@ let recovering=/type=recovery/.test(location.hash);
 sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;pwView()}});
 if(recovering)setTimeout(async()=>{const {data:{session}}=await sb.auth.getSession();if(session)pwView();else loginView('اللينك انتهى، اطلب لينك جديد')},1200);
 else start();
-</script></body></html>
+</script><script>
+(function(after){const K='mtsite_rs';const g=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}},st=v=>{try{v?localStorage.setItem(K,JSON.stringify(v)):localStorage.removeItem(K)}catch(e){}};
+const D=document.createElement('div');D.setAttribute('role','dialog');D.setAttribute('aria-label','نسيت كلمة السر');D.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:14px;font-family:Cairo,system-ui,sans-serif';
+D.innerHTML='<div style="background:#06193d;color:#f7f3ea;border:1px solid #d9aa62;border-radius:16px;max-width:420px;width:100%;padding:18px;direction:rtl;text-align:right;line-height:1.7"></div>';document.body.appendChild(D);
+const C=D.firstChild;let T=null;const I='style="display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:10px;border-radius:10px;border:1px solid #1d3868;background:#021230;color:#f7f3ea;font:inherit;font-size:16px"';
+const B=(id,t,p)=>`<button type="button" id="${id}" style="display:block;width:100%;margin-top:8px;min-height:44px;border-radius:12px;border:${p?'0':'1px solid #1d3868'};background:${p?'linear-gradient(135deg,#f3d38a,#b07d3e)':'transparent'};color:${p?'#0b1a33':'#f7f3ea'};font:inherit;font-weight:800">${t}</button>`;
+const ER='<div id="rsE" style="color:#ff8a80;min-height:22px"></div>';
+function show(h){C.innerHTML=h+B('rsClose','إغلاق',0);D.style.display='flex';C.querySelector('#rsClose').onclick=()=>{D.style.display='none';clearTimeout(T)}}
+window.MTforgot=function(){show(`<h3 style="margin:0 0 6px">نسيت كلمة السر؟</h3><p style="margin:0">اكتب اسم المستخدم بتاعك. الطلب بيروح للإدارة، وأول ما يوافقوا تختار كلمة سر جديدة من نفس الجهاز ده.</p><input id="rsU" ${I} autocomplete="username" placeholder="اسم المستخدم" aria-label="اسم المستخدم">${B('rsGo','ابعت الطلب',1)}${ER}`);
+ C.querySelector('#rsGo').onclick=async()=>{const u=C.querySelector('#rsU').value.trim(),E=C.querySelector('#rsE');if(!u){E.textContent='اكتب اسم المستخدم';return}E.textContent='لحظة...';
+  let d={};try{d=(await sb.rpc('site_reset_request',{p_user:u})).data||{}}catch(e){}
+  if(!d.ok){E.textContent=d.error==='limit'?'طلبت كتير الساعة دي، استنى شوية':d.error==='no_user'?'اسم المستخدم ده مش موجود':'حصلت مشكلة، جرّب تاني';return}st({req:d.req});wait()}};
+async function wait(){const s=g();clearTimeout(T);if(!s)return;let x='pending';try{x=((await sb.rpc('crm_reset_status',{p_req:s.req})).data||{}).status||'pending'}catch(e){}
+ if(x==='pending'){if(!C.querySelector('#rsCan'))show('<h3 style="margin:0 0 6px">طلبك وصل ✅</h3><p style="margin:0">أول ما الإدارة توافق، هتكتب كلمة سر جديدة هنا. سيب الصفحة مفتوحة.</p>'+B('rsCan','إلغاء الطلب',0));C.querySelector('#rsCan').onclick=()=>{st(null);D.style.display='none';clearTimeout(T)};T=setTimeout(wait,3000)}
+ else if(x==='approved'){if(C.querySelector('#rs1'))return;show(`<h3 style="margin:0 0 6px">اتوافق على طلبك ✅</h3><p style="margin:0">اختار كلمة سر جديدة (8 حروف أو أرقام على الأقل)</p><input id="rs1" type="password" ${I} autocomplete="new-password" placeholder="كلمة السر الجديدة" aria-label="كلمة السر الجديدة"><input id="rs2" type="password" ${I} autocomplete="new-password" placeholder="اكتبها تاني" aria-label="اكتبها تاني">${B('rsSave','حفظ ودخول',1)}${ER}`);
+  C.querySelector('#rsSave').onclick=async()=>{const a=C.querySelector('#rs1').value,b=C.querySelector('#rs2').value,E=C.querySelector('#rsE');if(a.length<8){E.textContent='كلمة السر 8 حروف أو أرقام على الأقل';return}if(a!==b){E.textContent='الكلمتين مش زي بعض';return}E.textContent='لحظة...';
+   let d={};try{d=(await sb.rpc('site_reset_set',{p_req:s.req,p_pw:a})).data||{}}catch(e){}
+   if(!d.ok){E.textContent=d.error==='pw'?'كلمة السر 8 حروف أو أرقام على الأقل':'الطلب خلص وقته، اطلب تاني';if(d.error!=='pw')st(null);return}
+   st(null);let ok=false;try{ok=!(await sb.auth.signInWithPassword({email:d.email,password:a})).error}catch(e){}D.style.display='none';after(ok)}}
+ else{st(null);show(`<p style="margin:0">${x==='rejected'?'الطلب اترفض. كلّمنا لو محتاج مساعدة.':'الطلب خلص وقته. اطلب تاني من «نسيت كلمة السر؟».'}</p>`)}}
+if(g())setTimeout(wait,800);
+})(()=>start());
+</script>
+</body></html>
