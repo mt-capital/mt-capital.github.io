@@ -371,7 +371,7 @@ function leadHTML(l){
   const lg=(l.log||[]).slice().reverse().map(a=>`<li>${esc(fmt(a.at))}: ${esc(a.status?SL(a.status):(en()?'Note':'ملاحظة'))}${a.by?' ('+esc(a.by)+')':''}${a.note?' – '+esc(a.note):''}</li>`).join('');
   h+=`<div class="body">
 <div class="box"><h4>${l.kind==='عرض'?'صاحب العرض':'صاحب الطلب'}</h4><div>${esc(l.owner||'من غير رقم')}</div><div class="row" style="margin-top:6px">${ph.map(callBtns).join(' ')}${safeUrl(l.post)?` <a class="cb" href="${esc(safeUrl(l.post))}">البوست</a>`:''}</div>${l.notes?'<div class="mt" style="margin-top:6px">'+esc(l.notes)+'</div>':''}<div class="row" style="margin-top:8px"><span class="mt">${l.kind==='عرض'?'المعلن':'الطالب'}:</span> ${['مباشر','بروكر'].map(x=>`<button class="cb" data-party="${x}" data-pn="${l.n}" style="${l.party===x?'background:var(--gold);color:#0b1a33':''}">${x==='مباشر'?'مالك / مشتري مباشر':'بروكر'}</button>`).join(' ')}</div>${(()=>{const o=data.leads.filter(x=>x.n!==l.n&&ph.some(p=>phones(x.owner).includes(p)));return o.length?'<div class="mt" style="margin-top:8px">طلبات تانية لنفس الرقم:</div><div class="row" style="margin-top:4px">'+o.map(x=>`<button class="cb" data-goto="${x.n}">#${x.n} ${esc(String(x.title).slice(0,28))}</button>`).join(' ')+'</div>':''})()}</div>
-<div class="box"><h4>${l.kind==='عرض'?'الطلبات المناسبة':'الوحدات المناسبة'} (${(l.matches||[]).length})</h4>${ms}</div>
+<div class="box"><h4>${l.kind==='عرض'?'الطلبات المناسبة':'الوحدات المناسبة'} (${(l.matches||[]).length})</h4>${ms}${isReq(l)&&!closed(l)&&(me.admin||l.claimed_by===me.key)?`<button class="cb" style="margin-top:8px" data-amopen="${l.n}">+ ضيف وحدة</button><div id="am${l.n}"></div>`:''}</div>
 ${isReq(l)&&!closed(l)&&me.admin?`<div class="box"><h4>تأكيد سليم</h4><div class="mt">${l.party==='بروكر'?'اتأكد يعني البروكر موافق يشتغل معانا كل واحد بعميله.':'اتأكد يعني مشتري مباشر وجاد.'}</div><div class="row" style="margin-top:6px">${[['جاهز','اتأكد'],['مش جاهز','مش جاهز'],['','لسه ما اتأكدش']].map(([v,t])=>`<button class="cb" data-ready="${v}" data-rn="${l.n}" style="${(l.ready||'')===v?'background:var(--gold);color:#0b1a33':''}">${t}</button>`).join(' ')}</div></div>`:''}
 <div class="box"><h4>سجّل اللي حصل</h4>${isReq(l)?`<div class="row" style="margin-bottom:6px"><span class="mt">جديد من صاحب الطلب:</span> ${['اشترى','كنسل','أجّل','لسه بيدور'].map(x=>`<button class="cb" data-qn="${l.n}" data-qt="${x}">${x}</button>`).join(' ')}</div>`:''}<textarea data-note="${l.n}" maxlength="1000" placeholder="ملاحظة (اختياري) قبل ما تدوس"></textarea>
 <div class="acts">${ST.slice(1).map((s,i)=>`<button class="ab a${i+1}${s===l.status?' on':''}" data-st="${s}" data-n="${l.n}">${s}</button>`).join('')}<button class="ab" data-st="" data-n="${l.n}">ملاحظة بس</button></div>
@@ -523,6 +523,25 @@ function render(){
  if(view==='list')renderList();else if(view==='fu')renderFu();else if(view==='team')renderTeam();else if(view==='links')renderLinks();else renderRep();
 }
 
+function amForm(n){const l=data.leads.find(x=>x.n===n);const br=l&&l.party==='بروكر';return `<div class="addf" style="margin-top:8px"><b>وحدة مناسبة للطلب #${n}</b>${br?'<div class="mt">الطلب ده من بروكر، فبناخد وحدات من المالك بس.</div>':''}
+<label>الوحدة</label><input data-amt="${n}" maxlength="300" placeholder="مثلاً: شقة 120م أمامي، دور تالت">
+<label>السعر</label><input data-amp="${n}" maxlength="120" placeholder="مثلاً: 3.8 مليون كاش">
+<label>رقم صاحبها</label><input data-amph="${n}" type="tel" inputmode="tel" dir="ltr" maxlength="20" placeholder="01xxxxxxxxx">
+<label>لينك <i>(لو فيه)</i></label><input data-aml="${n}" type="url" inputmode="url" dir="ltr" maxlength="500" placeholder="https://">
+<label>صاحبها</label><div class="pp"><button data-amsrc="مالك" data-amn="${n}">مالك</button>${br?'':`<button data-amsrc="بروكر" data-amn="${n}">بروكر</button>`}</div>
+<div class="err" data-ame="${n}"></div><div class="acts"><button class="go2" data-amsave="${n}">ضيف الوحدة</button><button data-amclose="${n}">إلغاء</button></div></div>`}
+async function amSave(n,btn){const q=k=>document.querySelector(`[data-${k}="${n}"]`),err=q('ame');err.textContent='';
+ const src=(document.querySelector(`[data-amn="${n}"].on`)||{}).dataset;const b={title:q('amt').value.trim(),price:q('amp').value.trim(),phone:q('amph').value.trim(),link:q('aml').value.trim(),src:src?src.amsrc:''};
+ if(!b.title){err.textContent='اكتب الوحدة';return}
+ if(!/01\d{9}/.test(b.phone.replace(/\D/g,''))){err.textContent='الرقم لازم يبقى 11 رقم ويبدأ بـ 01';return}
+ if(b.link&&!/^https:\/\//i.test(b.link)){err.textContent='اللينك لازم يبدأ بـ https://';return}
+ if(!b.src){err.textContent='اختار مالك ولا بروكر';return}
+ btn.disabled=true;btn.textContent='بيضيف…';
+ try{const r=await rpc('crm_team_add_match',{p_token:tok,p_n:n,p:b});
+  if(r.ok){toast('الوحدة اتضافت على الطلب #'+n);open.add(n);await load();return}
+  err.textContent={broker_request_needs_owner_unit:'الطلب من بروكر، فبناخد وحدات من المالك بس',dup:'الوحدة دي متضافة قبل كده',claim_first:'اسحب الطلب الأول',bad_phone:'الرقم لازم يبقى 11 رقم ويبدأ بـ 01',bad_link:'اللينك لازم يبدأ بـ https://',limit:'الطلب عليه وحدات كتير، كلم محمود',auth:'اخرج وادخل تاني'}[r.error]||'ماتضافتش، جرّب تاني';
+ }catch(e){err.textContent='مفيش نت، جرّب تاني'}
+ if(document.body.contains(btn)){btn.disabled=false;btn.textContent='ضيف الوحدة'}}
 const AREAS=['6 أكتوبر','الشيخ زايد','حدائق أكتوبر','نيو جيزة','أكتوبر الجديدة'];
 let addParty='';
 function addForm(){addParty='';$('addBox').innerHTML=`<div class="addf"><b>طلب جديد</b><div class="mt">بيتسجل في العام، ومحدش يقدر يسحبه غير لما سليم يأكده.</div>
@@ -555,6 +574,10 @@ document.addEventListener('click',async e=>{
  if(t.dataset.addclose){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');return}
  if(t.dataset.addparty){addParty=t.dataset.addparty;t.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));return}
  if(t.dataset.addsave){addSave(false,t);return}
+ if(t.dataset.amopen){const n=+t.dataset.amopen;$('am'+n).innerHTML=amForm(n);t.classList.add('hide');return}
+ if(t.dataset.amclose){const n=+t.dataset.amclose;$('am'+n).innerHTML='';const o=document.querySelector(`[data-amopen="${n}"]`);o&&o.classList.remove('hide');return}
+ if(t.dataset.amsrc){t.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));return}
+ if(t.dataset.amsave){amSave(+t.dataset.amsave,t);return}
  if(t.dataset.addforce){addSave(true,t);return}
  if(t.dataset.v){const v=t.dataset.v;if(v==='late'){view='list';filt='late';agentF=''}else{view=v;if(v==='list')filt='all'}render();scrollTo(0,0);return}
  if(t.dataset.goto){const n=+t.dataset.goto;filt='all';open.add(n);$('q').value='';renderList();const el=document.querySelector(`.lead[data-n="${n}"]`);el&&el.scrollIntoView({block:'start'});return}
