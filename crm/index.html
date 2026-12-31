@@ -714,31 +714,64 @@ const css=`.cfab{position:fixed;bottom:16px;inset-inline-start:14px;z-index:20;b
 .cpan .cl{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 .cpan .cm{max-width:85%;padding:8px 11px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.6}.cpan .cm.s{align-self:flex-start;background:#13305f}.cpan .cm.c{align-self:flex-end;background:#2a2410;border:1px solid #5b4a26}.cpan .cm small{display:block;color:var(--mut,#a6b0c4);font-size:11px;margin-top:2px}
 .cpan .cf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line,#1d3868)}.cpan textarea{flex:1;resize:none;min-height:46px;max-height:120px;background:#021230;border:1px solid var(--line,#1d3868);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;color:var(--ink,#f7f3ea)}
-.cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:38px;max-width:150px}`;
+.cpan .cs{background:var(--gg,linear-gradient(135deg,#f3d38a,#b07d3e));color:#0b1a33;border:0;border-radius:12px;min-width:70px;font-weight:800}.cpan select{background:#021230;color:var(--ink,#f7f3ea);border:1px solid var(--line,#1d3868);border-radius:10px;min-height:40px;flex:1;font:inherit;font-size:15px}.cpan .cpk{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line,#1d3868)}.cpan .cpk label{font-weight:700;font-size:13px;color:var(--mut,#a6b0c4);white-space:nowrap}.cpan .cm.a{border-color:#d9aa62;background:#3a2c0c}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const fab=document.createElement('button');fab.className='cfab hide';fab.type='button';fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>';document.body.appendChild(fab);
 const pan=document.createElement('div');pan.className='cpan hide';pan.setAttribute('role','dialog');pan.setAttribute('aria-label','شات مع Data admin');
-pan.innerHTML=`<div class="ch"><b><span translate="no" class="notranslate" dir="ltr">Data admin</span><small>بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل</small></b><select id="cAg" class="hide" aria-label="الموظف"></select><button class="cx" type="button" id="cX" aria-label="قفل">✕</button></div><div class="cl" id="cL"></div><div class="cf" id="cF"><textarea id="cT" maxlength="1000" placeholder="اكتب سؤالك أو اللي محتاجه"></textarea><button class="cs" type="button" id="cS">ابعت</button></div>`;
+pan.innerHTML=`<div class="ch"><b id="cTi"></b><button class="cx" type="button" id="cX" aria-label="قفل">✕</button></div><div class="cpk"><label for="cAg">بتكلم مين؟</label><select id="cAg" aria-label="بتكلم مين"><option value="d">🤖 Data admin</option></select></div><div class="cl" id="cL"></div><div class="cf" id="cF"><textarea id="cT" maxlength="1000" placeholder="اكتب سؤالك أو اللي محتاجه"></textarea><button class="cs" type="button" id="cS">ابعت</button></div>`;
 document.body.appendChild(pan);
-let ag=null,poll=null,busy=false,sigL='',sigS='',lastSeen=+(localStorage.getItem('mtchat_seen')||0);
+const DA='<span translate="no" class="notranslate" dir="ltr">Data admin</span>';
+let cur='d',poll=null,busy=false,again=false,sig='',people=[],pairs=[],threads=null,myKey=null,dCount=0,tick=0,lastSeen=+(localStorage.getItem('mtchat_seen')||0);
+const sel=document.getElementById('cAg'),L=document.getElementById('cL');
 const fmtT=x=>new Date(x).toLocaleString('ar-EG-u-nu-latn',{timeZone:'Africa/Cairo',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-async function loadChat(){if(!tok||busy)return;busy=true;try{const r=await rpc('crm_chat_list',{p_token:tok,p_agent:ag});if(r.error)return;
- const isAd=window.__chatAdmin;const sel=document.getElementById('cAg');
- if(isAd&&r.threads){sel.classList.remove('hide');const cur=r.agent;const ss=JSON.stringify([cur,r.threads]);if(ss!==sigS&&document.activeElement!==sel){sigS=ss;sel.innerHTML=`<option value="">محادثتي</option>`+r.threads.map(t=>`<option value="${esc(t.agent)}"${t.agent===cur?' selected':''}>${esc(t.name)}${t.waiting?' ('+t.waiting+')':''}</option>`).join('')}}
- const own=!ag;document.getElementById('cF').classList.toggle('hide',!own);
- const L=document.getElementById('cL');const ms=r.messages||[];
- const sl=JSON.stringify([ag,ms.map(m=>[m.id,m.answered])]);if(sl!==sigL){const atEnd=!sigL||L.scrollHeight-L.scrollTop-L.clientHeight<80;sigL=sl;
- L.innerHTML=ms.length?ms.map(m=>`<div class="cm ${m.author==='claude'?'c':'s'}">${esc(m.body)}<small>${m.author==='claude'?'<span translate="no" class="notranslate" dir="ltr">Data admin</span>':'انت'} · ${fmtT(m.at)}${m.author==='staff'&&!m.answered?' · مستني رد':''}</small></div>`).join(''):'<div style="color:var(--mut,#a6b0c4);text-align:center;margin-top:20px">اكتب سؤالك عن طلباتك أو الشغل، و<span translate="no" class="notranslate" dir="ltr">Data admin</span> هيرد عليك هنا.</div>';
+const nm=k=>{const p=people.find(x=>x.key===k);if(p)return p.name;const t=(threads||[]).find(x=>x.agent===k);if(t)return t.name;for(const q of pairs){if(q.a===k)return q.an;if(q.b===k)return q.bn}return k};
+function opts(){const isAd=window.__chatAdmin;
+ let h=`<option value="d">🤖 Data admin${isAd?' (محادثتي)':''}${dCount?' ('+dCount+' جديد)':''}</option>`;
+ if(people.length)h+='<optgroup label="الفريق (رسايل خاصة)">'+people.map(p=>`<option value="m:${esc(p.key)}">${p.admin?'👤':'💬'} ${esc(p.name)}${p.unread?' ('+p.unread+' جديد)':''}</option>`).join('')+'</optgroup>';
+ if(isAd&&threads&&threads.length)h+='<optgroup label="شات كل موظف مع Data admin">'+threads.map(t=>`<option value="d:${esc(t.agent)}">${esc(t.name)} ↔ Data admin${t.waiting?' ('+t.waiting+' مستني)':''}</option>`).join('')+'</optgroup>';
+ if(isAd&&pairs.length)h+='<optgroup label="بين الفريق (قراءة بس)">'+pairs.map(q=>`<option value="p:${esc(q.a)}|${esc(q.b)}">${esc(q.an)} ↔ ${esc(q.bn)}</option>`).join('')+'</optgroup>';
+ if(h!==sel.__h&&document.activeElement!==sel){sel.__h=h;sel.innerHTML=h;sel.value=cur;if(sel.value!==cur){cur='d';sel.value='d';sig=''}}}
+function head(){const v=cur,T=document.getElementById('cTi'),F=document.getElementById('cF'),ta=document.getElementById('cT');let t,s,ph='';
+ if(v==='d'){t=DA;s='بيرد خلال ساعة تقريباً، من 10 الصبح لـ10 بالليل';ph='اكتب سؤالك أو اللي محتاجه'}
+ else if(v.startsWith('d:')){t=esc(nm(v.slice(2)))+' ↔ '+DA;s='اللي تكتبه هنا يوصله باسم محمود';ph='اكتب لـ'+nm(v.slice(2))}
+ else if(v.startsWith('m:')){t=esc(nm(v.slice(2)));s='رسايل خاصة بينك وبين '+esc(nm(v.slice(2)));ph='اكتب رسالة لـ'+nm(v.slice(2))}
+ else{const [a,b]=v.slice(2).split('|');t=esc(nm(a))+' ↔ '+esc(nm(b));s='قراءة بس'}
+ T.innerHTML=t+'<small>'+s+'</small>';F.classList.toggle('hide',v.startsWith('p:'));if(ph&&ta.placeholder!==ph)ta.placeholder=ph}
+function draw(list,key,empty){if(key===sig)return;const atEnd=!sig||L.scrollHeight-L.scrollTop-L.clientHeight<80;sig=key;
+ L.innerHTML=list.length?list.map(m=>`<div class="cm ${m.mine?'s':'c'}${m.adm?' a':''}">${esc(m.body)}<small>${m.label} · ${fmtT(m.at)}${m.note?' · '+m.note:''}</small></div>`).join(''):`<div style="color:var(--mut,#a6b0c4);text-align:center;margin-top:20px">${empty}</div>`;
  if(atEnd)L.scrollTop=L.scrollHeight}
- if(own){const mx=Math.max(0,...ms.filter(m=>m.author==='claude').map(m=>m.id));if(!pan.classList.contains('hide')&&mx>lastSeen){lastSeen=mx;try{localStorage.setItem('mtchat_seen',String(mx))}catch(e){}}badge(ms)}
-}catch(e){}finally{busy=false}}
-function badge(ms){const n=ms.filter(m=>m.author==='claude'&&m.id>lastSeen).length;fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>'+(n?`<i>${n}</i>`:'')}
-fab.addEventListener('click',()=>{pan.classList.remove('hide');fab.classList.add('hide');loadChat();clearInterval(poll);poll=setInterval(loadChat,3000)});
-document.getElementById('cX').addEventListener('click',()=>{pan.classList.add('hide');fab.classList.remove('hide');clearInterval(poll);loadChat()});
-document.getElementById('cAg').addEventListener('change',e=>{ag=e.target.value||null;sigL='';loadChat()});
-document.getElementById('cS').addEventListener('click',async()=>{const t=document.getElementById('cT'),b=t.value.trim();if(!b)return;const s=document.getElementById('cS');s.disabled=true;
- try{const r=await rpc('crm_chat_send',{p_token:tok,p_body:b});if(r.ok){t.value='';sigL='';busy=false;await loadChat()}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false});
-window.__chatStart=function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');loadChat();setInterval(()=>{if(pan.classList.contains('hide'))loadChat()},300000)};
+function setPeople(r){if(r.me)myKey=r.me;if(r.people)people=r.people;if(r.pairs)pairs=r.pairs}
+function countD(ms){return (ms||[]).filter(m=>m.author!=='staff'&&m.id>lastSeen).length}
+function badge(){const n=dCount+people.reduce((s,p)=>s+(p.unread||0),0);fab.innerHTML='💬 <span translate="no" class="notranslate" dir="ltr">Data admin</span>'+(n?`<i>${n}</i>`:'')}
+async function loadChat(){if(!tok)return;if(busy){again=true;return}busy=true;const v=cur;try{
+ if(v.startsWith('m:')||v.startsWith('p:')){
+  const r=await rpc('crm_dm_list',v[0]==='m'?{p_token:tok,p_with:v.slice(2)}:{p_token:tok,p_pair:v.slice(2)});if(r.error||v!==cur)return;setPeople(r);
+  if(tick++%3===0){const c=await rpc('crm_chat_list',{p_token:tok});if(!c.error){if(c.threads)threads=c.threads;dCount=countD(c.messages)}}
+  const ms=r.messages||[];const pa=v[0]==='p'?v.slice(2).split('|'):null;
+  head();draw(ms.map(m=>({body:m.body,at:m.at,mine:pa?m.from===pa[1]:m.from===myKey,label:pa?esc(nm(m.from)):(m.from===myKey?'انت':esc(nm(m.from))),note:!pa&&m.from===myKey&&m.read?'اتقرت':''})),v+JSON.stringify(ms.map(m=>[m.id,m.read])),pa?'مفيش رسايل بينهم':'ابدأ الكلام هنا، الرسايل بينك وبين '+esc(nm(v.slice(2)))+' بس.');
+ }else{
+  if(!people.length||tick++%3===0){const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2)}
+  const own=v==='d',ak=own?null:v.slice(2);
+  const r=await rpc('crm_chat_list',{p_token:tok,p_agent:ak});if(r.error||v!==cur)return;if(r.threads)threads=r.threads;
+  const ms=r.messages||[];const isAd=window.__chatAdmin;
+  if(own){if(!pan.classList.contains('hide')){const mx=Math.max(0,...ms.filter(m=>m.author!=='staff').map(m=>m.id));if(mx>lastSeen){lastSeen=mx;try{localStorage.setItem('mtchat_seen',String(mx))}catch(e){}}}dCount=countD(ms)}
+  head();draw(ms.map(m=>({body:m.body,at:m.at,adm:m.author==='admin',mine:own?m.author==='staff':m.author==='admin',
+   label:m.author==='claude'?DA:m.author==='admin'?(isAd?'محمود (انت)':'محمود'):(own?'انت':esc(nm(ak))),
+   note:m.author==='staff'&&!m.answered?'مستني رد':''})),v+JSON.stringify(ms.map(m=>[m.id,m.answered])),
+   own?'اكتب سؤالك عن طلباتك أو الشغل، و'+DA+' هيرد عليك هنا.':'مفيش رسايل في الشات ده لسه.');
+ }
+ opts();badge();
+}catch(e){}finally{busy=false;if(again){again=false;if(!pan.classList.contains('hide'))loadChat()}}}
+async function bg(){if(!tok||busy)return;try{const r2=await rpc('crm_dm_list',{p_token:tok});if(!r2.error)setPeople(r2);const c=await rpc('crm_chat_list',{p_token:tok});if(!c.error){if(c.threads)threads=c.threads;dCount=countD(c.messages)}opts();badge()}catch(e){}}
+function startPoll(){clearInterval(poll);poll=setInterval(()=>{if(document.hidden)return;if(pan.classList.contains('hide'))return;loadChat()},1000)}
+fab.addEventListener('click',()=>{pan.classList.remove('hide');fab.classList.add('hide');sig='';loadChat();startPoll()});
+document.getElementById('cX').addEventListener('click',()=>{pan.classList.add('hide');fab.classList.remove('hide');clearInterval(poll);bg()});
+sel.addEventListener('change',()=>{cur=sel.value||'d';sig='';L.innerHTML='';head();loadChat()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tok&&window.__chatOn){if(pan.classList.contains('hide'))bg();else loadChat()}});
+document.getElementById('cS').addEventListener('click',async()=>{const t=document.getElementById('cT'),b=t.value.trim();if(!b)return;const s=document.getElementById('cS');s.disabled=true;const v=cur;
+ try{let r;if(v==='d')r=await rpc('crm_chat_send',{p_token:tok,p_body:b});else if(v.startsWith('d:'))r=await rpc('crm_chat_send',{p_token:tok,p_body:b,p_agent:v.slice(2)});else if(v.startsWith('m:'))r=await rpc('crm_dm_send',{p_token:tok,p_to:v.slice(2),p_body:b});else r={error:'x'};
+  if(r.ok){t.value='';sig='';await loadChat()}else toast(r.error==='limit'?'بعت رسايل كتير في الساعة دي، استنى شوية':r.error==='too_long'?'الرسالة طويلة، اختصرها':'ماتبعتتش، جرّب تاني')}catch(e){toast('مفيش نت')}s.disabled=false});
+window.__chatStart=function(isAdmin){window.__chatAdmin=!!isAdmin;fab.classList.remove('hide');head();bg();setInterval(()=>{if(pan.classList.contains('hide')&&!document.hidden)bg()},15000)};
 })();
 
 
