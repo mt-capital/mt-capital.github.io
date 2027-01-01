@@ -66,7 +66,7 @@ html,body{overflow-x:hidden}.tt,.m,.mt,.box{overflow-wrap:anywhere}.pl.area{back
 @media(max-width:420px){main{padding:10px 8px 40px}.lh{gap:8px;padding:12px 10px}.kp{padding:8px}.kp b{font-size:22px}.kp span{font-size:11px}.cb{padding:4px 10px;font-size:13px}.claim{font-size:15px;min-height:46px}.pl{font-size:11px;padding:2px 8px}.ab{min-height:50px;font-size:15px}}
 @media(min-width:900px){main{max-width:900px}}
 .pl{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;color:#fff;background:#3b4a66}.pl.dir{background:#0f4a3a}.pl.brk{background:#5a3d0c}.pl.ok{background:#1f6b3a}.pl.no{background:#7a2232}.pl.unk{background:#3b4a66}.pl.rent{background:#2a3f7a}
-.lead.pool{--sc:var(--gold2)}.claim{display:block;width:calc(100% - 24px);margin:0 12px 12px;min-height:48px;border:0;border-radius:12px;background:var(--gg);color:#0b1a33;font-weight:800;font-size:16px}
+.pl.imp{background:#d3263a;color:#fff;animation:impb 1.6s ease-in-out infinite}@keyframes impb{0%,100%{opacity:1;box-shadow:0 0 10px rgba(255,70,90,.85)}50%{opacity:.3;box-shadow:none}}@media(prefers-reduced-motion:reduce){.pl.imp{animation:none}}.lead.pool{--sc:var(--gold2)}.claim{display:block;width:calc(100% - 24px);margin:0 12px 12px;min-height:48px;border:0;border-radius:12px;background:var(--gg);color:#0b1a33;font-weight:800;font-size:16px}
 .feed li{padding:6px 0;border-top:1px solid #1d3868;font-size:13px}.feed li:first-child{border:0}.feed{list-style:none;margin:0;padding:0}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:-4px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none;min-height:34px;padding:2px 12px;border-radius:999px;border:1px solid #5b4a26;background:#0b234d;color:var(--ink);font-size:13px;font-weight:700}.chips button.on{background:var(--gold);color:#0b1a33}
 .pill{border-radius:999px;padding:2px 12px;font-size:13px;font-weight:800;background:#13305f;color:#d6dbe6}
@@ -264,7 +264,7 @@ const EN={'متابعة طلبات الفريق':'Team lead follow-up','تحدي
 'اكتب رقم الواتساب فوق عشان يظهر زرار «ابعت واتساب».':'Type the WhatsApp number above to show "Send on WhatsApp".','رقم الواتساب':'WhatsApp number',
 'احفظ الرقم':'Save number','متأكد؟ اللينك القديم هيقف':'Sure? The old link will stop working','لينك جديد':'New link','مش متاح':'Not available','مفيش نت':'No connection',
 'لينكات الدخول':'Login links','لكل واحد لينك خاص بيه، يدوس عليه ويدخل من غير رقم سري. «لينك جديد» بيوقّف القديم ويطلّع الرسالة جاهزة. محدش يفتح لينك حد تاني من موبايله، عشان الموبايل ده هيدخل باسم صاحب اللينك.':"Each person has a personal link that logs them in without a PIN. \"New link\" stops the old one and shows the message ready to send (the message stays in Arabic for the team). Don't open someone else's link on your phone, or it will log in as them.",
-'الفريق':'Team','المتأخر':'Overdue','التقارير':'Reports','كل الطلبات':'All leads','اللينك الجديد جاهز':'New link ready','ماتعملش، جرّب تاني':"Didn't work, try again",
+'الفريق':'Team','مهم':'Important','المتأخر':'Overdue','التقارير':'Reports','كل الطلبات':'All leads','اللينك الجديد جاهز':'New link ready','ماتعملش، جرّب تاني':"Didn't work, try again",
 'اتنسخ':'Copied','انسخها من فوق':'Copy it from above','انسخه من فوق':'Copy it from above','الرقم اتحفظ':'Number saved','الرقم مش مظبوط':'Invalid number',
 'اكتب الملاحظة الأول':'Write the note first','الملاحظة اتسجلت':'Note saved','ماتسجلش، جرّب تاني':'Not saved, try again','مفيش نت، ماتسجلش':'No connection, not saved',
 'ماتحوّلش، جرّب تاني':'Not reassigned, try again','اختار الميعاد الأول':'Pick the time first','ميعاد المتابعة اتسجل':'Follow-up saved','ماتسجلش':'Not saved',
@@ -304,6 +304,7 @@ const late=l=>isReq(l)?(!!l.claimed_by&&!(l.status==='اتقفلت'||l.status===
 const isRent=l=>/إيجار|ايجار|للايجار|شهري/.test((l.title||'')+' '+(l.budget||''));
 const partyPill=l=>l.party==='مباشر'?'<span class="pl dir">مباشر</span>':l.party==='بروكر'?'<span class="pl brk">بروكر</span>':'<span class="pl unk">مباشر/بروكر؟</span>';
 const readyTxt=l=>l.ready==='جاهز'?(l.party==='بروكر'?'اتأكد: بروكر موافق كل واحد بعميله':'اتأكد: مشتري مباشر'):l.ready==='مش جاهز'?'مش جاهز':'لسه ما اتأكدش';
+const impPill=l=>l.important&&!closed(l)?'<span class="pl imp">مهم</span>':'';
 const readyPill=l=>!isReq(l)?'':'<span class="pl '+(l.ready==='جاهز'?'ok':l.ready==='مش جاهز'?'no':'unk')+'">'+readyTxt(l)+'</span>';
 const areaPill=l=>isReq(l)?(l.area&&String(l.area).trim()?'<span class="pl area">📍 '+esc(l.area)+'</span>':'<span class="pl noarea">📍 المنطقة مش محددة</span>'):'';
 const addPill=l=>l.added_by?'<span class="pl add">'+(me&&l.added_by===me.key?'انت اللي ضفته':'ضافه '+esc(NMx(l.added_name||agName(l.added_by))))+'</span>':'';
@@ -364,10 +365,10 @@ function dueTxt(l){
 function callBtns(p){return `<a class="cb" href="tel:${p}">📞 ${p}</a> <a class="cb" href="${wa(p)}">واتساب</a>`}
 function leadHTML(l){
  const si=ST.indexOf(l.status),[dc,dt]=dueTxt(l),isOpen=open.has(l.n);
- if(pooled(l)&&!me.admin)return `<article class="lead pool" data-n="${l.n}"><div class="lh" style="cursor:default"><div class="num">${l.n}</div><div style="flex:1"><div class="row">${areaPill(l)} ${kindPill(l)} ${partyPill(l)} ${readyPill(l)} ${addPill(l)}</div><div class="tt">${esc(l.title)}</div><div class="mt">${[l.budget].filter(Boolean).map(esc).join(' · ')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="due ${dc}" style="margin-top:4px">${esc(dt)}</div></div></div>${l.ready==='جاهز'?`<button class="claim" data-claim="${l.n}">اسحب</button>`:`<div class="mt" style="margin:0 12px 12px">مستني تأكيد سليم، يتسحب بعد ما يتأكد</div>`}</article>`;
+ if(pooled(l)&&!me.admin)return `<article class="lead pool" data-n="${l.n}"><div class="lh" style="cursor:default"><div class="num">${l.n}</div><div style="flex:1"><div class="row">${impPill(l)} ${areaPill(l)} ${kindPill(l)} ${partyPill(l)} ${readyPill(l)} ${addPill(l)}</div><div class="tt">${esc(l.title)}</div><div class="mt">${[l.budget].filter(Boolean).map(esc).join(' · ')}${l.mcount?' · '+l.mcount+' وحدة مناسبة':''}</div><div class="due ${dc}" style="margin-top:4px">${esc(dt)}</div></div></div>${l.ready==='جاهز'?`<button class="claim" data-claim="${l.n}">اسحب</button>`:`<div class="mt" style="margin:0 12px 12px">مستني تأكيد سليم، يتسحب بعد ما يتأكد</div>`}</article>`;
  const cls='st'+si+(late(l)?' late':l.status==='اتقفلت'?' won':l.status==='مش مناسب'?' dead':'');
  let h=`<article class="lead ${cls}" data-n="${l.n}"><button class="lh" data-tog="${l.n}" aria-expanded="${isOpen}"><div class="num">${l.n}</div><div style="flex:1">
-<div class="row" style="justify-content:space-between"><span class="row"><span class="pill s${si}">${esc(l.status)}</span>${areaPill(l)}${partyPill(l)}${readyPill(l)}${isReq(l)?kindPill(l):''}${addPill(l)}</span><span class="due ${dc}">${esc(dt)}</span></div>
+<div class="row" style="justify-content:space-between"><span class="row">${impPill(l)}<span class="pill s${si}">${esc(l.status)}</span>${areaPill(l)}${partyPill(l)}${readyPill(l)}${isReq(l)?kindPill(l):''}${addPill(l)}</span><span class="due ${dc}">${esc(dt)}</span></div>
 <div class="tt">${l.dup_of?'<b style="color:var(--red)">مكرر من #'+l.dup_of+'</b> ':''}${l.kind==='عرض'?'عرض: ':''}${esc(l.title)}</div>
 <div class="mt">${[l.code,isReq(l)?null:l.area,l.budget].filter(Boolean).map(esc).join(' · ')}${(l.matches||[]).length?' · <b style="color:var(--gold2)">'+(l.matches||[]).length+' وحدة مناسبة'+((l.matches||[]).some(m=>m.added_at&&now()-T(m.added_at)<2*864e5)?' (فيه جديد)':'')+'</b>':''}${me.admin&&isReq(l)?' · <b style="color:var(--gold2)">'+(l.claimed_by?'مع '+esc(agName(l.claimed_by)):'في العام')+(l.release_req_at?' · طالب يرجّعه':'')+'</b>':me.admin?' · <b style="color:var(--gold2)">'+esc(agName(l.agent_key))+((l.shared_with||[]).length?' + '+(l.shared_with||[]).map(agName).map(esc).join(' + '):'')+'</b>':(l.agent_key!==me.key?' · <b style="color:var(--gold2)">مشترك مع '+esc(agName(l.agent_key))+'</b>':((l.shared_with||[]).length?' · <b style="color:var(--gold2)">مشترك مع '+(l.shared_with||[]).map(agName).map(esc).join(' و')+'</b>':''))}</div></div></button>`;
  if(isOpen){
@@ -408,7 +409,7 @@ function renderList(){
  if(q){const qd=q.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,''),qn=qd.replace(/^(00)?20(?=1)/,'0');
   v=v.filter(l=>{const t=[l.n,l.code,l.title,l.area,l.budget,l.owner,(l.matches||[]).map(m=>m.code+' '+m.phone).join(' ')].join(' ');if(t.includes(q))return true;
    if(qn.length<4)return false;const d=String(l.owner||'').replace(/\D/g,' ').split(/\s+/).join('')+' '+String(l.owner||'').replace(/\D/g,'');const dn=d.replace(/(^|\s)20(?=1)/g,'$10');return d.includes(qn)||dn.includes(qn)||dn.includes(qn.replace(/^0/,''))})}
- if(filt==='pool')v.sort((x,y)=>((y.ready==='جاهز')-(x.ready==='جاهز'))||((y.party==='مباشر')-(x.party==='مباشر'))||(T(y.sent_at)-T(x.sent_at)));
+ if(filt==='pool')v.sort((x,y)=>(!!y.important-!!x.important)||((y.ready==='جاهز')-(x.ready==='جاهز'))||((y.party==='مباشر')-(x.party==='مباشر'))||(T(y.sent_at)-T(x.sent_at)));
  else v.sort((x,y)=>(late(y)-late(x))||(touchT(x)-touchT(y))||(x.n-y.n));
  const MAX=80,sh=v.slice(0,lim);
  $('list').innerHTML=v.length?sh.map(leadHTML).join('')+(v.length>sh.length?`<button class="big" data-more="1">اعرض ${Math.min(MAX,v.length-sh.length)} كمان (فاضل ${v.length-sh.length})</button>`:''):'<div class="empty">مفيش طلبات هنا.</div>';
