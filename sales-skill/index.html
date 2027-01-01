@@ -179,13 +179,13 @@ function render(){
  th+=`<div class="card"><h5 style="margin:0 0 4px;color:var(--gold2)">4. طلبات مؤكدة تقدر تسحبها (${pool.length})</h5>${sug.length?sug.map(l=>row('#'+l.n+' '+esc(String(l.title).slice(0,60)),(l.area?'📍 '+esc(l.area)+' · ':'')+esc(l.budget||''),`<button class="btn sm gold" data-claim="${l.n}">اسحب</button>`)).join(''):'<div class="mt">مفيش طلبات مؤكدة فاضية دلوقتي.</div>'}</div>`;
  $('today').innerHTML=th;
  $('mine').innerHTML=mine.length?mine.map(mineHTML).join(''):'<div class="empty">مفيش طلبات معاك. اسحب طلب مؤكد من تحت.</div>';
- $('pool').innerHTML=(pool.length?pool.map(poolHTML).join(''):'<div class="empty">مفيش طلبات مؤكدة فاضية دلوقتي.</div>')+(wait?`<div class="mt" style="text-align:center">و${wait} طلب مستني تأكيد سليم، تقدر تشوفهم في الـCRM.</div>`:'');
+ $('pool').innerHTML=(pool.length?pool.map(poolHTML).join(''):'<div class="empty">مفيش طلبات مؤكدة فاضية دلوقتي.</div>')+(wait?`<div class="mt" style="text-align:center">و${wait} طلب مستني تأكيد مساعد الواتساب، تقدر تشوفهم في الـCRM.</div>`:'');
 }
 $('fbs').innerHTML=AREAS.map(a=>`<a class="btn sm" href="https://www.facebook.com/search/posts?q=${encodeURIComponent('مطلوب شقة '+a)}" target="_blank" rel="noopener">${a}</a>`).join('');
 function fb(t){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='-1000px';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(a);return ok}
 function cp(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(()=>{if(!fb(t))throw 0});return fb(t)?Promise.resolve():Promise.reject()}
 function copyEl(el,b){const l=b.textContent;cp(el.textContent.trim()).then(()=>{b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(()=>{b.textContent=l;b.classList.remove('ok')},1800)},()=>{try{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}b.textContent='الكلام متعلّم، اضغط نسخ';setTimeout(()=>b.textContent=l,3000)})}
-function addForm(){addParty='';$('addBox').innerHTML=`<div class="addf"><div class="mt" style="margin-top:8px">الطلب بيتسجل في العام، ومحدش يسحبه غير لما سليم يأكده.</div>
+function addForm(){addParty='';$('addBox').innerHTML=`<div class="addf"><div class="mt" style="margin-top:8px">الطلب بيتسجل في العام، ومحدش يسحبه غير لما مساعد الواتساب يأكده.</div>
 <label for="aA">المنطقة</label><input id="aA" list="aAL" maxlength="120" placeholder="مثلاً: الشيخ زايد"><datalist id="aAL">${AREAS.map(a=>`<option value="${a}">`).join('')}</datalist>
 <label for="aT">المطلوب</label><input id="aT" maxlength="300" placeholder="مثلاً: شقة 3 غرف متشطبة">
 <label for="aB">الميزانية</label><input id="aB" maxlength="80" placeholder="مثلاً: 3 مليون كاش">
@@ -202,7 +202,7 @@ async function addSave(force,btn){const v=id=>$(id).value.trim(),err=$('aErr');e
  if(!b.party){err.textContent='اختار مشتري مباشر ولا بروكر';return}
  const lb=btn.textContent;btn.disabled=true;btn.textContent='بيسجّل…';
  try{const r=await rpc('crm_team_add_lead',{p_token:tok,p:b});
-  if(r.ok){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');toast('اتسجل طلب #'+r.n+'، مستني تأكيد سليم');await load();return}
+  if(r.ok){$('addBox').classList.add('hide');$('addBox').innerHTML='';$('bAdd').classList.remove('hide');toast('اتسجل طلب #'+r.n+'، مستني تأكيد مساعد الواتساب');await load();return}
   if(r.error==='dup'){$('aDup').innerHTML=`<div class="note">الرقم ده متسجل قبل كده في طلب <b>#${r.n}</b>: ${esc(String(r.title||'').slice(0,80))}${r.area?' ('+esc(r.area)+')':''}${r.taken?'، وفيه حد شغال عليه':''}.<div class="row" style="margin-top:6px"><button class="btn sm" data-addforce="1">سجّله برضه، ده طلب تاني</button></div></div>`;btn.disabled=false;btn.textContent=lb;return}
   err.textContent={missing:'اكتب المنطقة والمطلوب والميزانية',bad_phone:'الرقم لازم يبقى 11 رقم ويبدأ بـ 01',party:'اختار مشتري مباشر ولا بروكر',bad_link:'اللينك لازم يبدأ بـ https://',too_long:'فيه خانة طويلة أوي، اختصرها',limit:'وصلت لأقصى عدد طلبات النهارده',auth:'ادخل على الـCRM تاني'}[r.error]||'ماتسجلش، جرّب تاني';
  }catch(e){err.textContent='مفيش نت، جرّب تاني'}
